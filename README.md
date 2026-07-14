@@ -4,8 +4,8 @@
 
 I'm an Applied Mathematics, Computer Science & Economics student at Yale. I
 build systems that turn market questions into reproducible evidence—from modern
-C++ pricing engines and leakage-aware backtests to commodity and prediction-
-market research packages.
+C++ pricing engines and leakage-aware backtests to commodity and
+prediction-market research packages.
 
 My current interests include volatility surfaces, market microstructure, robust
 portfolio risk, point-in-time data, and the engineering that makes quantitative
