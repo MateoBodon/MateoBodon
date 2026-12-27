@@ -1,0 +1,12 @@
+{
+  "elapsed_seconds": 6.106877250000252,
+  "evaluation_sha256": "de94013ec8d399b875bbe307b045ea7bf04557f889ec46c841cf96c78719da02",
+  "hashes": {
+    "decision.json": "464c24dcb5645e0f3e6f186ec087000676ab116559028a667645830ab16bfd9f",
+    "nominal.npz": "a126094e6e2655d694789cecd38298771fad4fc547a54739b2aa25eba8585ee8",
+    "predictions.json": "5beef1b42d35b7116347b2d7747a1b013c200addb1e6df2e6d7271dbc255cc0a",
+    "regional-measures.csv": "5153b8d6ed80d0496831bc53d07fea73b0332a29c617bcba34367c5a7ce71e71",
+    "scores.json": "9140a69594867375ebca39007acba1d355d8c918c1c3410ec051ed6f9638d678"
+  },
+  "review": "Contains modified Copernicus Sentinel data 2020"
+}

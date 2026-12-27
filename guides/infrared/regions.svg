@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="466" viewBox="0 0 600 466" role="img" aria-labelledby="title desc">
+<title id="title">What changed when the network saw color?</title>
+<desc id="desc">In five test regions the four-band model reduced near-infrared error. In nineteen it increased error. The 95 percent interval for the average includes zero. One unit is 0.0001 reflectance. Contains modified Copernicus Sentinel data 2020.</desc>
+<path fill="#eff4fa" d="M0 0h600v466H0z"/>
+<g font-family="Arial, sans-serif" fill="#132539">
+<text x="26" y="44" font-size="27" font-weight="bold">What changed when the model saw color?</text>
+<text x="26" y="79" font-size="21">Four-band error minus infrared-only error</text>
+<text x="26" y="107" font-size="19">One bar per region · Units of 0.0001 reflectance</text>
+<path d="M56 137H573" stroke="#c1cede" stroke-width="1.25"/>
+<text x="45" y="143" text-anchor="end" font-size="18">+6</text>
+<path d="M56 191H573" stroke="#c1cede" stroke-width="1.25"/>
+<text x="45" y="197" text-anchor="end" font-size="18">+3</text>
+<path d="M56 245H573" stroke="#65758d" stroke-width="1.25"/>
+<text x="45" y="251" text-anchor="end" font-size="18">0</text>
+<path d="M56 299H573" stroke="#c1cede" stroke-width="1.25"/>
+<text x="45" y="305" text-anchor="end" font-size="18">−3</text>
+<path d="M56 353H573" stroke="#c1cede" stroke-width="1.25"/>
+<text x="45" y="359" text-anchor="end" font-size="18">−6</text>
+<rect x="58.0" y="245.00000" width="17" height="100.63322" fill="#163fc1"><title>E08 -5.591</title></rect>
+<rect x="79.5" y="245.00000" width="17" height="16.46333" fill="#163fc1"><title>F10 -0.915</title></rect>
+<rect x="101.0" y="245.00000" width="17" height="8.81264" fill="#163fc1"><title>D01 -0.490</title></rect>
+<rect x="122.5" y="245.00000" width="17" height="4.06142" fill="#163fc1"><title>F08 -0.226</title></rect>
+<rect x="144.0" y="245.00000" width="17" height="1.49530" fill="#163fc1"><title>A04 -0.083</title></rect>
+<rect x="165.5" y="243.83163" width="17" height="1.16837" fill="#a03913"><title>A09 +0.065</title></rect>
+<rect x="187.0" y="242.29969" width="17" height="2.70031" fill="#a03913"><title>C03 +0.150</title></rect>
+<rect x="208.5" y="241.46268" width="17" height="3.53732" fill="#a03913"><title>C05 +0.197</title></rect>
+<rect x="230.0" y="239.79099" width="17" height="5.20901" fill="#a03913"><title>B04 +0.289</title></rect>
+<rect x="251.5" y="238.42935" width="17" height="6.57065" fill="#a03913"><title>F01 +0.365</title></rect>
+<rect x="273.0" y="235.24473" width="17" height="9.75527" fill="#a03913"><title>E02 +0.542</title></rect>
+<rect x="294.5" y="231.15224" width="17" height="13.84776" fill="#a03913"><title>A03 +0.769</title></rect>
+<rect x="316.0" y="227.70804" width="17" height="17.29196" fill="#a03913"><title>D06 +0.961</title></rect>
+<rect x="337.5" y="227.12502" width="17" height="17.87498" fill="#a03913"><title>E05 +0.993</title></rect>
+<rect x="359.0" y="225.45942" width="17" height="19.54058" fill="#a03913"><title>F06 +1.086</title></rect>
+<rect x="380.5" y="225.11285" width="17" height="19.88715" fill="#a03913"><title>B12 +1.105</title></rect>
+<rect x="402.0" y="222.85009" width="17" height="22.14991" fill="#a03913"><title>E12 +1.231</title></rect>
+<rect x="423.5" y="222.80755" width="17" height="22.19245" fill="#a03913"><title>C12 +1.233</title></rect>
+<rect x="445.0" y="222.13858" width="17" height="22.86142" fill="#a03913"><title>A11 +1.270</title></rect>
+<rect x="466.5" y="221.44470" width="17" height="23.55530" fill="#a03913"><title>C07 +1.309</title></rect>
+<rect x="488.0" y="220.67329" width="17" height="24.32671" fill="#a03913"><title>D11 +1.351</title></rect>
+<rect x="509.5" y="213.44235" width="17" height="31.55765" fill="#a03913"><title>B01 +1.753</title></rect>
+<rect x="531.0" y="195.82604" width="17" height="49.17396" fill="#a03913"><title>B07 +2.732</title></rect>
+<rect x="552.5" y="163.57924" width="17" height="81.42076" fill="#a03913"><title>D07 +4.523</title></rect>
+<g font-size="19" font-weight="600">
+<text x="85" y="338" fill="#163fc1">E08</text>
+<path d="M303 249v11" stroke="#132539" stroke-width="1.5"/><text x="303" y="280" text-anchor="middle">A03</text>
+<text x="503" y="178" fill="#a03913">D07</text>
+</g>
+<text x="26" y="394" font-size="21" fill="#163fc1" font-weight="bold">5 regions improved</text>
+<text x="574" y="394" text-anchor="end" font-size="21" fill="#a03913" font-weight="bold">19 got worse</text>
+<text x="26" y="428" font-size="16">Contains modified Copernicus Sentinel data 2020.</text>
+<text x="26" y="449" font-size="16">Experiment and figure by OpenAI Codex.</text>
+</g></svg>

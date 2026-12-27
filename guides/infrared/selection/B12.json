@@ -1,0 +1,316 @@
+{
+  "attempts": [
+    {
+      "id": "S2B_17SNV_20200826_0_L2A",
+      "result": "accepted",
+      "scl": {
+        "asset": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/17/S/NV/2020/8/S2B_17SNV_20200826_0_L2A/SCL.tif",
+        "compressed": "bbbe1bd416b30b2f9f0fb034578e221071220f886b2f58a500ece0c2c38c8f4c",
+        "decoded": "5f6d37f168e12aaa525183e360b20fc8f66a34197ef36db2f67824bb982c973f",
+        "etag": "\"89049e1a71df0892b42dfd4e2309129f\"",
+        "header": "336d2254b80840fc853cc2ca445b2c66339d83cecb02be726182ec98a6ba2ded",
+        "size": 2035232,
+        "start": 921218,
+        "stop": 930279
+      }
+    }
+  ],
+  "catalog": {
+    "eligible": 9,
+    "matched": 17,
+    "search": {
+      "etag": null,
+      "range": null,
+      "remaining_pages": [],
+      "sha256": "793b53dc2ece1aa8f700c14338f94164fc0b46c6a7ea760541a5cd3c0540ba80",
+      "total": null,
+      "url": "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=-80.4010%2C35.8990%2C-80.3990%2C35.9010&datetime=2020-06-01T00%3A00%3A00Z%2F2020-09-15T23%3A59%3A59Z&limit=200&query=%7B%22eo%3Acloud_cover%22%3A%7B%22lte%22%3A20%7D%7D"
+    }
+  },
+  "chosen": {
+    "assets": {
+      "blue": {
+        "asset": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/17/S/NV/2020/8/S2B_17SNV_20200826_0_L2A/B02.tif",
+        "compressed": "7affeaa57cf0aa42bd8ba0f94c757f0ea0081fc2a437d5cd38fb5d17a5b4df04",
+        "decoded": "3a922358814855b314cc7c201219568ecc1ba86e8d481da546344ce746758a84",
+        "etag": "\"f6c9e6648f19fc887124d75a4446f640-25\"",
+        "header": "a1a73e285e2dc2e37796452074b63f0cf59403fc5a6fc743684d9e103ce62d87",
+        "size": 204183154,
+        "start": 87742301,
+        "stop": 89061892
+      },
+      "green": {
+        "asset": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/17/S/NV/2020/8/S2B_17SNV_20200826_0_L2A/B03.tif",
+        "compressed": "0cd7d44cb733c904468fcc3cce18b12c07f20621ed86580bfe8488272cfb6a83",
+        "decoded": "b1eb6d7df0018eeab13730736510cadecfd46ee71a1a4368e64bfee1a694921c",
+        "etag": "\"e8085b09d24dd7ae296d4735af8b67fb-26\"",
+        "header": "ca9f524b7fab9065079e4aca1ad25ddef9ca438c72b76571a99ee260f0562630",
+        "size": 215828461,
+        "start": 92678812,
+        "stop": 94085983
+      },
+      "nir": {
+        "asset": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/17/S/NV/2020/8/S2B_17SNV_20200826_0_L2A/B08.tif",
+        "compressed": "7ee6317d79a7466bb6fdd7d71876032a627fbd8f2041c92bf13f9a1f7009832a",
+        "decoded": "9bb13012d5b73afa4255251004d39ad99017588e26133264d466bfe69bd5b6f0",
+        "etag": "\"66a1812e15474d74c98f40333a2ac6f3-31\"",
+        "header": "d4570cea4b0f5f74a0bb6cecd08512a5ac9e31d322eb64849d3a5e0895c6cda9",
+        "size": 251707104,
+        "start": 107225342,
+        "stop": 108870405
+      },
+      "red": {
+        "asset": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/17/S/NV/2020/8/S2B_17SNV_20200826_0_L2A/B04.tif",
+        "compressed": "8b429a82771d788a4c48d1c87145d3e1bdeccb6e9fa86274109e72439f0bed01",
+        "decoded": "e234909c4f227a6d8f1fc07e17d468b953694fd6157d87f8e731e6e480fb1e00",
+        "etag": "\"c05e4931b979ba0d93f4282b8510fb3a-26\"",
+        "header": "e28a8ad17227364d47317aff1f1dd4074c76687f58cacc5b90b17834c0f40211",
+        "size": 212787090,
+        "start": 91901436,
+        "stop": 93287258
+      },
+      "scl": {
+        "asset": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/17/S/NV/2020/8/S2B_17SNV_20200826_0_L2A/SCL.tif",
+        "compressed": "bbbe1bd416b30b2f9f0fb034578e221071220f886b2f58a500ece0c2c38c8f4c",
+        "decoded": "5f6d37f168e12aaa525183e360b20fc8f66a34197ef36db2f67824bb982c973f",
+        "etag": "\"89049e1a71df0892b42dfd4e2309129f\"",
+        "header": "336d2254b80840fc853cc2ca445b2c66339d83cecb02be726182ec98a6ba2ded",
+        "size": 2035232,
+        "start": 921218,
+        "stop": 930279
+      }
+    },
+    "band_order": [
+      "blue",
+      "green",
+      "red",
+      "nir"
+    ],
+    "block_col": 5120,
+    "block_row": 2048,
+    "chip": "85ee3ff19fba7aba32a4896708bddd39f0c5f3444f888464ba183b1bfe7606a8",
+    "cloud_pct": 0.395443,
+    "datatake": "GS2B_20200826T155829_018141_N02.14",
+    "epsg": 32617,
+    "granule": "S2B_OPER_MSI_L2A_TL_EPAE_20200826T202013_A018141_T17SNV_N02.14",
+    "item": "S2B_17SNV_20200826_0_L2A",
+    "platform": "sentinel-2b",
+    "processing": "02.14",
+    "product": "S2B_MSIL2A_20200826T155829_N0214_R097_T17SNV_20200826T202013.SAFE",
+    "properties": {
+      "blue": {
+        "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/17/S/NV/2020/8/S2B_17SNV_20200826_0_L2A/B02.tif",
+        "proj:shape": [
+          10980,
+          10980
+        ],
+        "proj:transform": [
+          10,
+          0,
+          499980,
+          0,
+          -10,
+          4000020
+        ],
+        "raster:bands": [
+          {
+            "bits_per_sample": 15,
+            "data_type": "uint16",
+            "nodata": 0,
+            "offset": 0,
+            "scale": 0.0001,
+            "spatial_resolution": 10
+          }
+        ]
+      },
+      "green": {
+        "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/17/S/NV/2020/8/S2B_17SNV_20200826_0_L2A/B03.tif",
+        "proj:shape": [
+          10980,
+          10980
+        ],
+        "proj:transform": [
+          10,
+          0,
+          499980,
+          0,
+          -10,
+          4000020
+        ],
+        "raster:bands": [
+          {
+            "bits_per_sample": 15,
+            "data_type": "uint16",
+            "nodata": 0,
+            "offset": 0,
+            "scale": 0.0001,
+            "spatial_resolution": 10
+          }
+        ]
+      },
+      "nir": {
+        "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/17/S/NV/2020/8/S2B_17SNV_20200826_0_L2A/B08.tif",
+        "proj:shape": [
+          10980,
+          10980
+        ],
+        "proj:transform": [
+          10,
+          0,
+          499980,
+          0,
+          -10,
+          4000020
+        ],
+        "raster:bands": [
+          {
+            "bits_per_sample": 15,
+            "data_type": "uint16",
+            "nodata": 0,
+            "offset": 0,
+            "scale": 0.0001,
+            "spatial_resolution": 10
+          }
+        ]
+      },
+      "red": {
+        "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/17/S/NV/2020/8/S2B_17SNV_20200826_0_L2A/B04.tif",
+        "proj:shape": [
+          10980,
+          10980
+        ],
+        "proj:transform": [
+          10,
+          0,
+          499980,
+          0,
+          -10,
+          4000020
+        ],
+        "raster:bands": [
+          {
+            "bits_per_sample": 15,
+            "data_type": "uint16",
+            "nodata": 0,
+            "offset": 0,
+            "scale": 0.0001,
+            "spatial_resolution": 10
+          }
+        ]
+      },
+      "scl": {
+        "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/17/S/NV/2020/8/S2B_17SNV_20200826_0_L2A/SCL.tif",
+        "proj:shape": [
+          5490,
+          5490
+        ],
+        "proj:transform": [
+          20,
+          0,
+          499980,
+          0,
+          -20,
+          4000020
+        ],
+        "raster:bands": [
+          {
+            "data_type": "uint8",
+            "nodata": 0,
+            "spatial_resolution": 20
+          }
+        ]
+      }
+    },
+    "tile": "MGRS-17SNV",
+    "timestamp": "2020-08-26T16:13:32.848000Z",
+    "windows": [
+      {
+        "chip": "ab797c7de8d03613c7cb05c7116e1870ea3538a37a7c3dc54d557b0f91dd98e0",
+        "col": 5360,
+        "corners": [
+          [
+            -80.40616739826022,
+            35.91262297341729
+          ],
+          [
+            -80.3884353290973,
+            35.912533968838815
+          ],
+          [
+            -80.38854630923075,
+            35.89810905403341
+          ],
+          [
+            -80.40627516103743,
+            35.89819801173663
+          ]
+        ],
+        "lat": 35.905366333588255,
+        "lon": -80.39735604940643,
+        "mask": "abb37acbde61913d8ddf6699a63233e795c630d589d0a3a6f43b5d4d7a119f22",
+        "row": 2560,
+        "scl_counts": {
+          "4": 6354,
+          "5": 46,
+          "6": 0
+        },
+        "transform": [
+          10,
+          0,
+          553580,
+          0,
+          -10,
+          3974420
+        ],
+        "valid_cells": 6400
+      },
+      {
+        "chip": "510826b71b307d9c2e18a521cd758f1662aa52960029da15277c30d55e669e6e",
+        "col": 5136,
+        "corners": [
+          [
+            -80.43084773820293,
+            35.93293815720322
+          ],
+          [
+            -80.41311105417277,
+            35.93285275537116
+          ],
+          [
+            -80.413217635985,
+            35.9184278243311
+          ],
+          [
+            -80.43095109937961,
+            35.91851318119587
+          ]
+        ],
+        "lat": 35.92568331135285,
+        "lon": -80.42203188193508,
+        "mask": "16f49996a9b5f04143f8145035f06e3412b53840b5dc8371f8402d1853a65c2d",
+        "row": 2336,
+        "scl_counts": {
+          "4": 6327,
+          "5": 73,
+          "6": 0
+        },
+        "transform": [
+          10,
+          0,
+          551340,
+          0,
+          -10,
+          3976660
+        ],
+        "valid_cells": 6400
+      }
+    ]
+  },
+  "design": {
+    "group": "B4",
+    "lat": 35.9,
+    "lon": -80.4,
+    "region": "B12",
+    "split": "test"
+  }
+}
