@@ -11,21 +11,48 @@ My current interests include volatility surfaces, market microstructure, robust
 portfolio risk, point-in-time data, and the engineering that makes quantitative
 results auditable.
 
-## Evidence snapshot
-
-| Project | Current completed evidence | Boundary |
-| --- | --- | --- |
-| **[quant-pricer-cpp v0.4](https://github.com/MateoBodon/quant-pricer-cpp/releases/tag/v0.4.0)** | Portfolio risk at **`20.18×` / `20.25M` positions/s**; exact stress at **`27.92×` / `32.13M` cells/s**; worst QuantLib price error `3.91e-14`; **32/32** concurrent replays bitwise identical | Deterministic Black–Scholes European risk/stress; recorded Apple M3 Pro protocol—not forecasting or live P&L |
-| **[microalpha v0.3](https://github.com/MateoBodon/microalpha/releases/tag/v0.3.0)** | 2017–2025 OOS risk case: **Sharpe `1.04`**, volatility `11.37%`, max drawdown `−15.31%` vs market `0.83`, `19.25%`, `−34.22%`; Audit Lab catches four injected backtest failures | Reproducible risk-management and correctness evidence; no differential-return claim (`p=0.467`) |
-
 ## Selected work
 
-| Project | What it demonstrates |
-| --- | --- |
-| **[quant-pricer-cpp](https://github.com/MateoBodon/quant-pricer-cpp)** | C++20/Python derivatives system spanning portfolio risk and exact stress, analytic pricing, Monte Carlo/QMC, PDE, Heston, exotics, Greeks, and independent numerical validation |
-| **[microalpha](https://github.com/MateoBodon/microalpha)** | Event-driven quantitative engineering lab pairing a real-data market-risk case with point-in-time guards, `t+1` execution, costed walk-forward evaluation, and an adversarial Audit Lab |
-| **[Wheat Tightness](https://github.com/MateoBodon/wheat_project)** | Official-source commodity research system with an explainable scorecard, scenarios, deck, provenance, and frozen as-of conclusions |
-| **[Magnetic Corne Cases](https://github.com/MateoBodon/Corne-Case-Accesorie-Design)** | Original 3D-printable keyboard, travel-case, and wrist-rest system used by the split-keyboard community |
+### [C++ option pricing and portfolio risk](https://github.com/MateoBodon/quant-pricer-cpp/tree/codex/ticket-100-deterministic-greeks)
+
+The underlying can trade below a European call’s strike today while the call is
+certain to pay off in a zero-volatility model. The library priced one such call correctly but
+gave it a delta of zero. The repair reduced mismatches from **248 to 0**
+on 448 targeted cases away from the exercise boundary.
+
+[Check the calculation](https://github.com/MateoBodon/quant-pricer-cpp/blob/fd52fa42d2c198630743f16e3406598610ee8f29/docs/agent_runs/20261227_040042_ticket-100_deterministic-greeks/RESULTS.md) · [Historical v0.4.0 benchmark](https://github.com/MateoBodon/quant-pricer-cpp/releases/tag/v0.4.0)
+
+The earlier Apple M3 Pro benchmark processed **20.25 million positions/s**
+on a book of 100,000 calls and **32.13 million scenario cells/s** in a
+separate stress test. The correctness repair is on the source branch.
+
+### [Microalpha · how to check a backtest](https://github.com/MateoBodon/microalpha/tree/6c1e66a930d97962910aaad5caa0582702ef3d9e)
+
+A report can charge the wrong commission and still pass a checksum test.
+The replay catches all **16** deliberately altered ledgers after their
+hashes are recomputed.
+
+In 2,198 historical sessions, volatility targeting reduced the worst drawdown
+from 34.22% to 15.31% and earned less than the market. Excess Sharpe was
+0.83 against 0.71. The paired interval includes zero. The separate test
+of differential return gave `p=0.4665`. This sample does not establish alpha.
+
+[Inspect the comparisons](https://github.com/MateoBodon/microalpha/blob/6c1e66a930d97962910aaad5caa0582702ef3d9e/docs/market-case.md) · [Original v0.3.0 release](https://github.com/MateoBodon/microalpha/releases/tag/v0.3.0)
+
+### Computational economics
+
+- [Learning from Prices](https://github.com/MateoBodon/learning-from-prices-reproduction/blob/9cc1f676775f146569219a4ef8f382282cefc03a/docs/PARTIAL_ORBIT.md) · Correcting the first update changes 13,125 of 32,400 reported convergence entries. All 8,100 stability classifications survive. [Download the interactive comparison](https://github.com/MateoBodon/MateoBodon/blob/main/guides/convergence.html) using **Download raw file**, then open it in your browser. [Check both tables](https://github.com/MateoBodon/MateoBodon/blob/main/guides/verify_grid.py).
+- [Auction fees](https://github.com/MateoBodon/auction-fee-financing-reproduction/tree/1aa2b113cbddc4df5c4505113c4ffbaa06cfcb58) · Why two very different fees can give the same chance of a successful auction.
+- [Collateral and Treasury scarcity](https://github.com/MateoBodon/collateral-eligibility-reproduction/tree/32bb704c02234e21324c456a6f184fed2436303b) · Three examples in which fixing investor quantities reverses the result.
+
+### Forecasting and hardware
+
+- [Wheat Tightness](https://github.com/MateoBodon/wheat_project) · A dated commodity scorecard with official data, scenarios and the evidence available at the forecast date.
+- [Magnetic Corne cases](https://github.com/MateoBodon/Corne-Case-Accesorie-Design/tree/adcbfeffed6d0d01ccf00ff59eed3532a81b33c2/Choc-5col-Thick) · A split keyboard, cover and wrist rest. The numbered guide shows which magnet positions the two accessories share. The checker tests the exported geometry.
+
+OpenAI Codex contributed the new pricing fix, market replay, numerical
+corrections, supplemental checks and illustrated guides. Each project
+describes its sources, contributors and limits.
 
 ## How I work
 
