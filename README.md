@@ -1,74 +1,77 @@
 # Mateo Bodon
 
-### Quant research · numerical methods · research engineering
+I study applied mathematics at Yale. I work on pricing, market data and
+numerical methods. One question I keep coming back to is how a calculation
+can pass its tests and still give the wrong answer.
 
-I'm an Applied Mathematics, Computer Science & Economics student at Yale. I
-build systems that turn market questions into reproducible evidence—from modern
-C++ pricing engines and leakage-aware backtests to commodity and
-prediction-market research packages.
+[Portfolio](https://mateobodon.com/) · [Two-asset risk lab](https://mateobodon.com/risk-lab) · [Magnetic keyboard cases](https://mateobodon.com/work/corne)
 
-My current interests include volatility surfaces, market microstructure, robust
-portfolio risk, point-in-time data, and the engineering that makes quantitative
-results auditable.
+## Can a correct price give you the wrong hedge?
 
-## Selected work
+A stock trades at 98. A call with a strike of 100 costs 1.90. If the stock
+rises by a dollar, what happens to the call?
 
-The interactive examples run offline. On each HTML page, choose **Download raw
-file**, then open the saved file in a browser.
+With a year left, zero volatility, a 5% rate and a 1% dividend yield, the
+call gains about **99 cents**. The old code got both prices right but
+reported a delta of zero. The missing test was simple. Compare the reported
+delta with the change in the discounted payoff.
 
-### [C++ option pricing and portfolio risk](https://github.com/MateoBodon/quant-pricer-cpp/tree/f47ff9278290f8f91ec7ecaf5e769569a53c9a84)
+<img src="https://raw.githubusercontent.com/MateoBodon/quant-pricer-cpp/032cb979daad5b6b50f3c40934f22c8e1b48d12a/docs/images/forward-boundary.svg" alt="Zero-volatility call value starts rising at a spot of 96.08. At 98 the slope is 0.99005." width="544">
 
-The underlying can trade below a European call’s strike today while the call is
-certain to pay off in a zero-volatility model. The library priced one such call correctly but
-gave it a delta of zero. The repair reduced mismatches from **248 to 0**
-on 448 targeted cases away from the exercise boundary.
+I maintain the [C++20 library and Python bindings](https://github.com/MateoBodon/quant-pricer-cpp/tree/032cb979daad5b6b50f3c40934f22c8e1b48d12a).
+On the corrected branch, failures away from the exercise boundary fell
+from 248 to zero in 448 targeted cases. The [v0.4.0 timings](https://github.com/MateoBodon/quant-pricer-cpp/blob/032cb979daad5b6b50f3c40934f22c8e1b48d12a/docs/product/DERIVATIVES_SYSTEM_HUB.md)
+describe the earlier release.
 
-<img src="https://raw.githubusercontent.com/MateoBodon/quant-pricer-cpp/f47ff9278290f8f91ec7ecaf5e769569a53c9a84/docs/images/forward-boundary.svg" alt="A zero-volatility call with strike 100 starts gaining value at spot 96.08. At spot 98 its slope is 0.99005." width="544">
+[Move the stock price](https://mateobodon.com/work/quant-pricer) · [Check the calculation](https://github.com/MateoBodon/quant-pricer-cpp/blob/032cb979daad5b6b50f3c40934f22c8e1b48d12a/docs/product/DETERMINISTIC_GREEKS.md) · [Test a deliberate nine-hour error in vega](https://github.com/MateoBodon/quant-pricer-cpp/blob/032cb979daad5b6b50f3c40934f22c8e1b48d12a/docs/product/FRACTIONAL_VEGA.md)
 
-[Explore the 480 cases](https://github.com/MateoBodon/quant-pricer-cpp/blob/f47ff9278290f8f91ec7ecaf5e769569a53c9a84/docs/images/zero-volatility.html) · [Check the calculation](https://github.com/MateoBodon/quant-pricer-cpp/blob/fd52fa42d2c198630743f16e3406598610ee8f29/docs/agent_runs/20261227_040042_ticket-100_deterministic-greeks/RESULTS.md) · [Historical v0.4.0 benchmark](https://github.com/MateoBodon/quant-pricer-cpp/releases/tag/v0.4.0)
+## Learning from Prices
 
-The earlier Apple M3 Pro benchmark processed **20.25 million positions/s**
-on a book of 100,000 calls and **32.13 million scenario cells/s** in a
-separate stress test. The correctness repair is on the source branch.
+A formula in my [September preprint](https://doi.org/10.21203/rs.3.rs-10743822/v1)
+paired a starting weight with a weight from the next update. Aligning the
+two changed **13,125 of 32,400** answers about the first listed update
+from which the path stays within tolerance through update 1,000. The same 1,833 of 8,100 settings remain unstable. The
+[reading note](https://mateobodon.com/work/finite-learning-v1) shows how
+to read Figure 2 and Appendix B alongside the corrected calculation.
 
-### [Microalpha · how to check a backtest](https://github.com/MateoBodon/microalpha/tree/6c1e66a930d97962910aaad5caa0582702ef3d9e)
+[Look up any setting](https://mateobodon.com/work/learning-from-prices) · [Rebuild the tables](https://github.com/MateoBodon/learning-from-prices-reproduction/tree/f67344e3146c8ff1bb588f06d9c1719d64636ec7) · [Trace the first update](https://github.com/MateoBodon/learning-from-prices-reproduction/blob/f67344e3146c8ff1bb588f06d9c1719d64636ec7/docs/PARTIAL_ORBIT.md)
 
-A report can charge the wrong commission and still pass a checksum test.
-The replay catches all **16** deliberately altered ledgers after their
-hashes are recomputed.
+## Microalpha
 
-In 2,198 historical sessions, volatility targeting reduced the worst drawdown
-from 34.22% to 15.31% and earned less than the market. Excess Sharpe was
-0.83 against 0.71. The paired interval includes zero. The separate four-lookback test of mean
-differential return against the fixed allocation gave `p=0.4665`. This sample does not establish alpha.
+A backtest can charge the wrong commission, hash the resulting ledger
+and pass every file check. A replay that recalculates costs caught all
+16 altered copies of a synthetic ledger after their hashes were updated.
 
-[Change the benchmark](guides/risk.html) · [Inspect the comparisons](https://github.com/MateoBodon/microalpha/blob/6c1e66a930d97962910aaad5caa0582702ef3d9e/docs/market-case.md) · [Original v0.3.0 release](https://github.com/MateoBodon/microalpha/releases/tag/v0.3.0)
+In a simulation from January 2017 through September 2025, targeting
+volatility cut the worst drawdown from 34.22% to 15.31%. It also earned
+less than the market. Could holding less stock have done much the same
+thing? Against a fixed allocation, the difference in Sharpe ratios
+computed after subtracting cash returns was 0.122. A paired 95% bootstrap interval ran from −0.240 to +0.478 with blocks
+averaging 15 trading days. The interval includes zero.
 
-### Computational economics
+[Replay a trading day](https://mateobodon.com/work/microalpha) · [Check the Python engine](https://github.com/MateoBodon/microalpha/tree/6c1e66a930d97962910aaad5caa0582702ef3d9e) · [Inspect the assumptions](https://github.com/MateoBodon/microalpha/blob/6c1e66a930d97962910aaad5caa0582702ef3d9e/docs/market-case.md)
 
-- [Learning from Prices](https://github.com/MateoBodon/learning-from-prices-reproduction/blob/9cc1f676775f146569219a4ef8f382282cefc03a/docs/PARTIAL_ORBIT.md) · Correcting the first update changes 13,125 of 32,400 reported convergence entries. All 8,100 stability classifications survive. [Download the interactive comparison](https://github.com/MateoBodon/MateoBodon/blob/main/guides/convergence.html) using **Download raw file**, then open it in your browser. [Check both tables](https://github.com/MateoBodon/MateoBodon/blob/main/guides/verify_grid.py).
-- [Auction fees](https://github.com/MateoBodon/auction-fee-financing-reproduction/tree/1aa2b113cbddc4df5c4505113c4ffbaa06cfcb58) · Why two very different fees can give the same chance of a successful auction.
-- [Collateral and Treasury scarcity](https://github.com/MateoBodon/collateral-eligibility-reproduction/tree/32bb704c02234e21324c456a6f184fed2436303b) · Three examples in which fixing investor quantities reverses the result.
+## Three other questions
 
-### Forecasting and hardware
+- [How can two fees give a 50% chance of success?](https://mateobodon.com/work/auction-fees) One relies on a single entrant. The other covers the losses in some auctions with two entrants. [Auction calculation](https://github.com/MateoBodon/auction-fee-financing-reproduction/tree/311b5c0c10d9a50f37149785285ff8605dcdd8a2)
+- [Can saving bills make them scarcer?](https://mateobodon.com/work/collateral) A fund uses fewer Treasury bills per unit. Investors buy more units. [Clearing equations](https://github.com/MateoBodon/collateral-eligibility-reproduction/tree/4ef06629b6367c2d55efc2c83bf6bf2247ae50a2)
+- [Which magnets do two accessories share?](https://mateobodon.com/work/corne) A travel cover and a wrist rest snap onto the same keyboard shell. Six positions on each half serve both. [Corne files and design credits](https://github.com/MateoBodon/Corne-Case-Accesorie-Design/tree/0ddfc56a09430e4f1f01909f93e55fdde143a390)
 
-- [Wheat Tightness](https://github.com/MateoBodon/wheat_project) · A dated commodity scorecard with official data, scenarios and the evidence available at the forecast date.
-- [Magnetic Corne cases](https://github.com/MateoBodon/Corne-Case-Accesorie-Design/tree/0ddfc56a09430e4f1f01909f93e55fdde143a390) · A split keyboard, cover and wrist rest. The numbered guide shows which magnet positions the two accessories share. The checker tests the exported geometry.
+I also worked on team forecasts for [wheat](https://github.com/MateoBodon/wheat_project/tree/f6a1a33cb740c10de517bfad93630532dfc162e1)
+and [gasoline](https://mateobodon.com/work/gasoline-forecast).
 
-OpenAI Codex contributed the new pricing fix, market replay, numerical
-corrections, supplemental checks and illustrated guides. Each project
-describes its sources, contributors and limits.
+### Offline guides and credits
 
-## How I work
+Download the raw HTML for [hedging](https://github.com/MateoBodon/quant-pricer-cpp/blob/032cb979daad5b6b50f3c40934f22c8e1b48d12a/docs/images/zero-volatility.html),
+[convergence](https://github.com/MateoBodon/MateoBodon/blob/6fe14b47764be526c64448425158a2f5d2e6413f/guides/convergence.html)
+or [risk](https://github.com/MateoBodon/MateoBodon/blob/6fe14b47764be526c64448425158a2f5d2e6413f/guides/risk.html)
+and open the file in a browser. The [grid checker](https://github.com/MateoBodon/MateoBodon/blob/6fe14b47764be526c64448425158a2f5d2e6413f/guides/verify_grid.py)
+compares the offline guide with the two source tables.
 
-- **Chronology before performance** — point-in-time inputs, explicit clocks, and
-  no silent lookahead.
-- **Costs and uncertainty are first-class** — turnover, slippage, borrow,
-  confidence intervals, baselines, and stress tests belong beside the result.
-- **Independent checks beat confident prose** — cross-engine parity,
-  walk-forward evaluation, falsification tests, and reproducible artifacts.
-- **Claims match the evidence** — descriptive risk reduction, synthetic
-  correctness controls, and investable alpha are kept explicitly distinct.
+OpenAI Codex implemented the recent pricing and learning corrections,
+the backtest replay and statistical checks, the additional economics
+and geometry checks, and the interactive guides. The project notes
+distinguish these additions from the original work.
 
 ## Working toolkit
 
