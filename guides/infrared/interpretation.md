@@ -16,7 +16,7 @@ Before searching a separate year, the [second protocol](PROTOCOL.md) fixed the s
 
 Between June 1 and September 15, 2020, 69 locations passed. Three did not. D03 was assigned to training and E09 and F12 to validation. Each accepted location contributes up to four nonoverlapping windows of 160 × 160 pixels. The mask allows scene classes 4, 5 and 6, with classes 4 or 5 covering at least 80%. All four bands must have positive digital numbers.
 
-| Split | Sites accepted | Fields |
+| Split | Sites kept | Fields |
 |:--|--:|--:|
 | Training | 35 of 36 | 119 |
 | Validation | 10 of 12 | 40 |
@@ -61,7 +61,7 @@ The four-band model needed at least 1% lower mean error and an upper bound below
 
 Each row reports the change in mean error when adding color to infrared, in **millionths of reflectance**. A positive change means larger errors. The first row uses the planned blur.
 
-| Test | Change | 95% interval |
+| Test | Gap | 95% interval |
 |:--|--:|:--|
 | Original blur | +61 | −12 to +124 |
 | Strong edges | +80 | −56 to +212 |

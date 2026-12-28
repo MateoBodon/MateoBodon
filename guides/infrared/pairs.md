@@ -12,11 +12,11 @@ The largest difference came from field 4 of region D07, observed on August 25, 2
 
 Any fixed rule that receives just those three numbers and the field ID must give both pixels the same answer. Even the midpoint, 3,986, misses each reading by 1,274 units. Move the answer either way and one miss grows. This is the largest gap, chosen after looking through the sample. The middle pair differs by just 64 units.
 
-| Pair | A | B | Gap |
-|:--|--:|--:|--:|
-| Middle | 2,824 | 2,888 | 64 |
-| Largest | 2,712 | 5,260 | 2,548 |
-| Equal | 1,782 | 1,782 | 0 |
+| Pair | Readings | Gap |
+|:--|:--|--:|
+| Middle | 2,824 vs 2,888 | 64 |
+| Largest | 2,712 vs 5,260 | 2,548 |
+| Equal | 1,782 vs 1,782 | 0 |
 
 The [observation file](reference/pair-summary.json) records zero-based row and column inside the central crop. Fields start at 1 in register order. Sort pairs by absolute gap, region, field and then the two row-major positions. The display uses the upper middle pair, the last pair and the first pair.
 
