@@ -16,10 +16,11 @@ def render(path):
     if len(ids) != 24 or not all(-6 < x < 6 for x in values) or values != sorted(values):
         raise ValueError("wrong sample")
     left, right = "#163fc1", "#a03913"
-    parts = ['''<svg xmlns="http://www.w3.org/2000/svg" width="600" height="466" viewBox="0 0 600 466" role="img" aria-labelledby="title desc">
+    parts = ['''<svg xmlns="http://www.w3.org/2000/svg" width="600" height="448" viewBox="0 0 600 448" role="img" aria-labelledby="title desc">
 <title id="title">What changed when the network saw color?</title>
 <desc id="desc">In five test regions the four-band model reduced near-infrared error. In nineteen it increased error. The 95 percent interval for the average includes zero. One unit is 0.0001 reflectance. Contains modified Copernicus Sentinel data 2020.</desc>
-<path fill="#eff4fa" d="M0 0h600v466H0z"/>
+<metadata>Study and chart by Codex.</metadata>
+<path fill="#eff4fa" d="M0 0h600v448H0z"/>
 <g font-family="Arial, sans-serif" fill="#132539">
 <text x="26" y="44" font-size="27" font-weight="bold">What changed when the model saw color?</text>
 <text x="26" y="79" font-size="21">Four-band error minus infrared-only error</text>
@@ -44,7 +45,6 @@ def render(path):
 <text x="26" y="394" font-size="21" fill="#163fc1" font-weight="bold">5 regions improved</text>
 <text x="574" y="394" text-anchor="end" font-size="21" fill="#a03913" font-weight="bold">19 got worse</text>
 <text x="26" y="428" font-size="16">Contains modified Copernicus Sentinel data 2020.</text>
-<text x="26" y="449" font-size="16">Experiment and figure by OpenAI Codex.</text>
 </g></svg>'''])
     path.write_text("\n".join(parts) + "\n", encoding="utf8")
 

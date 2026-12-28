@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>What changed when risk fell? · Microalpha</title>
+<title>What did changing exposure buy? · Microalpha</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#162d37;--ocean:#00675d;--rust:#a43a19;--line:#cedcd8;--quiet:#465f66;--mist:#ecf4f2}
@@ -26,11 +26,10 @@ button:hover:not([aria-pressed=true]){background:var(--mist)}
 small,.small{font-size:.88rem;color:var(--quiet)}label{font-size:.94rem;font-weight:650;max-width:100%}label select{display:block;margin:4px 0}
 table{width:100%;border-collapse:collapse;margin:17px 0 13px;table-layout:fixed;text-align:right}
 th,td{padding:11px 5px;border-bottom:1px solid var(--line)}th:first-child{text-align:left;width:28%}
-th{font-size:.94rem}td{font-weight:600}tr.current{background:var(--mist)}
+th{font-size:.94rem}td{font-weight:600}[data-against=static_risk_matched] :is(th,td):nth-child(4),[data-against=market] :is(th,td):nth-child(3){background:var(--mist)}
 .note{border-left:4px solid var(--ocean);background:var(--mist);padding:14px 17px;margin-top:18px}
 .twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .change{font-weight:700;font-size:clamp(1.5rem,3.4vw,2.2rem);letter-spacing:-.04em;line-height:1.3}
-.kicker{color:var(--rust);text-transform:uppercase;letter-spacing:.085em;font-weight:750;font-size:.75rem;margin-bottom:9px}
 #band{display:block;width:100%;margin:8px auto 0}
 details{margin:18px 0}summary{cursor:pointer;font-weight:650}details p{margin-top:12px}
 footer{border-bottom:0;border-top:1px solid var(--line);padding-top:16px}code{overflow-wrap:anywhere}
@@ -40,37 +39,34 @@ footer{border-bottom:0;border-top:1px solid var(--line);padding-top:16px}code{ov
 <body>
 <main>
 <header><b>Microalpha &nbsp; / &nbsp; Historical simulation</b><span>January 2017 – September 2025 · 2,198 sessions</span></header>
-<h1>What changed when risk fell?</h1>
-<p class="lede">A strategy that cut exposure in volatile markets had a smaller drawdown than the market. It also earned less. A second comparison helps separate the value of changing exposure from the effect of simply holding less of the market.</p>
-<noscript>Enable JavaScript to change the comparisons, or open the source table linked at the bottom.</noscript>
+<h1>What did changing exposure buy?</h1>
+<p class="lede">The volatility rule lost 15.31% in its worst drawdown. Holding 62.5% in U.S. stocks and the rest in cash lost 22.38%. Both aimed for 10% volatility. The rule earned more than the fixed mix and less than the market.</p>
+<noscript><style>main section{display:none}</style><p>Annual returns were 11.77% for the rule, 10.67% for the fixed mix and 15.14% for the market. Only the rule paid modeled trading costs. All three paired intervals for the excess Sharpe difference include zero. Enable JavaScript to change the comparison.</p></noscript>
 <section>
-<div class="kicker">01 &nbsp; / &nbsp; Choose a comparison</div>
-<h2>What would a fixed allocation have done?</h2>
-<div class="row"><div class="switch" role="group" aria-label="Compare risk target with"><button id="market" aria-pressed="true">US market</button><button id="static" aria-pressed="false">Fixed allocation</button></div><small>Target is net of modeled costs.</small></div>
+<h2 id="comparison">How did the rule compare with a fixed allocation?</h2>
+<div class="row"><div class="switch" role="group" aria-label="Compare the volatility rule with"><button id="static" aria-pressed="true">Fixed allocation</button><button id="market" aria-pressed="false">U.S. market</button></div><small>Only the volatility rule pays modeled costs.</small></div>
 <div class="twocol box" aria-live="polite"><div><small>Annual return gap</small><div id="return" class="change"></div></div><div><small>Drawdown gap</small><div id="drawdown" class="change"></div></div></div>
 <table aria-label="Portfolio results">
-<thead><tr><th scope="col">Measure</th><th scope="col">Target</th><th scope="col">Market</th><th scope="col">Fixed</th></tr></thead><tbody id="values"></tbody></table>
-<p class="small">Gaps are target relative to the selected comparison, in percentage points. A positive drawdown gap means a smaller loss. Annual return is compounded. Drawdown includes initial wealth.</p>
+<thead><tr><th scope="col">Measure</th><th scope="col">Rule</th><th scope="col">Market</th><th scope="col">Fixed</th></tr></thead><tbody id="values"></tbody></table>
+<p class="small">Gaps subtract the comparison from the rule in percentage points. A positive drawdown gap means a smaller loss. Each portfolio has its own peaks and troughs. The calculation includes starting wealth and compounds returns over 252 sessions a year.</p>
 <p class="note" id="explain"></p>
-<details><summary>How were the positions set?</summary><p>The strategy uses the previous 21 sessions to target 10% annual volatility and caps exposure at 1.5 times capital. The fixed portfolio holds about 62.5% in the market and the rest in cash. It was calibrated on 2010–16 data to the same target. Its realized volatility differs.</p><p>The simulation charges changes in target weights, ignores drift, treats both benchmarks as frictionless and finances leverage at the cash rate. Replaying the recorded sample cannot establish historical availability of every input or executable prices.</p></details>
+<details><summary>How were the positions set?</summary><p>The rule divides its 10% volatility target by the annualized volatility of daily market returns above cash over the last 21 sessions. It caps exposure at 150% of capital. Each new weight takes effect the next session. The fixed allocation uses the same target with volatility estimated over 2010–16 and resets to about 62.5% in stocks each day.</p><p>The model charges the rule for changes in the desired weight. It ignores drift, lets both benchmarks trade for free and finances leverage at the cash rate. A replay cannot show that each input was available in real time or that trades would have filled at the recorded prices.</p></details>
 </section>
 <section>
-<div class="kicker">02 &nbsp; / &nbsp; Change the return definition</div>
 <h2>Does a lower weight improve Sharpe?</h2>
 <div class="switch" role="group" aria-label="Daily returns used for the ratio"><button id="gross" aria-pressed="false">Total returns · v0.3</button><button id="excess" aria-pressed="true">Subtract cash each day</button></div>
-<table aria-label="Comparison of annualized ratios"><thead><tr><th id="measure" scope="col">Ratio</th><th scope="col">Target</th><th scope="col">Market</th><th scope="col">Fixed</th></tr></thead><tbody id="ratios"></tbody></table>
+<table aria-label="Comparison of annualized ratios"><thead><tr><th id="measure" scope="col">Ratio</th><th scope="col">Rule</th><th scope="col">Market</th><th scope="col">Fixed</th></tr></thead><tbody id="ratios"></tbody></table>
 <div id="lesson" aria-live="polite"></div>
-<details><summary>Check the cancellation</summary><p>Let X be market return minus the same day’s cash return. The fixed portfolio earns wX above cash with w ≈ 0.625002. Its mean and standard deviation both scale by w. For a constant positive weight they cancel in the ratio. Changing weights over time need not cancel.</p><p>Both definitions multiply the sample mean of daily returns by √252 and divide by the sample standard deviation of those same returns. Subtracting daily cash changes both quantities. Dividing a compounded annual return by volatility would give another number.</p></details>
+<details><summary>Check the cancellation</summary><p>Let X be market return minus the same day’s cash return. The fixed portfolio earns wX above cash with w ≈ 0.625002. Its mean and standard deviation both scale by w. For a constant positive weight they cancel in the ratio. The cancellation holds in every paired resample too. That is why switching between the fixed mix and the market leaves the excess Sharpe interval unchanged. The rule changes weights over time, so the same argument need not hold for it.</p><p>Both definitions multiply the sample mean of daily returns by √252 and divide by the sample standard deviation of those same returns. Subtracting daily cash changes both quantities. Dividing a compounded annual return by volatility would give another number.</p></details>
 </section>
 <section>
-<div class="kicker">03 &nbsp; / &nbsp; Check the uncertainty</div>
 <h2>How precise is the excess Sharpe gap?</h2>
 <div class="row"><label>Average block length<select id="length"><option value="5">5 sessions</option><option value="15" selected>15 sessions</option><option value="60">60 sessions</option></select></label><div><small id="against"></small><div id="delta" class="change"></div></div></div>
 <svg id="band" role="img" aria-label="Paired interval for the difference in excess Sharpe"></svg>
 <p id="interval" class="note" aria-live="polite"></p>
-<details><summary>What about the corrected p-value?</summary><p>The intervals above resample the realized paths together in 1,024 stationary bootstrap draws for each block length. These are descriptive percentile intervals. They assume stationarity and condition on this strategy. The experiment does not refit the strategy or reserve a new holdout.</p><p>The four-lookback selection test asks about <b>mean differential return</b> against the fixed allocation. It uses a separate 1,999 draws and reports p = 0.4665. That number is not a p-value for the Sharpe chart. This sample does not establish alpha.</p></details>
+<details><summary>What about the corrected p-value?</summary><p>The intervals above resample the realized paths together in 1,024 stationary bootstrap draws for each block length. These are descriptive percentile intervals. They assume stationarity and condition on this strategy. The experiment does not refit the strategy or reserve a new holdout.</p><p>The four-lookback selection test asks about <b>mean differential return</b> against the fixed allocation. It uses a separate 1,999 draws and reports p = 0.4665. That test concerns mean returns. The intervals in the chart concern excess Sharpe. Neither establishes alpha.</p></details>
 </section>
-<footer><a href="https://github.com/MateoBodon/microalpha/blob/6c1e66a930d97962910aaad5caa0582702ef3d9e/docs/market-case.md">Study, assumptions and reproduction</a><span>OpenAI Codex prepared this guide from published aggregates.</span></footer>
+<footer><a href="https://mateobodon.com/work/microalpha">Study and assumptions</a><a href="https://github.com/MateoBodon/microalpha/blob/89a31f7ce2705893d5be9ab5c5fa48c9eb417af5/docs/assets/market_case/metrics.json">Original estimates</a><a href="https://github.com/MateoBodon/microalpha/blob/89a31f7ce2705893d5be9ab5c5fa48c9eb417af5/src/microalpha/market_replay.py">Recalculation</a><span>Codex checked the estimates and built this guide.</span></footer>
 </main>
 <script id="metrics" type="application/json">{
   "strategy_net": {
@@ -132,34 +128,36 @@ footer{border-bottom:0;border-top:1px solid var(--line);padding-top:16px}code{ov
 const get=k=>document.getElementById(k), data=JSON.parse(get('metrics').textContent);
 const keys=['strategy_net','market','static_risk_matched'];
 const pct=n=>(100*n).toFixed(2).replace('-','−')+'%', sign=(n,d=3)=>(n>0?'+':'')+n.toFixed(d).replace('-','−');
-let index=1, excess=true;
+let index=2, excess=true;
 const fields=[['Return','annualized_return'],['Volatility','annualized_volatility'],['Drawdown','drawdown_from_initial_capital']];
 function toggle(k,s){get(k).setAttribute('aria-pressed',String(s))}
 function row(h,cells){return '<tr><th scope="row">'+h+'</th>'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>'}
 function panel(){
  const a=data.strategy_net,b=data[keys[index]],annual=100*(a.annualized_return-b.annualized_return),loss=100*(a.drawdown_from_initial_capital-b.drawdown_from_initial_capital);
  toggle('market',index===1);toggle('static',index===2);
+ get('comparison').textContent='How did the rule compare with '+(index===1?'the U.S. market?':'a fixed allocation?');
+ get('values').closest('table').dataset.against=keys[index];
  get('return').textContent=sign(annual,2)+' pp';get('drawdown').textContent=sign(loss,2)+' pp';
  get('values').innerHTML=fields.map(([title,f])=>row(title,keys.map(k=>pct(data[k][f])))).join('');
- get('explain').textContent=index===1?'Relative to the market, the target gave up 3.37 percentage points of annual return. The peak-to-trough loss was 18.91 points smaller. Now try the fixed allocation.':'Against a portfolio that held about 62.5% in the market, the target earned 1.10 percentage points more per year and lost 7.07 points less in its worst drawdown. It is a closer comparison, but realized volatility still differs.';
+ get('explain').textContent=index===1?'The rule gave up 3.37 percentage points of annual return relative to the market. Its worst loss was 18.91 points smaller.':'The rule earned 1.10 percentage points more per year than the fixed mix. Its worst loss was 7.07 points smaller. Realized volatility differed by about 0.66 percentage points.';
  gap();
 }
 function ratio(){
  toggle('gross',!excess);toggle('excess',excess);
  get('measure').textContent=excess?'Excess':'Total';
  get('ratios').innerHTML=row(excess?'Sharpe':'Ratio', keys.map(k=>data[k][excess?'excess_sharpe':'total_return_ratio'].toFixed(4)));
- get('lesson').textContent=excess?'The fixed portfolio and market both have an excess Sharpe of 0.7058. A constant positive market weight changes the size of the daily excess returns, while leaving their ratio of mean to standard deviation unchanged.':'The original report used total returns. The fixed portfolio appears to beat the market by 0.074 on that measure. Subtract the same day’s cash return from each series and the apparent advantage disappears.';
+ get('lesson').textContent=excess?'The fixed mix and market tie at 0.7058. Cutting exposure by a constant fraction scales the mean excess return and its standard deviation equally.':'The original report used total returns. The fixed portfolio appears to beat the market by 0.074 on that measure. Subtract the same day’s cash return from each series and the apparent advantage disappears.';
 }
 function gap(){
  const [lo,hi]=data.intervals[get('length').value][keys[index]],delta=data.strategy_net.excess_sharpe-data[keys[index]].excess_sharpe;
- get('against').textContent='Target minus '+(index===1?'market':'fixed allocation');get('delta').textContent=sign(delta);
+ get('against').textContent='Rule minus '+(index===1?'market':'fixed allocation');get('delta').textContent=sign(delta);
  const s=get('band'),w=Math.max(212,s.clientWidth),x=n=>20+(n+.32)/.86*(w-40);
  s.setAttribute('viewBox','0 0 '+w+' 128');
  s.setAttribute('aria-label','Excess Sharpe gap '+sign(delta)+'. Paired 95% interval from '+sign(lo)+' to '+sign(hi)+'.');
  s.innerHTML='<path stroke="#b8cbc7" d="M20 74H'+(w-20)+'"/><path d="M'+x(0)+' 18V92" stroke="#2a4447" stroke-width="1.7" stroke-dasharray="4 3"/>'+
  '<path d="M'+x(lo)+' 59H'+x(hi)+'" stroke="#00675d" stroke-width="6" stroke-linecap="round"/><circle r="7" fill="#a43a19" stroke="white" stroke-width="2" cx="'+x(delta)+'" cy="59"/>'+
  [[lo,43],[hi,43],[delta,20],[0,108]].map(([n,y])=>'<text font-size="13" text-anchor="middle" x="'+x(n)+'" y="'+y+'" fill="#162d37">'+(n?sign(n):'Zero')+'</text>').join('');
- get('interval').textContent='The paired 95% interval runs from '+sign(lo)+' to '+sign(hi)+'. The intervals include zero at all three block lengths. The history is consistent with either an advantage or a disadvantage.';
+ get('interval').textContent='The paired 95% interval runs from '+sign(lo)+' to '+sign(hi)+'. The intervals include zero at all three block lengths. This history leaves the value of changing exposure uncertain.';
 }
 get('gross').onclick=()=>{excess=false;ratio()};get('excess').onclick=()=>{excess=true;ratio()};
 get('market').onclick=()=>{index=1;panel()};get('static').onclick=()=>{index=2;panel()};

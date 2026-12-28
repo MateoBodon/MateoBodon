@@ -2,7 +2,7 @@
 
 In 4,388 of the 4,444 pairs with the same recorded color, the near-infrared readings differed. An exact color match was rare. Only **8,684 of 801,792 pixels (1.08%)** shared all three visible readings with another pixel in the same field. Here a field means a 960 m square in an image.
 
-OpenAI Codex carried out this follow-up on the public images from the [infrared study](README.md). It uses no model predictions or lab imagery. The comparison concerns the information in a single pixel. A model that can see nearby pixels or a coarse infrared image has a different task.
+Both readings come directly from Sentinel-2. The [reconstruction study](README.md) lets its models see neighboring pixels and a coarse infrared image. Here the only inputs are the field and one pixel’s recorded red, green and blue values.
 
 [Field counts](reference/pairs.csv) · [Selected observations](reference/pair-summary.json) · [Calculation](pairs.py)
 
@@ -11,8 +11,6 @@ OpenAI Codex carried out this follow-up on the public images from the [infrared 
 The largest difference came from field 4 of region D07, observed on August 25, 2020. Both pixels recorded 379 in red, 595 in green and 414 in blue. Their near-infrared readings were **2,712 and 5,260**. The values are recorded integers. In these files, dividing by 10,000 gives surface reflectance.
 
 Any fixed rule that receives just those three numbers and the field ID must give both pixels the same answer. Even the midpoint, 3,986, misses each reading by 1,274 units. Move the answer either way and one miss grows. This is the largest gap, chosen after looking through the sample. The middle pair differs by just 64 units.
-
-Recorded near-infrared readings and their absolute difference
 
 | Pair | A | B | Gap |
 |:--|--:|--:|--:|
@@ -54,5 +52,7 @@ OPEN_COG_ACCESS=1 python -B pairs.py --rebuild
 ```
 
 Omit `OPEN_COG_ACCESS=1` to use an existing cache offline. The rebuild checks all field summaries, the selected observations, the median and the loss bounds. A changed file or missing image stops the check.
+
+Codex calculated the matches using the study’s public images. No lab imagery or model predictions enter the comparison.
 
 Contains modified Copernicus Sentinel data 2020. [Sentinel data licence](https://cds.climate.copernicus.eu/licences/ec-sentinel) · [Sentinel-2 Level-2A](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/S2L2A.html) · [Dataset and original protocol](PROTOCOL.md)

@@ -1,8 +1,6 @@
 # What the comparison can tell us
 
-**Experiment and analysis by OpenAI Codex.** These measurements describe a public-data reconstruction exercise. They do not evaluate Mateo Bodon’s earlier lab model.
-
-Start with the strongest comparison. When color is added, mean regional near-infrared error changes by +0.00006092 reflectance against the network selected on validation. The paired 95% interval runs from −0.00001171 to +0.00012415. Five regions improve, nineteen get worse. The interval admits a small benefit as well as a small penalty. Keep infrared alone for this exercise. Nothing here establishes that visible light is uninformative in general.
+Keep the infrared-only network for these images. Adding color reduced error in five regions and raised it in nineteen. Mean error rose by 0.00006092 reflectance. The paired 95% interval runs from −0.00001171 to +0.00012415, leaving room for a small benefit or a small penalty.
 
 [Run the checks](README.md) · [Study plan](PROTOCOL.md) · [Every regional measurement](reference/regional-measures.csv) · [Independent readback](reference/independent.json)
 
@@ -18,11 +16,11 @@ Before searching a separate year, the [second protocol](PROTOCOL.md) fixed the s
 
 Between June 1 and September 15, 2020, 69 locations passed. Three did not. D03 was assigned to training and E09 and F12 to validation. Each accepted location contributes up to four nonoverlapping windows of 160 × 160 pixels. The mask allows scene classes 4, 5 and 6, with classes 4 or 5 covering at least 80%. All four bands must have positive digital numbers.
 
-| Use | Planned sites | Accepted sites | Fields |
-|:--|--:|--:|--:|
-| Training | 36 | 35 | 119 |
-| Validation | 12 | 10 | 40 |
-| Test | 24 | 24 | 87 |
+| Split | Sites accepted | Fields |
+|:--|--:|--:|
+| Training | 35 of 36 | 119 |
+| Validation | 10 of 12 | 40 |
+| Test | 24 of 24 | 87 |
 
 The [site register](reference/regions.csv) records each split, location and acquisition. The [geographic check](reference/data-audit.json) compared 29,786 pairs of field centers in different regions, including 18,593 pairs across splits. The minimum distance was 247.264 km. It also checked 345 source blocks, band registration, mask placement and field hashes. The study does not independently rediscover every rejected scene.
 
@@ -61,14 +59,16 @@ For the central 96 × 96 pixels in each field, pool the squared errors across th
 
 The four-band model needed at least 1% lower mean error and an upper bound below −0.0001 against the selected control, plus a negative upper bound against the infrared-only network. Here those two comparators coincide. The masked comparison also had to favor four bands to isolate a color benefit. None of those conditions held. Mean error rose in all three paired single-seed comparisons.
 
-| Four bands minus infrared alone | Mean change | 95% interval |
+Each row reports the change in mean error when adding color to infrared, in **millionths of reflectance**. A positive change means larger errors. The first row uses the planned blur.
+
+| Test | Change | 95% interval |
 |:--|--:|:--|
-| Nominal degradation | +0.000061 | −0.000012 to +0.000124 |
-| Strong edges | +0.000080 | −0.000056 to +0.000212 |
-| Error after reducing back to the input grid | +0.000096 | +0.000079 to +0.000115 |
-| No additional blur | +0.000052 | −0.000016 to +0.000116 |
-| Blur standard deviation 1.25 pixels | +0.000069 | −0.000009 to +0.000131 |
-| Central 64 × 64 pixels | +0.000073 | −0.000019 to +0.000158 |
+| Original blur | +61 | −12 to +124 |
+| Strong edges | +80 | −56 to +212 |
+| Reduced back to the input grid | +96 | +79 to +115 |
+| No additional blur | +52 | −16 to +116 |
+| Blur with σ of 1.25 pixels | +69 | −9 to +131 |
+| Central 64 × 64 pixels | +73 | −19 to +158 |
 
 The strong-edge subset uses the top decile of reference gradient magnitude in each region. The 64-pixel check increases the border around the scored area. A separate choice omitting the longer backprojection methods again selected the infrared network. The median regional gap was +0.00008650. Leaving out any one latitude band kept the mean positive. The smallest gap was +0.00004137 and the largest +0.00008722 across those six omissions. The infrared-only network also reproduced its coarse input more closely in all 24 regions. Neither additional blur setting rescued the claim.
 
@@ -76,32 +76,39 @@ The [display generator](display.py) orders regions by the nominal paired differe
 
 ## When two errors cancel
 
-Take a pixel with near-infrared 0.40 and red 0.10. The normalized difference vegetation index, (infrared − red) ÷ (infrared + red), equals 0.60. Predict both values 10% low and the index stays at 0.60. Now fix only infrared. The index becomes 0.31 ÷ 0.49, approximately 0.633. A better reconstruction of one band can make a ratio worse.
+In 14 of the 24 regions, the four-band network did worse on infrared error and better on both spectral scores. One reason to look closer is that a ratio can conceal error in its inputs.
 
-Spectral angle asks about direction in four-dimensional reflectance space. A common positive rescaling leaves direction unchanged. Both the ratio and the angle therefore convey different information from direct image error.
+The normalized difference vegetation index (NDVI) divides infrared minus red by infrared plus red. Multiplying both bands by the same positive factor leaves the ratio unchanged. A common rescaling of all four bands likewise preserves the direction measured by spectral angle.
 
-In fourteen regions the four-band method did better than the infrared-only network on both secondary scores while infrared RMSE rose. The first two rows use bicubic color as planned. The last two are a **post hoc diagnostic**. The scorer kept the nominal infrared estimates fixed and replaced only the reconstructed color bands with their measured values.
+In the planned comparison, both networks used the same three interpolated colors for scoring. A **post hoc check** kept the infrared estimates fixed and used the measured colors instead. The comparison averages the change in error from using four bands in place of infrared alone across the same 24 regions.
 
-| Shared color used to score | Four-band change | 95% interval | Regions improved |
-|:--|--:|:--|--:|
-| Bicubic, NDVI absolute error | −0.00016346 | −0.00028213 to −0.00006580 | 18/24 |
-| Bicubic, angle | −0.009340° | −0.015608° to −0.004239° | 20/24 |
-| Measured, NDVI absolute error | +0.00002944 | −0.00004587 to +0.00008756 | 5/24 |
-| Measured, angle | +0.001913° | −0.002698° to +0.005420° | 5/24 |
+- **NDVI error** fell by 0.00016346 with interpolated red. With measured red it rose by 0.00002944.
+- **Spectral angle** fell by 0.009340° with interpolated colors. With measured colors it rose by 0.001913°.
 
-Both means changed sign. The later intervals cross zero. This establishes sensitivity to the companion colors used in scoring. It does not establish why the networks made their predictions. Even bicubic interpolation had slightly lower means on both original spectral measures than the four-band model, with 12 regional wins on each and intervals crossing zero.
+<details>
+<summary>Regional wins and paired 95% intervals</summary>
+
+With interpolated colors, four bands improved NDVI error in 18 regions (−0.00028213 to −0.00006580) and angle in 20 (−0.015608° to −0.004239°). With measured colors, the corresponding counts were five (−0.00004587 to +0.00008756) and five (−0.002698° to +0.005420°).
+
+</details>
+
+Both intervals cross zero when the scorer uses measured colors. The reversal shows how scoring affects the result. It cannot explain the networks’ predictions. Even bicubic interpolation had slightly lower means on both original spectral measures than the four-band model, with 12 regional wins on each and intervals crossing zero.
 
 Of 801,792 pixels, 142 were excluded from both spectral measures because measured red plus infrared was below 0.05. Restricting nominal infrared RMSE to that mask changes the paired gap to +0.00006093. The exact mask uses the sum of two observed digital numbers, with 500 included. Three pixels were exactly on that boundary. Comparing the independently converted reflectances with 0.05 gave the same mask for all 801,792 pixels here. Estimated NDVI denominators hit the 0.05 floor 17 times for four bands and 18 times for infrared alone. No invalid spectral norms occurred. The [per-region archive](reference/test-scores.json) includes counts and bias for every method.
 
-| Reconstructed band | Mean regional bias | Mean RMSE | Pixels below 0 or above 1 |
-|:--|--:|--:|--:|
-| Blue, shared | +0.00000289 | 0.006252 | 0 |
-| Green, shared | +0.00000349 | 0.007603 | 0 |
-| Red, shared | +0.00000460 | 0.010317 | 0 |
-| Infrared, bicubic | +0.00000826 | 0.018774 | 0 |
-| Infrared, infrared alone | +0.00000463 | 0.017249 | 1 |
-| Infrared, masked | +0.00000838 | 0.017287 | 0 |
-| Infrared, four bands | +0.00000927 | 0.017310 | 0 |
+Of the methods listed here, only the infrared-only network produced a value outside [0, 1]. It did so once. The three visible bands below were shared by the networks.
+
+Mean regional bias and RMSE use **millionths of reflectance** in this table.
+
+| Band or method | Bias | RMSE |
+|:--|--:|--:|
+| Blue | +2.89 | 6,252 |
+| Green | +3.49 | 7,603 |
+| Red | +4.60 | 10,317 |
+| Bicubic | +8.26 | 18,774 |
+| Infrared alone | +4.63 | 17,249 |
+| Masked | +8.38 | 17,287 |
+| Four bands | +9.27 | 17,310 |
 
 ## Reproduction and limits
 
@@ -109,6 +116,6 @@ On one Apple M3 Pro, the nine recorded neural fit times summed to 71.5 seconds. 
 
 A [clean environment](reference/reproduction.json) reconstructed all inputs from the cached public byte ranges, then repeated training, validation and scoring without changes. All 27 checkpoints, the validation table, the saved nominal predictions and the decisions matched byte for byte. Timing receipts naturally vary. The separate [NumPy network](sample.py) reproduced all 96 region-by-method RMSEs within 6 × 10⁻¹¹ reflectance on that host. A fresh A03 request also worked without a prefilled cache.
 
-The [measurement check](verify_measurements.py) independently recalculates the nominal regional results from the saved estimates and input pixels. A second Codex review supplied this implementation. It checks consistency and arithmetic. It cannot certify chronology or provide human peer review. The original protocols remain as written, including the description of the study as a private assessment when it began. No unsuccessful comparison was used to tune a new network on these test locations.
+Codex ran the study and implemented a second [measurement check](verify_measurements.py) from the saved estimates and input pixels. The check covers arithmetic and consistency. It cannot establish the order of the work or substitute for peer review. The original protocols remain unchanged. No failed comparison informed another round of training on the test locations. These measurements concern the new models built from public imagery, separate from Mateo Bodon’s earlier lab work.
 
 Contains modified Copernicus Sentinel data 2020. Contains modified Copernicus Sentinel data 2021.

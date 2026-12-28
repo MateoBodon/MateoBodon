@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 330" width="464" height="330" role="img" aria-labelledby="title detail">
+<title id="title">U.S. Treasury par yields at two September closes</title>
+<desc id="detail">The ten-year starts between the two-year and the three-month yield. The two shorter yields trade places.</desc>
+<rect width="464" height="330" rx="8" fill="#f6f8fa"/>
+<g fill="#17293e" font-size="23" font-family="Arial, Helvetica, sans-serif">
+<text x="19" y="36" text-anchor="start" font-weight="bold">Sep 30, 2022</text>
+<text x="445" y="36" text-anchor="end" font-weight="bold">Sep 30, 2024</text>
+<path d="M19 54H445 M19 281H445" stroke="#bcc8d4" fill="none"/>
+<path d="M151 146.85L313 222.45" stroke="#f6f8fa" stroke-width="9"/>
+<path d="M151 146.85L313 222.45" stroke="#1848bd" stroke-width="4"/>
+<g fill="#1848bd" font-weight="bold">
+<circle cx="151" cy="146.85" r="6"/>
+<circle cx="313" cy="222.45" r="6"/>
+<text x="137" y="154.85" text-anchor="end">2Y  4.22%</text>
+<text x="327" y="230.45">3.66%  2Y</text>
+</g>
+<path d="M151 199.50L313 202.20" stroke="#f6f8fa" stroke-width="9"/>
+<path d="M151 199.50L313 202.20" stroke="#17293e" stroke-width="4"/>
+<g fill="#17293e" font-weight="bold">
+<circle cx="151" cy="199.50" r="6"/>
+<circle cx="313" cy="202.20" r="6"/>
+<text x="137" y="207.50" text-anchor="end">10Y  3.83%</text>
+<text x="327" y="210.20">3.81%  10Y</text>
+</g>
+<path d="M151 267.00L313 78.00" stroke="#f6f8fa" stroke-width="9"/>
+<path d="M151 267.00L313 78.00" stroke="#aa390f" stroke-width="4"/>
+<g fill="#aa390f" font-weight="bold">
+<circle cx="151" cy="267.00" r="6"/>
+<circle cx="313" cy="78.00" r="6"/>
+<text x="137" y="275.00" text-anchor="end">3M  3.33%</text>
+<text x="327" y="86.00">4.73%  3M</text>
+</g>
+<text x="232" y="314" text-anchor="middle" fill="#384d62">U.S. Treasury par yields</text></g></svg>

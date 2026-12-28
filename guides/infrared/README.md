@@ -4,21 +4,31 @@ Adding red, green and blue reduced near-infrared error in **five of 24 test regi
 
 A simpler comparison would have suggested a clear win. The four-band network beat bicubic interpolation in every region. So did a network that saw infrared alone. That second network is the one to beat if the question is whether color helps.
 
-OpenAI Codex designed and ran this study for Mateo Bodon’s portfolio using public Sentinel-2 observations. Mateo’s earlier work adapting a four-band model motivated the question. The networks here are separate from the Yale project.
-
 ![Four-band minus infrared-only error across 24 regions. E08 is the largest improvement and D07 the largest loss.](regions.svg)
 
-The target is an observed 10 m image. Each input band was blurred and averaged in four-by-four blocks to make a 40 m grid. The test measures how well the models recover the original readings. It says nothing about detail finer than 10 m.
+Each model starts with Sentinel-2 observations blurred and averaged in four-by-four blocks. From that coarser 40 m grid, can it recover the original readings at 10 m? The experiment cannot assess detail finer than 10 m.
 
-| Comparator | Mean error | Four-band change | Paired 95% interval | Four-band wins |
-|:--|--:|--:|:--|--:|
-| Infrared-only network | 0.017249 | +0.000061 | −0.000012 to +0.000124 | 5/24 |
-| Same network with color masked | 0.017287 | +0.000023 | −0.000045 to +0.000081 | 7/24 |
-| Bicubic interpolation | 0.018774 | −0.001464 | −0.001823 to −0.001130 | 24/24 |
+| Method | Mean RMSE |
+|:--|--:|
+| Infrared alone | 0.017249 |
+| Color masked | 0.017287 |
+| Four bands | 0.017310 |
+| Bicubic | 0.018774 |
 
-Four-band mean error was 0.017310. Each score averages 24 regional root mean square errors in surface reflectance. Negative differences favor four bands. Intervals describe variation across these regions with the fitted models held fixed.
+Each score averages 24 regional root mean square errors in surface reflectance. As a second check, the same four-band architecture trained with all three standardized color inputs set to zero. Keeping the colors reduced error in seven of the 24 regions against this masked network.
 
-In a [follow-up on the original pixels](pairs.md), Codex found 4,444 pairs with identical recorded color in the same field. Those matches involved just 1.08% of all pixels. The calculation shows what color alone can tell us before we use spatial context.
+<details>
+<summary>Paired changes and 95% intervals</summary>
+
+Subtract the other method’s error from four-band error within each region. Negative differences favor four bands. The intervals reflect variation across the regions with the fitted models held fixed.
+
+- **Infrared alone** +0.000061 (−0.000012 to +0.000124)
+- **Color masked** +0.000023 (−0.000045 to +0.000081)
+- **Bicubic** −0.001464 (−0.001823 to −0.001130)
+
+</details>
+
+Across the same images, [4,444 pairs of pixels](pairs.md) shared the same field and recorded color. The infrared readings differed in 4,388 pairs. Only 1.08% of pixels had a match.
 
 [How two errors cancel in a vegetation index](interpretation.md#when-two-errors-cancel) · [Study design](PROTOCOL.md) · [Validation scores](reference/validation.csv) · [Test measurements](reference/regional-measures.csv) · [Site register](reference/regions.csv)
 
@@ -91,6 +101,8 @@ Inspect `holdout/decision.json` and `readback.json`. The independent scorer chec
 - The nine distributed checkpoints were trained for this study. No lab code or imagery, third-party weights or original satellite acquisitions are included.
 
 ## Observations and acknowledgments
+
+Mateo Bodon’s earlier work adapting a four-band model at Yale motivated the question. Codex designed and ran this separate study from public Sentinel-2 data. The results apply to the networks trained here.
 
 Contains modified Copernicus Sentinel data 2020. Contains modified Copernicus Sentinel data 2021.
 

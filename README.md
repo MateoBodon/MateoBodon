@@ -1,83 +1,41 @@
 # Mateo Bodon
 
-I study applied mathematics at Yale. I work on pricing, market data and
-numerical methods. One question I keep coming back to is how a calculation
-can pass its tests and still give the wrong answer.
+I study applied mathematics at Yale. I maintain [Quant Pricer](https://github.com/MateoBodon/quant-pricer-cpp), a C++ options library with Python bindings, and [Microalpha](https://github.com/MateoBodon/microalpha), a Python backtesting engine.
 
-[Portfolio](https://mateobodon.com/) · [Two-asset risk lab](https://mateobodon.com/risk-lab) · [Magnetic keyboard cases](https://mateobodon.com/work/corne)
+[Portfolio](https://mateobodon.com/) · [Research](https://mateobodon.com/#research) · [Corne cases](https://mateobodon.com/work/corne)
 
-## Can a correct price give you the wrong hedge?
+## Which part of the yield curve inverted?
 
-A stock trades at 98. A call with a strike of 100 costs 1.90. If the stock
-rises by a dollar, what happens to the call?
+The ten-year Treasury yield was **3.83%** on September 30, 2022, and **3.81%** on the same date in 2024. The two shorter yields traded places around it.
 
-With a year left, zero volatility, a 5% rate and a 1% dividend yield, the
-call gains about **99 cents**. The old code got both prices right but
-reported a delta of zero. The missing test was simple. Compare the reported
-delta with the change in the discounted payoff.
+[![U.S. Treasury par yields on September 30, 2022 and 2024. The two-year fell from 4.22% to 3.66%, the ten-year edged down from 3.83% to 3.81%, and the three-month rose from 3.33% to 4.73%.](guides/treasury/september.svg)](https://mateobodon.com/risk-lab?date=2024-09-30)
 
-<img src="https://raw.githubusercontent.com/MateoBodon/quant-pricer-cpp/032cb979daad5b6b50f3c40934f22c8e1b48d12a/docs/images/forward-boundary.svg" alt="Zero-volatility call value starts rising at a spot of 96.08. At 98 the slope is 0.99005." width="544">
+Subtract the two-year yield from the ten-year, then try the three-month instead. The two spreads had opposite signs on **233 of 998 dates** from 2022 through 2025. On 120 of those dates, both spreads were at least ten basis points from zero.
 
-I maintain the [C++20 library and Python bindings](https://github.com/MateoBodon/quant-pricer-cpp/tree/032cb979daad5b6b50f3c40934f22c8e1b48d12a).
-On the corrected branch, failures away from the exercise boundary fell
-from 248 to zero in 448 targeted cases. The [v0.4.0 timings](https://github.com/MateoBodon/quant-pricer-cpp/blob/032cb979daad5b6b50f3c40934f22c8e1b48d12a/docs/product/DERIVATIVES_SYSTEM_HUB.md)
-describe the earlier release.
+[Explore the daily yields](https://mateobodon.com/risk-lab?date=2022-09-30) · [Reproduce the comparison](guides/treasury/README.md)
 
-[Move the stock price](https://mateobodon.com/work/quant-pricer) · [Check the calculation](https://github.com/MateoBodon/quant-pricer-cpp/blob/032cb979daad5b6b50f3c40934f22c8e1b48d12a/docs/product/DETERMINISTIC_GREEKS.md) · [Test a deliberate nine-hour error in vega](https://github.com/MateoBodon/quant-pricer-cpp/blob/032cb979daad5b6b50f3c40934f22c8e1b48d12a/docs/product/FRACTIONAL_VEGA.md)
+## Pricing and risk
 
-## Learning from Prices
+**[When a price check misses a hedge error](https://mateobodon.com/work/quant-pricer)**
 
-A formula in my [September preprint](https://doi.org/10.21203/rs.3.rs-10743822/v1)
-paired a starting weight with a weight from the next update. Aligning the
-two changed **13,125 of 32,400** answers about the first listed update
-from which the path stays within tolerance through update 1,000. The same 1,833 of 8,100 settings remain unstable. The
-[reading note](https://mateobodon.com/work/finite-learning-v1) shows how
-to read Figure 2 and Appendix B alongside the corrected calculation.
+A call can finish in the money even when volatility is zero and the stock starts below the strike. The old code priced the call using the forward but checked today’s stock price to decide whether delta was zero. [The correction](https://github.com/MateoBodon/quant-pricer-cpp/commit/fd52fa42d2c198630743f16e3406598610ee8f29) uses the forward for both decisions.
 
-[Look up any setting](https://mateobodon.com/work/learning-from-prices) · [Rebuild the tables](https://github.com/MateoBodon/learning-from-prices-reproduction/tree/f67344e3146c8ff1bb588f06d9c1719d64636ec7) · [Trace the first update](https://github.com/MateoBodon/learning-from-prices-reproduction/blob/f67344e3146c8ff1bb588f06d9c1719d64636ec7/docs/PARTIAL_ORBIT.md)
+**[What a fixed mix of stocks and cash bought](https://mateobodon.com/work/microalpha)**
 
-## Microalpha
+In a U.S. backtest from January 2017 through September 2025, the worst loss from a peak was 34.22% for the market, 22.38% for a fixed mix and 15.31% for the volatility rule. The rule earned less than the market. The comparison with the fixed mix leaves a timing advantage uncertain. Only the rule paid modeled costs.
 
-A backtest can charge the wrong commission, hash the resulting ledger
-and pass every file check. A replay that recalculates costs caught all
-16 altered copies of a synthetic ledger after their hashes were updated.
+## Research
 
-In a simulation from January 2017 through September 2025, targeting
-volatility cut the worst drawdown from 34.22% to 15.31%. It also earned
-less than the market. Could holding less stock have done much the same
-thing? Against a fixed allocation, the difference in Sharpe ratios
-computed after subtracting cash returns was 0.122. A paired 95% bootstrap interval ran from −0.240 to +0.478 with blocks
-averaging 15 trading days. The interval includes zero.
+- **[Learning from Prices](https://mateobodon.com/work/learning-from-prices).** A formula in my [preprint](https://doi.org/10.21203/rs.3.rs-10743822/v1) paired coefficients from different updates. Aligning them changed 13,125 of 32,400 timing results. The same 1,833 settings remained unstable. [Corrected tables and code](https://github.com/MateoBodon/learning-from-prices-reproduction)
+- **[Auction fees](https://mateobodon.com/work/auction-fees).** In my two-bidder model, two fees can give an auction the same 50% chance of success. At the lower fee, auctions with one entrant account for all those successes. The higher fee needs some auctions with both bidders to succeed.
+- **[Treasury scarcity](https://mateobodon.com/work/collateral).** In my collateral model, a fund can use fewer bills per unit and still raise total demand when investors buy more units.
+- **[Satellite imagery](https://mateobodon.com/work/remote-sensing).** I worked on four-band imagery at Yale. A separate [study of public Sentinel-2 data](guides/infrared/pairs.md) found 4,444 pairs of pixels with identical recorded color. Their infrared readings differed in 4,388 pairs.
 
-[Replay a trading day](https://mateobodon.com/work/microalpha) · [Check the Python engine](https://github.com/MateoBodon/microalpha/tree/6c1e66a930d97962910aaad5caa0582702ef3d9e) · [Inspect the assumptions](https://github.com/MateoBodon/microalpha/blob/6c1e66a930d97962910aaad5caa0582702ef3d9e/docs/market-case.md)
+<details>
+<summary>Contributions and offline guides</summary>
 
-## Three other questions
+My original work and collaborators are described in the project notes. Codex carried out the Treasury and public satellite studies, implemented the hedge and learning corrections, checked the risk estimates and built the guides.
 
-- [How can two fees give a 50% chance of success?](https://mateobodon.com/work/auction-fees) One relies on a single entrant. The other covers the losses in some auctions with two entrants. [Auction calculation](https://github.com/MateoBodon/auction-fee-financing-reproduction/tree/311b5c0c10d9a50f37149785285ff8605dcdd8a2)
-- [Can saving bills make them scarcer?](https://mateobodon.com/work/collateral) A fund uses fewer Treasury bills per unit. Investors buy more units. [Clearing equations](https://github.com/MateoBodon/collateral-eligibility-reproduction/tree/4ef06629b6367c2d55efc2c83bf6bf2247ae50a2)
-- [Which magnets do two accessories share?](https://mateobodon.com/work/corne) A travel cover and a wrist rest snap onto the same keyboard shell. Six positions on each half serve both. [Corne files and design credits](https://github.com/MateoBodon/Corne-Case-Accesorie-Design/tree/0ddfc56a09430e4f1f01909f93e55fdde143a390)
+For an offline copy, use **Download raw file** on [the learning grid](guides/convergence.html) or [the risk comparison](guides/risk.html), then open the file in a browser. The [grid checker](guides/verify_grid.py) compares every entry with the source tables.
 
-I also worked on team forecasts for [wheat](https://github.com/MateoBodon/wheat_project/tree/f6a1a33cb740c10de517bfad93630532dfc162e1)
-and [gasoline](https://mateobodon.com/work/gasoline-forecast).
-
-### Offline guides and credits
-
-Download the raw HTML for [hedging](https://github.com/MateoBodon/quant-pricer-cpp/blob/032cb979daad5b6b50f3c40934f22c8e1b48d12a/docs/images/zero-volatility.html),
-[convergence](https://github.com/MateoBodon/MateoBodon/blob/6fe14b47764be526c64448425158a2f5d2e6413f/guides/convergence.html)
-or [risk](https://github.com/MateoBodon/MateoBodon/blob/6fe14b47764be526c64448425158a2f5d2e6413f/guides/risk.html)
-and open the file in a browser. The [grid checker](https://github.com/MateoBodon/MateoBodon/blob/6fe14b47764be526c64448425158a2f5d2e6413f/guides/verify_grid.py)
-compares the offline guide with the two source tables.
-
-OpenAI Codex implemented the recent pricing and learning corrections,
-the backtest replay and statistical checks, the additional economics
-and geometry checks, and the interactive guides. The project notes
-distinguish these additions from the original work.
-
-## Working toolkit
-
-`C++20` · `Python` · `SQL` · `kdb+/q` · `CMake` · `OpenMP` · `NumPy/pandas` ·
-`PyTorch` · `CVXPY` · `WRDS/CRSP` · `GitHub Actions`
-
-## Contact
-
-[mateo.bodon@yale.edu](mailto:mateo.bodon@yale.edu)
+</details>
