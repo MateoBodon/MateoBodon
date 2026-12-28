@@ -22,6 +22,8 @@ The calculation subtracts each shorter yield from the ten-year yield in whole ba
 
 Require both spreads to be at least 10 basis points from zero and 120 disagreements remain. At 25 basis points, 20 remain. The disagreements cluster. Two stretches, one in 2022 and one in 2024, account for 139 of the 233 dates.
 
+What about daily changes in those yields? [Seven groups of four](covariance/README.md) expose an impossible variance that passes every pairwise check.
+
 ## Reproduce the comparison
 
 Use Python 3.10 or newer in this directory. The first two commands run offline with the standard library. The third checks the snapshot against [Treasury’s XML feed](https://home.treasury.gov/treasury-daily-interest-rate-xml-feed) without changing it.

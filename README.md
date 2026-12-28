@@ -24,6 +24,10 @@ A call can finish in the money even when volatility is zero and the stock starts
 
 In a U.S. backtest from January 2017 through September 2025, the worst loss from a peak was 34.22% for the market, 22.38% for a fixed mix and 15.31% for the volatility rule. The rule earned less than the market. The comparison with the fixed mix leaves a timing advantage uncertain. Only the rule paid modeled costs.
 
+**[Can you change just one variance?](guides/treasury/covariance/README.md)**
+
+Substitute the 2024 variance of daily changes in the two-month Treasury yield into the 2023 covariance matrix. Every pair and every group of three looks possible. Seven groups of four imply a negative variance.
+
 ## Research
 
 - **[Learning from Prices](https://mateobodon.com/work/learning-from-prices).** A formula in my [preprint](https://doi.org/10.21203/rs.3.rs-10743822/v1) paired coefficients from different updates. Aligning them changed 13,125 of 32,400 timing results. The same 1,833 settings remained unstable. [Corrected tables and code](https://github.com/MateoBodon/learning-from-prices-reproduction)
