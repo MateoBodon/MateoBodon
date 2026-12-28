@@ -29,12 +29,13 @@ In a U.S. backtest from January 2017 through September 2025, the worst loss from
 - **[Learning from Prices](https://mateobodon.com/work/learning-from-prices).** A formula in my [preprint](https://doi.org/10.21203/rs.3.rs-10743822/v1) paired coefficients from different updates. Aligning them changed 13,125 of 32,400 timing results. The same 1,833 settings remained unstable. [Corrected tables and code](https://github.com/MateoBodon/learning-from-prices-reproduction)
 - **[Auction fees](https://mateobodon.com/work/auction-fees).** In my two-bidder model, two fees can give an auction the same 50% chance of success. At the lower fee, auctions with one entrant account for all those successes. The higher fee needs some auctions with both bidders to succeed.
 - **[Treasury scarcity](https://mateobodon.com/work/collateral).** In my collateral model, a fund can use fewer bills per unit and still raise total demand when investors buy more units.
+- **[Wheat and drought](guides/wheat/README.md).** In four states, drought in March 2026 overlapped 80% of the winter wheat area on USDA’s 2025 crop map and 25% of spring wheat and durum. Weighting both groups by each county’s total mapped wheat cuts the gap to 0.89 percentage points.
 - **[Satellite imagery](https://mateobodon.com/work/remote-sensing).** I worked on four-band imagery at Yale. A separate [study of public Sentinel-2 data](guides/infrared/pairs.md) found 4,444 pairs of pixels with identical recorded color. Their infrared readings differed in 4,388 pairs.
 
 <details>
 <summary>Contributions and offline guides</summary>
 
-My original work and collaborators are described in the project notes. Codex carried out the Treasury and public satellite studies, implemented the hedge and learning corrections, checked the risk estimates and built the guides.
+My original work and collaborators are described in the project notes. I contributed to the team’s wheat outlook. Codex carried out the Treasury, satellite and wheat map studies, implemented the hedge and learning corrections, checked the risk estimates and built the guides.
 
 For an offline copy, use **Download raw file** on [the learning grid](guides/convergence.html) or [the risk comparison](guides/risk.html), then open the file in a browser. The [grid checker](guides/verify_grid.py) compares every entry with the source tables.
 

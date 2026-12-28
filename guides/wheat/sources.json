@@ -1,0 +1,110 @@
+{
+  "20260324.zip": {
+    "group": "maps",
+    "bytes": 2191383,
+    "sha256": "97da98fd861b1718f5cdf50ff06899baa5c76a17a1611f64879faada587f62ee",
+    "url": "https://droughtmonitor.unl.edu/data/shapefiles_m/USDM_20260324_M.zip"
+  },
+  "20260331.zip": {
+    "group": "maps",
+    "bytes": 2258850,
+    "sha256": "ddee3592582bcf225666ab0fb1914004c0162a92344805745a53411caf9a3de3",
+    "url": "https://droughtmonitor.unl.edu/data/shapefiles_m/USDM_20260331_M.zip"
+  },
+  "MN-area.json": {
+    "group": "reports",
+    "bytes": 453,
+    "sha256": "58401cc64360b944e44d66c17b65686c982e12926ac242aa96bc2ec781b06c15",
+    "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=27&startdate=3/24/2026&enddate=3/31/2026&statisticsType=1"
+  },
+  "MN-counties.json": {
+    "group": "reports",
+    "bytes": 42424,
+    "sha256": "5c9944e9d5f1fd94fa73e45f562eeed4417fabce25b32a9e1bbdc7797ea65e30",
+    "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByArea?aoi=MN&startdate=3/24/2026&enddate=3/31/2026&statisticsType=1"
+  },
+  "MN-pct.json": {
+    "group": "reports",
+    "bytes": 429,
+    "sha256": "c46aa5811fc4191b35e23f03ea85644508baa42cd03b3d2e553019a7c2cce303",
+    "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=27&startdate=3/24/2026&enddate=3/31/2026&statisticsType=1"
+  },
+  "MT-area.json": {
+    "group": "reports",
+    "bytes": 462,
+    "sha256": "544c0f78b24d77e00013b32ec2b896b47d1b3d5672e080bd6572b2a3102ea4b0",
+    "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=30&startdate=3/24/2026&enddate=3/31/2026&statisticsType=1"
+  },
+  "MT-counties.json": {
+    "group": "reports",
+    "bytes": 27762,
+    "sha256": "2627fe4a8d5f6b439490db5acc376f8c71b6201fc88d49d790f24947d9cb3b1b",
+    "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByArea?aoi=MT&startdate=3/24/2026&enddate=3/31/2026&statisticsType=1"
+  },
+  "MT-pct.json": {
+    "group": "reports",
+    "bytes": 429,
+    "sha256": "731d25924e14a8f4b5cc81f554f3b1340c67a96875432ea58562b26e83040c8b",
+    "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=30&startdate=3/24/2026&enddate=3/31/2026&statisticsType=1"
+  },
+  "ND-area.json": {
+    "group": "reports",
+    "bytes": 437,
+    "sha256": "24df057d22b88e19fe2e24540bb2b61529a356d006d165b310106ae0944865dc",
+    "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=38&startdate=3/24/2026&enddate=3/31/2026&statisticsType=1"
+  },
+  "ND-counties.json": {
+    "group": "reports",
+    "bytes": 25695,
+    "sha256": "c095e4733c2dfeae3e15138133a7d2584512a97ed653e95e1983b7fa694fb9a3",
+    "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByArea?aoi=ND&startdate=3/24/2026&enddate=3/31/2026&statisticsType=1"
+  },
+  "ND-pct.json": {
+    "group": "reports",
+    "bytes": 425,
+    "sha256": "2836ded47c3e0dedd10f625a8cc1076ad16426055c4f99746e88baceabe2d9f4",
+    "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=38&startdate=3/24/2026&enddate=3/31/2026&statisticsType=1"
+  },
+  "SD-area.json": {
+    "group": "reports",
+    "bytes": 461,
+    "sha256": "2d41c96c233b3879881a30db793ea164d38e738caa7c448ba275158286799290",
+    "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=46&startdate=3/24/2026&enddate=3/31/2026&statisticsType=1"
+  },
+  "SD-counties.json": {
+    "group": "reports",
+    "bytes": 32362,
+    "sha256": "74e942f20c0d6a5225ffb6038dc9b257007fb74eb42494d15b6adb6ca38961e0",
+    "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByArea?aoi=SD&startdate=3/24/2026&enddate=3/31/2026&statisticsType=1"
+  },
+  "SD-pct.json": {
+    "group": "reports",
+    "bytes": 431,
+    "sha256": "0d1e087c1eb98a9fc74b581220397c09c983fe120be4894ff2d99d3b334c89c7",
+    "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=46&startdate=3/24/2026&enddate=3/31/2026&statisticsType=1"
+  },
+  "counties.zip": {
+    "group": "maps",
+    "bytes": 83989800,
+    "sha256": "9c6e9d9076abce2670d1de255de3710c35ecca00a7005d88e012dec52d95f763",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2025/COUNTY/tl_2025_us_county.zip"
+  },
+  "jan2024.zip": {
+    "group": "reports",
+    "bytes": 21335918,
+    "sha256": "6141fe44df6ad24d17edddc65348e8f978541945caa2392b83418809dd8ee73c",
+    "url": "https://www.fsa.usda.gov/sites/default/files/2025-01/FnNg0ix5oKdi.zip"
+  },
+  "jan2025.zip": {
+    "group": "reports",
+    "bytes": 22094328,
+    "sha256": "61fcc140126b3f16341aafb0abbac9e0bd5d6a8897c61567d0df364b5cc69264",
+    "url": "https://www.fsa.usda.gov/sites/default/files/2026-01/DoISjehvQfz9.ZIP"
+  },
+  "source25.zip": {
+    "group": "maps",
+    "bytes": 1887184211,
+    "sha256": "3621cf215579b1748b0949279539533e36861e3def64acaeef0b043e8981aa51",
+    "url": "https://www.nass.usda.gov/sites/default/files/Research_and_Science/Cropland/Release/datasets/2025_30m_cdls.zip"
+  }
+}

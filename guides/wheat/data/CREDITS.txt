@@ -1,0 +1,5 @@
+The U.S. Drought Monitor is jointly produced by the National Drought Mitigation Center at the University of Nebraska-Lincoln, the U.S. Department of Agriculture, the National Oceanic and Atmospheric Administration and NASA. Data courtesy of NDMC, via https://droughtmonitor.unl.edu.
+
+Crop classes from the U.S. Department of Agriculture, National Agricultural Statistics Service, 2025 Cropland Data Layer, 30 m product. County boundaries from the U.S. Census Bureau, 2025 TIGER/Line Shapefiles. Outlines are simplified for display. Reported wheat acres from the U.S. Department of Agriculture, Farm Service Agency, January reports for crop years 2024 and 2025.
+
+The geographic comparison is an independent calculation. The agencies supplied source data. Their terms apply to their respective files. See the study notes for the sources, transformations and limits of use.
