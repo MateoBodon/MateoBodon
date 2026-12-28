@@ -22,9 +22,9 @@ right require more.
 
 Take daily changes in the one-, two-, three- and six-month yields.
 Weight them **1, −7, 2, 1** and add. The 2023 series had a variance
-of 906.40 bp². Replacing only the two-month variance reduces that
-figure by 49 times the drop in the two-month variance, or 909.29 bp².
-The result is **−2.89 bp²**.
+of 906.40 bp². The [two-month variance](comparisons.csv) fell from
+23.12913 to 4.57213 bp². Its weight enters squared, so the reduction
+is 49 × 18.557, or 909.29 bp². Subtracting it leaves **−2.89 bp²**.
 
 No series had negative variance. The contradiction comes from combining
 two years in a way that no set of observations could satisfy.

@@ -20,6 +20,8 @@ Subtract the two-year yield from the ten-year, then try the three-month instead.
 
 A call can finish in the money even when volatility is zero and the stock starts below the strike. The old code priced the call using the forward but checked today’s stock price to decide whether delta was zero. [The correction](https://github.com/MateoBodon/quant-pricer-cpp/commit/fd52fa42d2c198630743f16e3406598610ee8f29) uses the forward for both decisions.
 
+In a two-year tree, an expiry-only model can get within a cent of three put prices that include the right to exercise early. [One more strike exposes the mistake](guides/exercise/README.md).
+
 **[What a fixed mix of stocks and cash bought](https://mateobodon.com/work/microalpha)**
 
 In a U.S. backtest from January 2017 through September 2025, the worst loss from a peak was 34.22% for the market, 22.38% for a fixed mix and 15.31% for the volatility rule. The rule earned less than the market. The comparison with the fixed mix leaves a timing advantage uncertain. Only the rule paid modeled costs.
