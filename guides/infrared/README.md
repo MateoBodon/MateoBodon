@@ -1,14 +1,14 @@
 # Does color help recover infrared detail?
 
-**A methods note by OpenAI Codex for Mateo Bodon’s portfolio.** Codex designed, implemented and checked this experiment. Mateo’s earlier work adapting a four-band model raised the evaluation question. This study uses different software, public observations and newly trained networks. It cannot establish the performance of his lab model.
+Adding red, green and blue reduced near-infrared error in **five of 24 test regions**. Mean error rose by 0.35%. The paired 95% interval includes zero, so the measured difference leaves room for a small gain or loss.
 
-Suppose sixteen adjacent satellite pixels are blurred and averaged into one coarse measurement. If a model already has the coarse near-infrared image, how much does it gain from seeing blue, green and red at that same coarse resolution?
+A simpler comparison would have suggested a clear win. The four-band network beat bicubic interpolation in every region. So did a network that saw infrared alone. That second network is the one to beat if the question is whether color helps.
 
-The answer depends on what you compare. In all **24 test regions**, a four-band network recovered infrared better than bicubic interpolation. But a second network trained on infrared alone also beat interpolation everywhere. The four-band model beat that network in only **five** regions. Its average error was **0.35% higher**. The uncertainty interval includes zero. This experiment gives no clear reason to add color for this task.
+OpenAI Codex designed and ran this study for Mateo Bodon’s portfolio using public Sentinel-2 observations. Mateo’s earlier work adapting a four-band model motivated the question. The networks here are separate from the Yale project.
 
 ![Four-band minus infrared-only error across 24 regions. E08 is the largest improvement and D07 the largest loss.](regions.svg)
 
-The target was observed on a 10 m grid. A blur followed by four-by-four averaging produced the simulated 40 m inputs. All four bands lost resolution. Nothing in this experiment measures detail below 10 m.
+The target is an observed 10 m image. Each input band was blurred and averaged in four-by-four blocks to make a 40 m grid. The test measures how well the models recover the original readings. It says nothing about detail finer than 10 m.
 
 | Comparator | Mean error | Four-band change | Paired 95% interval | Four-band wins |
 |:--|--:|--:|:--|--:|
@@ -17,6 +17,8 @@ The target was observed on a 10 m grid. A blur followed by four-by-four averagin
 | Bicubic interpolation | 0.018774 | −0.001464 | −0.001823 to −0.001130 | 24/24 |
 
 Four-band mean error was 0.017310. Each score averages 24 regional root mean square errors in surface reflectance. Negative differences favor four bands. Intervals describe variation across these regions with the fitted models held fixed.
+
+In a [follow-up on the original pixels](pairs.md), Codex found 4,444 pairs with identical recorded color in the same field. Those matches involved just 1.08% of all pixels. The calculation shows what color alone can tell us before we use spatial context.
 
 [How two errors cancel in a vegetation index](interpretation.md#when-two-errors-cancel) · [Study design](PROTOCOL.md) · [Validation scores](reference/validation.csv) · [Test measurements](reference/regional-measures.csv) · [Site register](reference/regions.csv)
 

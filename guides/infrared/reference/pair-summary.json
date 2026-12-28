@@ -1,0 +1,77 @@
+{
+  "attribution": "Contains modified Copernicus Sentinel data 2020",
+  "regions": 24,
+  "fields": 87,
+  "pixels": 801792,
+  "matched_pixels": 8684,
+  "repeated_triples": 4309,
+  "pairs": 4444,
+  "different": 4388,
+  "gap_ge_100": 1686,
+  "min_exact_misses": 4319,
+  "min_rmse": 0.0015116217,
+  "mean_region_fraction_different": 0.989564978,
+  "median_gap_dn": 64.0,
+  "examples": {
+    "upper_middle": {
+      "region": "C03",
+      "field": 4,
+      "rgb": [
+        2088,
+        1442,
+        1104
+      ],
+      "pixel_a": [
+        8,
+        86
+      ],
+      "pixel_b": [
+        19,
+        84
+      ],
+      "nir_a": 2824,
+      "nir_b": 2888,
+      "gap_dn": 64
+    },
+    "largest": {
+      "region": "D07",
+      "field": 4,
+      "rgb": [
+        379,
+        595,
+        414
+      ],
+      "pixel_a": [
+        31,
+        51
+      ],
+      "pixel_b": [
+        95,
+        48
+      ],
+      "nir_a": 2712,
+      "nir_b": 5260,
+      "gap_dn": 2548
+    },
+    "equal": {
+      "region": "A03",
+      "field": 2,
+      "rgb": [
+        1306,
+        933,
+        648
+      ],
+      "pixel_a": [
+        22,
+        54
+      ],
+      "pixel_b": [
+        28,
+        57
+      ],
+      "nir_a": 1782,
+      "nir_b": 1782,
+      "gap_dn": 0
+    }
+  }
+}
