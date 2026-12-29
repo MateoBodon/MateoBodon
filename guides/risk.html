@@ -72,7 +72,7 @@ details p{max-width:86ch}
 <main>
 <h1>Volatility targeting in U.S. equities</h1>
 <p class="intro">Cutting exposure as volatility rose reduced the worst loss from a peak. A <strong>fixed mix of stocks and cash</strong> also absorbed much of the market’s decline without trying to time it.</p>
-<noscript><style>.tools{display:none}</style><p>From January 2017 through September 2025, annual returns were 11.77% for the rule, 10.67% for the fixed mix and 15.14% for the market. The deepest losses from a peak were 15.31%, 22.38% and 34.22% respectively. Only the rule paid modeled trading costs. All three paired intervals for the excess Sharpe difference include zero. Enable JavaScript to explore the comparisons.</p></noscript>
+<noscript><style>.tools{display:none}noscript p{margin:14px 0}</style><p>From January 2017 through September 2025, annualized returns were 11.77% for the rule, 10.67% for the fixed mix and 15.14% for the market. The deepest losses from a peak were 15.31%, 22.38% and 34.22% respectively.</p><p>The backtest uses market and cash returns from the Kenneth R. French Data Library. Only the rule paid modeled trading costs. All three paired intervals for the excess Sharpe difference include zero. Enable JavaScript to explore the comparisons.</p></noscript>
 <div class="tools">
 <section class="summary" aria-labelledby="period">
 <div class="split">
@@ -223,7 +223,22 @@ function gap(){
  });
  s.innerHTML=svg;s.setAttribute('aria-label','Sharpe gap '+sign(delta)+'. Paired 95% intervals by average block length. '+labels.join('. ')+'.');
 }
-get('gross').onclick=()=>{excess=false;ratio()};get('excess').onclick=()=>{excess=true;ratio()};
-get('market').onclick=()=>{index=1;panel()};get('static').onclick=()=>{index=2;panel()};
-addEventListener('resize',gap);panel();ratio();gap();
+// Keep both choices with this visit, even when Back has to reopen the file.
+function remember(){
+ try{history.replaceState({risk:{index,excess}},'')}catch{/* History may be disabled. */}
+}
+function restore(){
+ const s=history.state?.risk;
+ if(s&&(s.index===1||s.index===2)&&typeof s.excess==='boolean'){
+  index=s.index;excess=s.excess;
+ }
+ panel();ratio();gap();
+}
+get('gross').onclick=()=>{excess=false;ratio();remember()};
+get('excess').onclick=()=>{excess=true;ratio();remember()};
+get('market').onclick=()=>{index=1;panel();remember()};
+get('static').onclick=()=>{index=2;panel();remember()};
+addEventListener('resize',gap);
+addEventListener('popstate',restore);
+restore();
 </script></body></html>

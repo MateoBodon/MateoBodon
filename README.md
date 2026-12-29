@@ -10,7 +10,7 @@ A separate [hedge error](https://github.com/MateoBodon/quant-pricer-cpp/commit/f
 
 **[Microalpha](https://github.com/MateoBodon/microalpha)** is a Python backtesting engine. In a [U.S. equity backtest](https://mateobodon.com/work/microalpha) from January 2017 through September 2025, a daily rule cut stock exposure when volatility rose. The bars show each month’s largest decline from the portfolio’s running high. A fixed mix of stocks and cash provides the benchmark.
 
-[![Worst monthly drawdowns from each portfolio’s previous peak, January 2017 to September 2025. The daily rule’s worst drawdown was 15.3% in December 2018. The fixed mix fell 22.4% in March 2020.](guides/drawdowns.svg)](https://mateobodon.com/work/microalpha)
+[![Each bar shows the deepest drawdown that month. The daily rule was 15.3% below its peak on December 24, 2018. The fixed mix was 22.4% below its peak on March 23, 2020.](guides/drawdowns.svg)](https://mateobodon.com/work/microalpha)
 
 The fixed mix was closer to its previous peak on December 24, 2018. The daily rule was closer on March 23, 2020. Both targeted 10% annual volatility. Only the rule paid modeled costs. Its advantage in risk-adjusted returns remains uncertain.
 

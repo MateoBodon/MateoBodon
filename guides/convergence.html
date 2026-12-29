@@ -86,9 +86,9 @@ th,td{padding:8px 10px}tr>:first-child{padding-left:8px}
 <main>
 <h1>Convergence of the price rule</h1>
 <p class="intro">The price rule updates the weights on a signal and on expected supply. Correcting a mismatch between updates changed at least one of four timing estimates in <strong>5,823 of 8,100 settings</strong>. The same 1,833 settings remained unstable.</p>
-<noscript><style>.controls,.main{display:none}</style><p>With 36% of traders informed and three variances of 0.16, the old path missed the 0.1% limit at update 1,000. The corrected path qualified at the last listed start. Enable JavaScript to inspect other settings.</p></noscript>
+<noscript><style>.controls,.main{display:none}noscript p{margin:14px 0}</style><p>With 36% of traders informed and three variances of 0.16, the old path missed the 0.1% limit at update 1,000. The corrected path first qualified at 1,000. Enable JavaScript to inspect other settings.</p></noscript>
 <section class="fields controls" aria-label="Grid settings">
-<div><label for="h"><span class="eyebrow">Informed traders (<i>h</i>)</span><b id="level">36%</b></label>
+<div><label for="h"><span class="eyebrow">Informed traders (<i>h</i>)</span><b id="level" aria-hidden="true">36%</b></label>
 <input id="h" type="range" aria-valuetext="36%" min="1" max="100" value="36" step="1">
 </div>
 <div><p class="eyebrow" id="selector">Maximum relative coefficient error</p>
@@ -168,13 +168,13 @@ function grid(move=false){
   if(!(p%9))out.append(label(p/9-4));
   let [a,b,u]=values(p,which),ch=a!==b; c+=+ch;
   let el=document.createElement('button');el.textContent=u?'×':b||'–';el.className=u?'unstable':ch?'diff':b?'same':'missing';
-  let caption='i '+(Math.floor(p/9)-4)+', j '+(p%9-4)+', '+(u?'unstable':'stable')+', '+step(a)+' to '+step(b);
+  let caption='i '+(Math.floor(p/9)-4)+', j '+(p%9-4)+', '+(u?'unstable':'stable')+', original '+step(a)+', corrected '+step(b);
   el.setAttribute('aria-label',caption);el.title=caption;el.setAttribute('aria-current',cell===p);el.tabIndex=cell===p?0:-1;
-  el.onclick=()=>{cell=p;grid(true)};
+  el.onclick=()=>{cell=p;choose(true)};
   el.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1,ArrowUp:-9,ArrowDown:9}[e.key];if(d){
    e.preventDefault();
    if((e.key==='ArrowRight'&&p%9===8)||(e.key==='ArrowLeft'&&p%9===0)||p+d<0||p+d>80)return;
-   cell=p+d;grid(true);
+   cell=p+d;choose(true);
   }};
   out.append(el)
  }
@@ -190,7 +190,31 @@ function grid(move=false){
  band.forEach((el,i)=>{let [a,b]=values(cell,i),tr=document.createElement('tr');for(let txt of [el.textContent,step(a),step(b)]){let td=document.createElement(tr.children.length?'td':'th');if(!tr.children.length)td.scope='row';td.textContent=txt;tr.append(td)}tr.classList.toggle('on',which===i);$('comp').append(tr)});
  const [x,y]=values(81,which);$('sweep').textContent=x===y?step(x)+' in both versions (unchanged)':'Original '+step(x)+' · Corrected '+step(y)
 }
-$('jump').onclick=()=>{which=2;cell=40;$('h').value=36;grid()};
-$('h').oninput=()=>grid();band.forEach((b,i)=>b.onclick=()=>{which=i;grid()});grid();
+// The slider alone cannot reconstruct the selected pair and error limit.
+function remember(){
+ const h=$('h').valueAsNumber;
+ try{history.replaceState({grid:{h,which,cell}},'')}catch{/* History may be disabled. */}
+}
+function choose(move=false){grid(move);remember()}
+function restore(){
+ const s=history.state?.grid;
+ if(s&&Number.isInteger(s.h)&&s.h>=1&&s.h<=100&&
+    Number.isInteger(s.which)&&s.which>=0&&s.which<band.length&&
+    Number.isInteger(s.cell)&&s.cell>=0&&s.cell<81){
+  $('h').value=s.h;which=s.which;cell=s.cell;
+ }
+ grid($('mat').contains(document.activeElement));
+}
+$('jump').onclick=()=>{which=2;cell=40;$('h').value=36;choose()};
+// Draw continuously but write history only when the user commits the range.
+$('h').oninput=()=>grid();
+$('h').onchange=remember;
+band.forEach((b,i)=>b.onclick=()=>{which=i;choose()});
+// The native Details link opens a second entry with the same selection.
+$('readout').onclick=remember;
+addEventListener('hashchange',()=>{if(history.state?.grid)restore();else remember()});
+// Some browsers restore the range after the page has run its scripts.
+addEventListener('pageshow',()=>setTimeout(restore,0));
+restore();
 
 </script></body></html>
