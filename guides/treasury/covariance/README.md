@@ -1,104 +1,71 @@
-# Can you change just one variance?
+# Updating one variance in a Treasury risk model
 
-The ten-year Treasury yield moved less from day to day in 2024 than in
-2023. The variance of its daily changes fell from **55.78 to 33.07**
-squared basis points. Put the lower figure into the 2023 covariance
-matrix and leave every other entry alone. The implied correlation
-with the seven-year yield is **1.27**.
+Replacing just one variance can invalidate a covariance matrix even when every pair of yields looks plausible. Substitute the 2024 variance of daily changes in the two-month Treasury yield into the 2023 matrix. Every pair and triple passes, yet **seven groups of four imply a negative variance.**
 
-A pair of rates gives away the mistake. With the two-month yield,
-even checking every group of three would miss it.
+To find the smallest variance the matrix permits, regress changes in that yield on changes in the other yields. As long as you keep the covariances fixed, the variance of the fitted values is a lower bound on the new variance. Anything smaller would require a negative residual variance.
 
-[Daily yields](../treasury.csv) · [All substitutions](comparisons.csv) · [Derivations](PROOF.md) · [Reproduce the study](REPRODUCE.md)
+[Daily par yields](../treasury.csv) · [All substitutions](comparisons.csv) · [Proofs](PROOF.md) · [Reproduction](REPRODUCE.md)
 
-## How four maturities expose the problem
+## A contradiction in four maturities
 
-Each tick marks the **smallest variance** a group permits for daily
-changes in the two-month yield, holding the other 2023 entries fixed.
-The dashed line marks its 2024 variance of 4.57 bp². Groups to the
-right require more.
+The two-month variance fell from 23.13 to 4.57 squared basis points (bp²). The tightest bound from any single other maturity was 3.42 bp². Using all eleven gave a bound of 5.87 bp². The chart shows how early the problem appears as we add maturities.
 
-![All 11 pairs and 55 triples pass. Seven of 165 groups of four require a higher variance.](two-month.svg)
+![Each tick marks the minimum two-month variance for one group. All 11 pairs and 55 triples permit 4.57 bp². Seven of 165 groups of four require more.](two-month.svg)
 
-Take daily changes in the one-, two-, three- and six-month yields.
-Weight them **1, −7, 2, 1** and add. The 2023 series had a variance
-of 906.40 bp². The [two-month variance](comparisons.csv) fell from
-23.12913 to 4.57213 bp². Its weight enters squared, so the reduction
-is 49 × 18.557, or 909.29 bp². Subtracting it leaves **−2.89 bp²**.
+Each group includes the two-month yield. A tick to the right of the dashed line means the group rules out the 2024 variance.
 
-No series had negative variance. The contradiction comes from combining
-two years in a way that no set of observations could satisfy.
-[See the groups](groups.csv) or [check the exact fractions](witnesses.py).
+For a direct check, take the daily changes in one-, two-, three- and six-month yields. Give them weights **1, −7, 2 and 1**, respectively. The weighted sum had a variance of 906.40 bp² in 2023.
 
-## When did other entries have to change?
+The two-month variance enters that sum’s variance with a factor of (−7)² = 49. Lowering it by 18.557 bp² while keeping every other entry fixed removes 909.29 bp². That leaves **−2.89 bp²**. The contradiction comes from mixing estimates across years. Each year’s data on its own gives a valid matrix.
 
-For each of 12 maturities, substitute the next year’s variance into
-the previous year’s matrix. Each year gives 12 separate substitutions
-at each frequency.
+[Compare the groups](groups.csv) · [Check the exact calculation](witnesses.py) · [Change the sampling dates](REPRODUCE.md#calendar-sensitivity)
 
-| Base year | Daily failures | Weekly failures |
+## Choosing which estimates to keep
+
+For the ten-year yield, the problem is easier to spot. Replace 55.78 bp² in 2023 with 33.07 bp² in 2024. With the old covariances, the implied correlation with the seven-year yield rises to 1.27.
+
+- **Keep every other entry.** The ten-year variance must be at least 55.27 bp², rounded to two decimals.
+- **Increase every variance equally.** The smallest such adjustment adds about 18.29 bp² to all twelve variances. The ten-year estimate ends up at 51.36 bp².
+- **Keep the new variance and the old correlations.** Multiply each of the eleven ten-year covariances by the ratio of the new standard deviation to the old one. All other entries stay fixed.
+
+The last choice is a useful benchmark if the new variance is firm. There are alternatives if you trust some of the old covariances more than the correlations.
+
+## The cost of keeping the matrix invertible
+
+Fix the ten-year variance at 33.07 bp² and leave the other eleven maturities’ block untouched. Measure the change in the eleven cross-covariances by their Euclidean distance from the old values. The nearest valid matrix is singular. A model that needs an inverse has to move farther.
+
+The condition number of a positive definite matrix is the ratio of its largest eigenvalue to its smallest. A large ratio can make the inverse sensitive to small changes. Use the matrix that preserves correlations as the reference for both eigenvalues.
+
+A floor holds the smallest eigenvalue at or above the reference minimum. An upper bound keeps the largest at or below the reference maximum. Each move is the distance in bp². The ratio is the resulting condition number.
+
+| Constraint | Move | Ratio |
+|:---|---:|---:|
+| Keep correlations | 33.0252 | 1,839 |
+| Any valid matrix | 28.6679 | Singular |
+| Lower bound | 29.1068 | 1,852 |
+| Add an upper bound | 33.0044 | 1,839 |
+| Ratio cap alone | 29.1100 | 1,839 |
+
+Capping the ratio lets both eigenvalues rise together. In this example it keeps the condition number at the reference level with almost the same distance as a floor alone. The [derivation](PROOF.md) explains why fixing both limits can cost so much more.
+
+## Results across maturities
+
+For each pair of adjacent years, start from the earlier year’s matrix. Replace each variance in turn with its value in the following year, resetting the matrix between tests. Of the 36 substitutions at each frequency, all seven increases work by construction. Of the 29 cuts, 25 fail for daily changes and 28 for weekly changes.
+
+The table counts failures by the year of the starting matrix.
+
+| Base year | Daily | Weekly |
 |:---|---:|---:|
 | 2022 | 4 | 4 |
 | 2023 | 12 | 12 |
 | 2024 | 9 | 12 |
 
-At each frequency all seven increases work by construction. Of the 29
-decreases, **25 fail for daily changes** and **28 for weekly changes**.
-The maturities move together and successive comparisons share a year.
-These counts describe this sample. They do not estimate a probability.
+For each failure, compare the distance under each constraint with the distance needed to preserve correlations. Fixing both limits saved a median of 0.43% for daily changes and 1.12% for weekly changes. [Capping the ratio](cap.csv) saved 11.86% and 19.26%, respectively.
 
-## Which entries should move?
+A small change in covariances can still mean a large change in correlations. In the one-month example for 2023 to 2024, the solution under the ratio cap raised the correlation of daily one- and two-month changes from 0.20 to 0.77. If a model depends on that relationship, preserving correlations may matter more than minimizing distance.
 
-In the ten-year example, the lowest variance consistent with all
-the other entries rounds to 55.27 bp². The smallest uniform increase
-across the diagonal would bring the proposed 33.07 up to 51.36.
-It also adds about 18.29 bp² to each of the other 11 variances.
+## Data and scope
 
-If the target has to stay at 33.07, one simple alternative keeps the
-correlations. Rescale each of the 11 covariances by the ratio of the
-new standard deviation to the old one. The other maturities keep their
-own variances and covariances.
+The [U.S. Treasury](https://catalog.data.gov/dataset/interest-rate-statistics-daily-treasury-yield-curve-rates) fits par yield curves to indicative bid quotes. The study uses 998 publication dates from 2022 through 2025. The maturities move together and adjacent comparisons share a year, so the counts describe this sample. The tests measure mathematical consistency and the size of a repair. Forecast accuracy would require a separate comparison.
 
-Suppose the aim is to move those 11 entries as little as possible.
-Measure the change by their Euclidean distance in bp². The condition
-number is the ratio of the largest eigenvalue to the smallest. A large
-ratio can make an inverse sensitive to small changes.
-
-| Repair | Distance | Ratio |
-|:---|---:|---:|
-| Rescale | 33.0252 | 1,839 |
-| Validity only | 28.6679 | Singular |
-| Lower limit | 29.1068 | 1,852 |
-| Both limits | 33.0044 | 1,839 |
-| Ratio cap | 29.1100 | 1,839 |
-
-Every row fixes the ten-year target and the other 11-by-11 block.
-The nearest valid matrix is singular and has no inverse. The next
-two choices use the rescaled matrix’s [smallest eigenvalue](comparisons.csv)
-as a floor, first alone and then with the largest as a ceiling. The [last row](cap.csv)
-lets both eigenvalues rise together.
-
-Across the 25 daily failures, matching both bounds saves a median of
-**0.43%** of the movement needed to keep correlations. Capping their
-ratio instead saves **11.86%**. The weekly figures are 1.12% and 19.26%.
-Each percentage compares two choices for the same substitution before
-taking the median.
-
-There’s a cost. Replace the 2023 variance of daily changes in the
-one-month yield with its 2024 value. Minimizing movement under the
-ratio cap raises its correlation with the two-month yield from
-**0.20 to 0.77**. If that relationship is the input you trust, keep
-the correlations. Distance alone cannot tell you which matrix will
-predict risk better.
-
-## Source and scope
-
-The [U.S. Treasury par yields](https://catalog.data.gov/dataset/interest-rate-statistics-daily-treasury-yield-curve-rates)
-cover 998 publication dates in 2022–25. Treasury fits its curves to
-indicative bid quotes. Each substitution is a mathematical test on
-changes in the published yields.
-
-A [covariance adjustment](https://github.com/MateoBodon/fjs-dealias-portfolio/blob/f73d8acecfcdd19917d0d0d9e25911cfcf02b54d/src/fjs/overlay.py#L429-L475)
-in Mateo Bodon’s mentored project prompted the question. Codex prepared
-this separate Treasury analysis, proofs and code. It uses no observations
-from that project and makes no claim about past portfolio results.
+A [covariance adjustment](https://github.com/MateoBodon/fjs-dealias-portfolio/blob/f73d8acecfcdd19917d0d0d9e25911cfcf02b54d/src/fjs/overlay.py#L429-L475) in Mateo Bodon’s mentored project prompted the question. Codex prepared this separate Treasury analysis, its proofs and code. It uses no observations from the earlier project.

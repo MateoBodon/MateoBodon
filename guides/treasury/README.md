@@ -1,39 +1,41 @@
-# When two Treasury spreads disagree
+# Two measures of Treasury yield curve inversion
 
-On 233 of 998 publication dates in 2022–25, the ten-year U.S. Treasury yield fell between the three-month and two-year yields. On those days a reader watching one spread saw an inversion while a reader watching the other saw an upward slope.
+On September 30, 2022, the U.S. Treasury reported a higher par yield at two years than at ten years. The three-month yield was lower than both. Two years later the ten-year yield had moved just two basis points, yet **both comparisons had reversed**.
 
-[Explore any date](https://mateobodon.com/risk-lab) · [Daily par yields](treasury.csv) · [Treasury’s method](https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/treasury-yield-curve-methodology)
+[![U.S. Treasury par yields on September 30, 2022 and 2024. The two-year fell from 4.22% to 3.66%, the ten-year fell from 3.83% to 3.81%, and the three-month rose from 3.33% to 4.73%.](september.svg)](https://mateobodon.com/risk-lab?date=2024-09-30)
 
-![September 30, 2022 and 2024. The three-month yield rose by 140 basis points, the two-year fell by 56, and the ten-year fell by two.](september.svg)
+The lines connect the two September observations. To measure the slope between maturities, subtract the shorter yield from the ten-year yield. A negative spread means that part of the curve is inverted. One basis point is 0.01 percentage point.
 
-Each line joins two observations of the same maturity. The ten-year barely moved between those dates. Its spread against the two-year went from −39 to +15 basis points. Against the three-month it went from +50 to −92.
+| Date | 10Y − 2Y | 10Y − 3M |
+|:---|---:|---:|
+| [Sep 30, 2022](https://mateobodon.com/risk-lab?date=2022-09-30) | −39 bp | +50 bp |
+| [Sep 30, 2024](https://mateobodon.com/risk-lab?date=2024-09-30) | +15 bp | −92 bp |
 
-## How close were the calls?
+## Inversions across the curve
 
-The calculation subtracts each shorter yield from the ten-year yield in whole basis points. One basis point is 0.01 percentage point. A negative result indicates inversion. A zero on either spread counts as a tie.
+The spreads had opposite signs on **233 of 998** publication dates from 2022 through 2025. The disagreements could last for months. From July 6 to October 17, 2022, only the spread against the two-year yield was negative, a run of 72 observations. From September 6 to December 12, 2024, only the spread against the three-month yield was negative, a run of 67 observations.
 
-| Spread signs | Dates |
-|---|---:|
-| Only 10Y − 2Y negative | 78 |
-| Only 10Y − 3M negative | 155 |
-| Both negative | 463 |
-| Both positive | 290 |
-| At least one zero | 12 |
+| Position of the ten-year yield | Dates |
+|:---|---:|
+| Below the two-year only | 78 |
+| Below the three-month only | 155 |
+| Below both | 463 |
+| Above both | 290 |
+| Equal to either | 12 |
 
-Require both spreads to be at least 10 basis points from zero and 120 disagreements remain. At 25 basis points, 20 remain. The disagreements cluster. Two stretches, one in 2022 and one in 2024, account for 139 of the 233 dates.
+Some disagreements were small. Requiring each spread to be at least 10 basis points from zero leaves 120 disagreements. At 25 basis points, 20 remain. A tie on either spread always goes in the last row.
 
-What about daily changes in those yields? [Seven groups of four](covariance/README.md) expose an impossible variance that passes every pairwise check.
+## Data and calculation
 
-## Reproduce the comparison
+The U.S. Treasury [fits a par yield curve](https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/treasury-yield-curve-methodology) to indicative bid quotes. The [daily file](treasury.csv) contains yields in percent for all 12 maturities available throughout the first four full years after the December 2021 method change. Treasury publishes the [source series](https://catalog.data.gov/dataset/interest-rate-statistics-daily-treasury-yield-curve-rates) under CC0.
 
-Use Python 3.10 or newer in this directory. The first two commands run offline with the standard library. The third checks the snapshot against [Treasury’s XML feed](https://home.treasury.gov/treasury-daily-interest-rate-xml-feed) without changing it.
+From this directory, use Python 3.10 or later. These commands use the standard library and work offline. The first prints the counts and all runs of opposite signs. The second draws the figure.
 
 ```sh
 python3 curve.py
 python3 compare.py > comparison.svg
-python3 curve.py --fetch
 ```
 
-The U.S. Treasury publishes [daily par yields](https://catalog.data.gov/dataset/interest-rate-statistics-daily-treasury-yield-curve-rates) under CC0. Treasury fits the curve to indicative bid quotes. The CSV contains 12 maturities available throughout the first four full calendar years after the December 2021 method change. Yields are in percent. The calculation uses publication dates only and makes no recession forecast.
+With internet access, `python3 curve.py --fetch` checks the file against [Treasury’s XML feed](https://home.treasury.gov/treasury-daily-interest-rate-xml-feed) without changing it.
 
-The [San Francisco Fed](https://www.frbsf.org/research-and-insights/publications/economic-letter/2022/05/current-recession-risk-according-to-yield-curve/) explains why economists follow both spreads. Codex prepared this comparison and its code.
+The [San Francisco Fed](https://www.frbsf.org/research-and-insights/publications/economic-letter/2022/05/current-recession-risk-according-to-yield-curve/) explains why economists track both spreads. The [covariance study](covariance/README.md) uses daily changes in these same yields to test an adjustment to a risk model. Codex prepared the comparison and code.

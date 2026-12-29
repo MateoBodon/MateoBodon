@@ -18,7 +18,7 @@ def draw():
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 330" '
         'width="464" height="330" role="img" aria-labelledby="title detail">'
     )
-    print('<title id="title">U.S. Treasury par yields at two September closes</title>')
+    print('<title id="title">U.S. Treasury par yields on September 30, 2022 and 2024</title>')
     print(
         '<desc id="detail">The ten-year starts between the two-year and the '
         "three-month yield. The two shorter yields trade places.</desc>"

@@ -1,9 +1,8 @@
-# Reproduce the Treasury variance checks
+# Reproducing the Treasury variance study
 
-To check the 25 daily and 28 weekly failures, use Python 3.11 or later.
-Keep this directory inside [treasury](../README.md) with
-[treasury.csv](../treasury.csv) one level above it. Run the following
-commands from `covariance`. All read local files. None changes the data.
+Start with the exact test for a negative variance. It uses only Python 3.11 or later and the standard library. The [numerical repairs](#recalculate-the-repairs) also need NumPy.
+
+Run the commands in `guides/treasury/covariance` with [treasury.csv](../treasury.csv) one directory above. They read local files and leave the source data unchanged.
 
 ```sh
 python3 bounds.py
@@ -13,13 +12,14 @@ python3 groups.py --figure 2M > check.svg
 python3 -m unittest -q
 ```
 
-The first command checks the file hash and computes the variance
-thresholds with fractions. The second searches for the smallest
-contradictions that pairs miss and checks the assumptions of the
-[proof](PROOF.md). The third changes the sampling conventions.
-The last two redraw the chart and run the regression tests.
+Expect 25 incompatible substitutions for daily changes and 28 for weekly changes. In the two-month example from 2023, seven groups of four should rule out the new variance.
 
-## Observations
+- `bounds.py` verifies the data file and calculates the thresholds with exact fractions.
+- `witnesses.py` finds the smallest groups that expose contradictions missed by pairs. It also checks the assumptions in the [proof](PROOF.md).
+- `sensitivity.py` varies the calendar rules described below.
+- `groups.py` draws the [two-month chart](two-month.svg). Compare it with `check.svg` before running the test suite.
+
+## Sample and covariance estimates
 
 The [U.S. Treasury](https://catalog.data.gov/dataset/interest-rate-statistics-daily-treasury-yield-curve-rates)
 publishes the data under CC0. Run `python3 ../curve.py --fetch` with
@@ -43,12 +43,9 @@ calendar years after the December 2021 change in method. It uses all
    with its value the following year. Each test starts from the
    untouched matrix. A variance exactly at the threshold passes.
 
-The design fixed all adjacent years, the daily and weekly definitions
-and the ten-year comparison for 2023–24 first. The search for small
-contradictions, the sensitivity checks and the additional conditioning
-constraints followed the initial results.
+The original design specified all adjacent years, the daily and weekly definitions and the ten-year comparison for 2023–24. The search for small contradictions, the sensitivity checks and the additional conditioning constraints followed the initial results.
 
-## What changes with the calendar?
+## Calendar sensitivity
 
 | Sampling change | Failures | Missed by pairs |
 |:---|---:|---:|
@@ -58,10 +55,9 @@ constraints followed the initial results.
 | Weekly | 28 | 3 |
 | Omit split weeks³ | 29 | 4 |
 
-¹ Prepend the previous year's final published curve where available,
+¹ Include the previous year’s final published curve where available,
 leaving 2022 alone. For the two-month example the same four weights now
-give **+3.18** rather than **−2.89 bp²**. That particular contradiction
-disappears. The full matrix still fails.
+give **+3.18 bp²**. The original **−2.89 bp²** contradiction disappears, though the full matrix still fails.
 
 ² The one-month yield rose 106 basis points on May 4, the largest
 absolute move at that maturity in 2023. Omit just that increment across
@@ -73,9 +69,7 @@ fails without a pairwise warning.
 
 ## Recalculate the repairs
 
-The numerical comparison uses NumPy. The reference run used Python
-3.12.2 and NumPy 2.5.5 on Apple silicon. Use a fresh environment, for
-example on macOS or Linux, then run the comparisons locally.
+The reference run used Python 3.12.2 and NumPy 2.5.5 on Apple silicon. On macOS or Linux, create a fresh environment and run the following commands.
 
 ```sh
 python3.12 -m venv .venv
@@ -93,7 +87,7 @@ without assuming exact floating-point eigenvalues. Different proposals
 can give different interval endpoints. An error means the requested
 precision has not been verified.
 
-## Reading the tables
+## Table columns and units
 
 - [groups.csv](groups.csv) comes from `python3 groups.py`. Each group
   includes the changed maturity first. The threshold is `floor`. The

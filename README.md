@@ -1,48 +1,39 @@
 # Mateo Bodon
 
-I study applied mathematics at Yale. I maintain [Quant Pricer](https://github.com/MateoBodon/quant-pricer-cpp), a C++ options library with Python bindings, and [Microalpha](https://github.com/MateoBodon/microalpha), a Python backtesting engine.
+I study applied mathematics at Yale and maintain two libraries for pricing options and testing investment strategies. My [portfolio](https://mateobodon.com/) also covers [satellite imagery](https://mateobodon.com/work/remote-sensing) and [a magnetic case for a split keyboard](https://mateobodon.com/work/corne).
 
-[Portfolio](https://mateobodon.com/) · [Research](https://mateobodon.com/#research) · [Corne cases](https://mateobodon.com/work/corne)
+## Option pricing and portfolio risk
 
-## Which part of the yield curve inverted?
+**[Quant Pricer](https://github.com/MateoBodon/quant-pricer-cpp)** is a C++ options library with Python bindings. A price check once missed a hedge error. At zero volatility, the library used the forward price to value a call but today’s stock price to decide whether its delta was zero. [Move the stock price](https://mateobodon.com/work/quant-pricer) to see when that distinction matters, or [read the fix](https://github.com/MateoBodon/quant-pricer-cpp/commit/fd52fa42d2c198630743f16e3406598610ee8f29).
 
-The ten-year Treasury yield was **3.83%** on September 30, 2022, and **3.81%** on the same date in 2024. The two shorter yields traded places around it.
+**[Microalpha](https://github.com/MateoBodon/microalpha)** is a Python backtesting engine. In a [U.S. equity backtest](https://mateobodon.com/work/microalpha) from January 2017 through September 2025, a daily rule cut stock exposure when volatility rose. Its worst decline from a previous peak was smaller than that of a fixed mix of stocks and cash.
 
-[![U.S. Treasury par yields on September 30, 2022 and 2024. The two-year fell from 4.22% to 3.66%, the ten-year edged down from 3.83% to 3.81%, and the three-month rose from 3.33% to 4.73%.](guides/treasury/september.svg)](https://mateobodon.com/risk-lab?date=2024-09-30)
+[![Declines from each portfolio’s previous peak, January 2017 to September 2025. The daily rule’s worst drawdown was 15.3% in December 2018. The fixed mix fell 22.4% in March 2020.](guides/drawdowns.svg)](https://mateobodon.com/work/microalpha)
 
-Subtract the two-year yield from the ten-year, then try the three-month instead. The two spreads had opposite signs on **233 of 998 dates** from 2022 through 2025. On 120 of those dates, both spreads were at least ten basis points from zero.
+The fixed mix was closer to its previous peak on December 24, 2018. The daily rule was closer on March 23, 2020. Both targeted 10% annual volatility. Only the rule paid modeled costs. Its advantage in risk-adjusted returns remains uncertain.
 
-[Explore the daily yields](https://mateobodon.com/risk-lab?date=2022-09-30) · [Reproduce the comparison](guides/treasury/README.md)
+## Learning from Prices
 
-## Pricing and risk
+My [preprint](https://doi.org/10.21203/rs.3.rs-10743822/v1) studies how quickly the weights on a signal and on expected supply settle down in a model by Francesca Bastianello and Paul Fontanier. One formula in my reproduction paired weights from different steps. Using both weights from the same update changed at least one of four timing estimates in 5,823 of 8,100 settings. The same 1,833 settings remained locally unstable.
 
-**[When a price check misses a hedge error](https://mateobodon.com/work/quant-pricer)**
-
-A call can finish in the money even when volatility is zero and the stock starts below the strike. The old code priced the call using the forward but checked today’s stock price to decide whether delta was zero. [The correction](https://github.com/MateoBodon/quant-pricer-cpp/commit/fd52fa42d2c198630743f16e3406598610ee8f29) uses the forward for both decisions.
-
-In a two-year tree, an expiry-only model can get within a cent of three put prices that include the right to exercise early. [One more strike exposes the mistake](guides/exercise/README.md).
-
-**[What a fixed mix of stocks and cash bought](https://mateobodon.com/work/microalpha)**
-
-In a U.S. backtest from January 2017 through September 2025, the worst loss from a peak was 34.22% for the market, 22.38% for a fixed mix and 15.31% for the volatility rule. The rule earned less than the market. The comparison with the fixed mix leaves a timing advantage uncertain. Only the rule paid modeled costs.
-
-**[Can you change just one variance?](guides/treasury/covariance/README.md)**
-
-Substitute the 2024 variance of daily changes in the two-month Treasury yield into the 2023 covariance matrix. Every pair and every group of three looks possible. Seven groups of four imply a negative variance.
-
-## Research
-
-- **[Learning from Prices](https://mateobodon.com/work/learning-from-prices).** A formula in my [preprint](https://doi.org/10.21203/rs.3.rs-10743822/v1) paired coefficients from different updates. Aligning them changed 13,125 of 32,400 timing results. The same 1,833 settings remained unstable. [Corrected tables and code](https://github.com/MateoBodon/learning-from-prices-reproduction)
-- **[Auction fees](https://mateobodon.com/work/auction-fees).** In my two-bidder model, two fees can give an auction the same 50% chance of success. At the lower fee, auctions with one entrant account for all those successes. The higher fee needs some auctions with both bidders to succeed.
-- **[Treasury scarcity](https://mateobodon.com/work/collateral).** In my collateral model, a fund can use fewer bills per unit and still raise total demand when investors buy more units.
-- **[Wheat and drought](guides/wheat/README.md).** In four states, drought in March 2026 overlapped 80% of the winter wheat area on USDA’s 2025 crop map and 25% of spring wheat and durum. Weighting both groups by each county’s total mapped wheat cuts the gap to 0.89 percentage points.
-- **[Satellite imagery](https://mateobodon.com/work/remote-sensing).** I worked on four-band imagery at Yale. A separate [study of public Sentinel-2 data](guides/infrared/pairs.md) found 4,444 pairs of pixels with identical recorded color. Their infrared readings differed in 4,388 pairs.
+[Explore the correction](https://mateobodon.com/work/learning-from-prices) · [Corrected tables and code](https://github.com/MateoBodon/learning-from-prices-reproduction) · [Other papers](https://mateobodon.com/#research)
 
 <details>
-<summary>Contributions and offline guides</summary>
+<summary>Research notes and offline tools</summary>
 
-My original work and collaborators are described in the project notes. I contributed to the team’s wheat outlook. Codex carried out the Treasury, satellite and wheat map studies, implemented the hedge and learning corrections, checked the risk estimates and built the guides.
+- [Treasury yields](guides/treasury/README.md) — The ten-year yield barely changed between two September dates. Its spreads against the two-year and three-month yields both reversed sign.
+- [Covariance matrices](guides/treasury/covariance/README.md) — A change to one variance passes every check on pairs and triples of yields. Four maturities expose the error.
+- [Early exercise](guides/exercise/README.md) — In a two-step tree, three puts can almost hide the right to exercise early. A fourth strike forces a pricing error above 81.8 cents.
+- [Wheat and drought](guides/wheat/README.md) — The gap in drought exposure between wheat classes nearly disappears when both get the same county weights.
+- [Near-infrared imagery](guides/infrared/README.md) — Color improved on an infrared-only network in five of 24 regions.
 
-For an offline copy, use **Download raw file** on [the learning grid](guides/convergence.html) or [the risk comparison](guides/risk.html), then open the file in a browser. The [grid checker](guides/verify_grid.py) compares every entry with the source tables.
+[Rebuild the drawdown chart](guides/drawdowns.py) with the published [daily returns](https://github.com/MateoBodon/microalpha/blob/35f1edc99cec34e504f743e4b66681211a7e91cb/docs/assets/market_case/daily.csv). For offline use, download the [learning grid](guides/convergence.html) or the [risk comparison](guides/risk.html) and open the file in a browser. On phones, choose **More file actions → Download**. The [grid checker](guides/verify_grid.py) compares the embedded results with the source tables.
+
+</details>
+
+<details>
+<summary>Contributions</summary>
+
+I reviewed and approved every result in [version 1.0.3-dev.2 of the reproduction](https://github.com/MateoBodon/learning-from-prices-reproduction/tree/9cc1f676775f146569219a4ef8f382282cefc03a). I worked on four-band imagery at Yale and contributed to a team wheat outlook. The satellite and crop studies here are separate projects. Codex prepared the charts, research notes and offline tools, ran the public-data studies, implemented the hedge and learning corrections and checked the backtest estimates.
 
 </details>

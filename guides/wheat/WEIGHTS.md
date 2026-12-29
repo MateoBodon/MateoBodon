@@ -1,24 +1,14 @@
-# Did the March planting report meet both conditions?
+# The March 2026 wheat planting outlook
 
-**Only the acreage condition held.** The team behind the
-[March wheat outlook](https://github.com/MateoBodon/wheat_project/blob/f6a1a33cb740c10de517bfad93630532dfc162e1/docs/scenario_definitions.md?plain=1#L22-L33)
-set two conditions for raising its assessment of spring planting risk.
-It required U.S. all-wheat planting intentions of at most 45 million
-acres and a Northern Plains drought index **above** 35%.
+The March 31 planting report met the acreage condition for raising the outlook’s assessment of spring planting risk. The drought index fell short. At the time of the report, the published rule gave a drought reading of **29.13%** against a threshold of **more than 35%**.
 
-At [noon Eastern on March 31, 2026](https://data.nass.usda.gov/data-and-statistics/calendar/release/6334),
-USDA reported [43.775 million acres](https://esmis.nal.usda.gov/sites/default/release-files/795840/pspl0326.pdf#page=10),
-including wheat planted the previous fall. Applying the outlook’s
-weights to the latest available drought map gives **29.13%**. The map
-dated March 31 came out on April 2 and gives **31.01%**.
+The team’s [March wheat outlook](https://github.com/MateoBodon/wheat_project/blob/f6a1a33cb740c10de517bfad93630532dfc162e1/docs/scenario_definitions.md?plain=1#L22-L33) required both conditions. At [noon Eastern on March 31](https://data.nass.usda.gov/data-and-statistics/calendar/release/6334), USDA reported [43.775 million acres](https://esmis.nal.usda.gov/sites/default/release-files/795840/pspl0326.pdf#page=10) of U.S. all-wheat planting intentions, below the ceiling of 45 million acres. That total includes wheat planted the previous fall.
 
-These two checks reconstruct the published rule. They do not establish
-a team decision, a market response or what happened later that season.
+The newest drought map available that day showed conditions on March 24. The map dated March 31 arrived on April 2 and would have given 31.01%. This reconstruction uses public archives. It establishes how the published rule evaluates the inputs, without assuming which files the team held or what decision it made.
 
-## Which map was available?
+## Data available at the release
 
-The dates on the maps describe Tuesday’s conditions. The U.S. Drought
-Monitor published the first map on March 26 and the second on April 2.
+The U.S. Drought Monitor reports conditions as of Tuesday and published these maps the following Thursdays. Each entry below is the share of a state’s area in moderate or worse drought (D1–D4).
 
 | State | [March 24](https://droughtmonitor.unl.edu/data/pdf/20260324/20260324_usdm.pdf) | [March 31](https://droughtmonitor.unl.edu/data/pdf/20260331/20260331_usdm.pdf) |
 |:---|---:|---:|
@@ -27,17 +17,14 @@ Monitor published the first map on March 26 and the second on April 2.
 | Montana | 66.70% | 65.58% |
 | Minnesota | 33.88% | 34.45% |
 
-The entries are state area percentages in moderate or worse drought
-(D1–D4). The outlook assigns [relative weights](https://github.com/MateoBodon/wheat_project/blob/f6a1a33cb740c10de517bfad93630532dfc162e1/src/wheat_project/ingest/drought.py#L36-L72)
+The outlook assigns [relative weights](https://github.com/MateoBodon/wheat_project/blob/f6a1a33cb740c10de517bfad93630532dfc162e1/src/wheat_project/ingest/drought.py#L36-L72)
 of 13, 7, 7 and 5 in that order. The [calculation](https://github.com/MateoBodon/wheat_project/blob/f6a1a33cb740c10de517bfad93630532dfc162e1/src/wheat_project/ingest/drought.py#L149-L170)
 divides the weighted sum by 32. For March 24 that gives 29.1309375%,
 which matches the outlook’s 29.1% at its displayed precision.
 
-## Why a regional average can cross 35%
+## The effect of different regional weights
 
-North Dakota had no D1 or worse on either map. It gets 40.6% of the
-weight in the outlook, but under 19% by total mapped area. Simply
-changing that denominator can move the regional reading across 35%.
+Neither map shows moderate or worse drought in North Dakota. It carries 40.6% of the weight in the outlook and less than 19% by land and water area. Giving each state equal weight would already put the March 24 average above 35%.
 
 | Four-state calculation | March 24 | March 31 |
 |:---|---:|---:|
@@ -67,11 +54,10 @@ Divide D1 by the sum of None and D0, which covers the whole area. For
 the reported-acre comparison, sum the county areas to get state areas.
 In the API, D1 already includes the more severe categories.
 
-### Four codes can change the answer
+### County codes and missing acreage
 
-An exact-code join drops 224,748.66 reported acres from the 2024
-weights. It changes the March 24 result from **34.94% to 35.39%**.
-[The crosswalk](reporting.py) combines the [Minnesota subdivisions](https://www.fsa.usda.gov/Internet/FSA_File/1-cm_r03_a75.pdf#page=460)
+Matching county codes literally drops 224,748.66 reported acres from the 2024 weights. It changes the March 24 result from **34.94% to 35.39%**.
+[The crosswalk](reporting.py) combines the [Minnesota subdivisions](https://www.fsa.usda.gov/Internet/FSA_File/1-cm_r03_a80.pdf#page=462)
 and accounts for a [South Dakota name and code change](https://www.census.gov/programs-surveys/geography/technical-documentation/user-note/tiger-geo-line/2015.html).
 
 | FSA label | FSA code | Drought Monitor county code |
@@ -85,7 +71,7 @@ The corresponding Minnesota halves already use the destination codes.
 The rebuild checks crop names, county labels, state totals and the
 national wheat totals against both workbooks.
 
-## What changes on a crop map?
+## Drought on mapped wheat fields
 
 [The grid comparison](README.md) holds the same 61,396,848 mapped wheat
 cells fixed. Assign each cell its state’s drought area share, then its
@@ -108,8 +94,5 @@ original index. On March 24 the direct overlap for Montana wheat was
 The crop layer uses Farm Service Agency reference
 data, so agreement with reported acreage would not independently validate
 the classification.
-
-These calculations use the public archives. They cannot establish which
-files a forecaster held on March 31. The earlier team package remains separate.
 
 [Agency credits](data/CREDITS.txt) · [Methods and source files](METHODS.md)

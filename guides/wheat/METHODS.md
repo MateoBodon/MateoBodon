@@ -1,13 +1,10 @@
-# How much of the difference comes from location?
+# Measuring drought overlap on a wheat map
 
-The drought rates for the two crop groups differed by 54.76 percentage
-points on March 24. Give each county the same weight in both averages,
-based on its total mapped wheat, and just 0.89 points separate them.
-Other ways of matching counties give slightly different answers.
+On March 24, 2026, the share of mapped winter wheat in drought exceeded the share for spring wheat and durum by 54.76 percentage points. Comparing the two crops within counties and weighting each county by its combined wheat area reduces the gap to 0.89 points. That estimate is sensitive to the mix of counties, especially where little of one crop grows.
 
-[Two maps and the main result](README.md) · [The dated outlook](WEIGHTS.md)
+[Crop maps](README.md) · [March planting outlook](WEIGHTS.md) · [Rebuild from the agency files](#rebuild-from-the-agency-files)
 
-## Count the overlaps
+## Crop cells and drought boundaries
 
 The region comprises Montana, North Dakota, South Dakota and Minnesota.
 Each of the 262 county rows in [cells.csv](data/cells.csv) records how
@@ -43,21 +40,16 @@ line. The marker sits at its center. The total disk area scales with the
 crop count and the orange area with the count inside D1 or worse. The
 [simplified state outlines](data/outlines.json) serve only the figures.
 
-## Change the weights
+## Standardizing the county mix
 
-For crop group `c` in place `i`, let `n` be the number of mapped cells and
-`d` the number inside drought. Each local rate is `d / n`. For the mapped
-rate, divide the sum of the drought counts by the sum of the crop counts.
-For direct standardization, average the local rates with a shared weight
-for each place. That weight is its share of the **combined** wheat count
-across the places retained. This keeps each group’s own overlap within
-the place. Giving both groups the countywide area rate instead would
-force equality.
+Within a county, divide the number of cells in drought for each crop by the total cells of that crop. This gives two local rates. The regional comparison can then use either of two sets of weights.
 
-The first question concerned the [March planting scenario](WEIGHTS.md).
-The comparison by crop was planned before reading the crop overlay.
-The common weights, boundary subsets and week-to-week movements are
-follow-up analyses.
+- **As mapped.** Weight each county by its share of that crop’s cells. This is equivalent to dividing the regional count in drought by the regional total for that crop.
+- **Same geography.** Weight each county by its share of the two groups’ combined wheat cells, using the same weights for both crops. This preserves the actual overlap for each group within the county. Assigning both groups the countywide drought rate would force the gap to zero.
+
+For the state comparison, pool the counts by state before calculating rates or weights.
+
+The study began with the [March planting scenario](WEIGHTS.md). The plan included a comparison by crop before the first overlay results were available. The common weights, boundary subsets and weekly changes are follow-up analyses.
 
 | Winter minus spring and durum, percentage points | March 24 | March 31 |
 |:---|---:|---:|
@@ -75,7 +67,7 @@ and durum cells. The other 13 lack at least one group. An absent crop
 has no local rate. A present crop with zero cells in D1 or worse has a
 rate of zero.
 
-### Where small counts matter
+### Counties with little of one crop
 
 Sheridan County, Montana, has 723 winter cells and 1,295,102 spring and
 durum cells. Its 2.11% weight still applies to both local rates. Requiring
@@ -93,7 +85,7 @@ on each subset. The last row retains 91.65% of winter wheat cells but
 just 52.78% of spring wheat and durum. The narrower sample puts the
 March 24 gap above one point.
 
-### Where the drought boundary runs
+### Counties that straddle the drought boundary
 
 A county crosses D1 when some grid centers lie on each side of the line,
 regardless of crop. Among the shared counties, 65 met that condition on
@@ -105,28 +97,27 @@ On March 24, only 55 of the 65 had **wheat** centers on both sides.
 Restricting to those 55 gives a gap of 6.85 points. This narrower question
 explains why a small regional difference need not hold locally.
 
-## Which locations changed?
+## Changes between March 24 and March 31
 
 Keep the 2025 classes fixed. The two drought maps include 22,043,388 of
 the same wheat cells. Subtract this count from the March 24 total to
 find exits and from the March 31 total to find entries.
 
-| State | Entered D1 or worse | Left D1 or worse |
+| State | Entered | Left |
 |:---|---:|---:|
-| Montana | 10,447 | 613,411 |
-| North Dakota | 0 | 0 |
-| South Dakota | 602,696 | 0 |
-| Minnesota | 5,257 | 0 |
+| MT | 10,447 | 613,411 |
+| ND | 0 | 0 |
+| SD | 602,696 | 0 |
+| MN | 5,257 | 0 |
 | **Total** | **618,400** | **613,411** |
 
 In total 1,231,811 classified cells changed status. The net increase
 was 4,989 cells. A change in status can reflect a
 revision to the assessed extent of drought. It says nothing about yield.
 
-## How much precision is useful?
+## Sensitivity to crop labels and grid alignment
 
-The 61,396,848 cells are spatially dependent. Treating them as independent
-trials would give spurious precision. Three checks address different issues.
+Neighboring cells tend to share crops and drought conditions. An interval that treated 61,396,848 cells as independent trials would understate uncertainty. The checks below separate the effects of changing a crop definition, moving the grid and misclassifying a crop.
 
 - **Crop definition.** Including the six explicit wheat double-crop
   classes (26, 225, 230, 234, 236, 238) adds 33,367 cells and changes
@@ -175,8 +166,7 @@ python check_centers.py \
 python -m unittest
 ```
 
-The [second geometry check](check_centers.py) takes all centers in four
-counties back to the original longitude and latitude coordinates. It tests
+The [independent geometry check](check_centers.py) converts all cell centers in four counties back to longitude and latitude. It tests
 membership against the source polygons directly. In Lincoln (MN),
 Musselshell (MT), Renville (ND) and Hughes (SD), the crop counts and
 drought counts for each crop matched. All-area counts differed by +6

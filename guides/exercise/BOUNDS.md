@@ -1,15 +1,14 @@
-# How high would the stock have to go?
+# Sharp bounds for fitting American puts with European prices
 
-The stock in the [two-year tree](README.md) finishes at 25, 100 or
-400. Interpret the puts at 100 and 125 as European and the smallest
-possible ceiling doubles to **800**. Add the put at 150 and no exact
-fit remains.
+The stock in the [two-year tree](README.md) finishes at 25, 100 or 400. A European model that matches the puts at 100 and 125 exactly needs a stock price ceiling of at least **800**. Add the put at 150 and exact agreement becomes impossible even without a ceiling.
+
+The size of the error depends on which other strikes we test. We first construct an exact fit for two puts, then find the fourth strike that makes the largest error as large as possible. For any fixed ceiling of at least 400, the bounds below come with a distribution that attains them.
 
 Prices are in dollars per share. We allow any nonnegative stock price
 S at expiry with risk-neutral mean 156.25. We keep the original
 discount factor D = 0.64.
 
-## Two puts force a large upper tail
+## The upper tail implied by two puts
 
 Put–call parity would give calls worth 56 and 54. Their difference
 costs 2 and pays 25 whenever S exceeds 125. It pays at least zero
@@ -20,8 +19,7 @@ most 2/(25D) = 1/8. The call worth 54 requires p to be positive.
  E[S\mid S > 125]=125+\frac{54}{Dp}\ge 800.
 ```
 
-This bounds the conditional mean. It does not say every fit puts
-probability 1/8 at 800.
+Since the conditional mean cannot exceed the ceiling, the ceiling is at least 800. Equality requires p = 1/8 and all of that upper-tail mass at 800.
 
 One fit keeps the first year and even the lower branch of the tree.
 After a move to 50, leave the equally likely outcomes at 25 and 100.
@@ -32,7 +30,7 @@ Changing the **upper** branch reproduces the value of exercising on
 the **lower** branch. The new expiry-only puts match the original
 prices at every strike where waiting today is optimal.
 
-## When does exercise take over?
+## The exercise boundary
 
 Let A(k) be the original put price at strike k. Work backward over
 strikes from 0 to 150. After a move to 50, exercise first wins above
@@ -90,7 +88,7 @@ The constructions below approach this limit. No distribution attains
 it. The two lines meet at r, with L(r) = 9/11. The nearest cent
 strikes give 81.80 cents at 145.45 and 81.72 cents at 145.46.
 
-## How a ceiling changes the answer
+## A finite ceiling on the stock price
 
 Suppose S cannot exceed U, with U at least 400. A call struck at
 150 pays at most a fraction of what a call struck at j pays.
@@ -131,10 +129,9 @@ a fourth strike between 125 and 150 helps for U above 812.50 exactly when
  125 < k < 150-\frac{3750}{U+12.5}.
 ```
 
-## Why a model can attain each finite bound
+## Constructing a distribution that attains the bound
 
-Pick a maximizing j and set e equal to the bound. We construct a
-European put curve. Its slope increases tell us the probabilities.
+Pick a maximizing j and set e equal to the bound. A European put price is a convex function of its strike. At a possible terminal price, the slope jumps by the discount factor times the probability of that price. We use those jumps to construct the distribution.
 
 1. Put mass 1/4 + 3e/80 at 25 and 3/8 − 3e/80 at 200/3. The put
    error rises from zero at 25 to +e at 200/3 and stays there through
@@ -191,5 +188,4 @@ study consistency of finitely many option prices.
 [Gerhold and Gülüm](https://arxiv.org/abs/1608.05585) allow price
 intervals. [Cox and Hoeggerl](https://arxiv.org/abs/1301.5467)
 consider American puts alongside European prices at the same maturity.
-Here the question is narrower. How closely can an expiry-only model
-imitate early exercise in this particular tree?
+Here the objective is to minimize the worst error of a European fit to the exercise values in one two-year tree.

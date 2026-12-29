@@ -1,15 +1,10 @@
-# What changes when you limit the condition number?
+# Covariance repair under a condition number constraint
 
-For the [ten-year yield](README.md), keeping both extreme eigenvalues
-of the correlation-preserving matrix leaves little room to improve on
-it. The distance falls from 33.0252 to 33.0044 bp². Keep just their
-**ratio** as an upper limit and the minimum falls to 29.1100.
+In the [ten-year Treasury example](README.md), a new variance forces a choice about the cross-covariances. Rescaling them to preserve correlations moves the vector by 33.0252 bp². Holding the smallest and largest eigenvalues to the resulting bounds leaves little room for improvement. The best distance is 33.0044 bp². Capping their ratio alone brings it down to **29.1100 bp²**.
 
-Why does the distinction matter? The nearest adjustment with the same
-smallest eigenvalue pushes the largest one up. Allowing the two to
-rise together can recover much of the lost ground.
+The difference comes from allowing both ends of the spectrum to move. A lower bound alone tends to push the largest eigenvalue up. Under a ratio cap the smallest eigenvalue can rise too, so the matrix can absorb that change without worse conditioning. The proof below gives the precise conditions and shows how to certify the numerical minimum.
 
-## When a variance fits
+## The minimum feasible variance
 
 Put the chosen maturity first. Its original variance is $`a`$, its
 proposed variance is $`t > 0`$, and the other maturities keep their block
@@ -29,9 +24,7 @@ For any weights $`(1,z)`$ the variance under $`M(x)`$ is
 t-x^TC^{-1}x+(z+C^{-1}x)^TC(z+C^{-1}x).
 ```
 
-All weights with zero first entry are already safe. Rescaling the
-rest to start with one shows that the matrix is positive semidefinite
-exactly when $`t\ge x^TC^{-1}x`$. At equality it is singular.
+Weights with zero first entry give a nonnegative variance because $`C`$ is positive definite. Rescale any other vector so its first entry is one. The quadratic term vanishes at $`z=-C^{-1}x`$, so $`M(x)`$ is positive semidefinite exactly when $`t\ge x^TC^{-1}x`$. At equality it is singular.
 
 With $`x=b`$ the threshold is the variance of the part of the first
 series explained by its linear regression on all the others. It also
@@ -52,7 +45,7 @@ adds another $`10^{-8}`$ in input units on the normal eigensolver path.
 A shift of $`r`$ raises the variance of any holding $`w`$ perpendicular to
 the update by $`r\Vert w\Vert ^2`$. The first step alone left that variance intact.
 
-## A reference that keeps every correlation
+## Correlation-preserving rescaling
 
 Consider a cut, $`0 < t < a`$. Put $`d=\sqrt{t/a}`$. Multiplying the chosen
 series by $`d`$ gives $`x=db`$ and preserves positive definiteness by
@@ -85,7 +78,7 @@ unchanged. Each feasible set is convex, contains zero in its interior
 and has a unique projection. With just the requirement $`M(x)\succeq0`$,
 the nearest repair of an invalid request lies on the singular boundary.
 
-## Why one bound worsens conditioning
+## The effect of a lower eigenvalue bound
 
 Let $`c_i`$ run over the distinct eigenvalues of $`C`$ on whose eigenspaces
 $`b`$ has a nonzero projection $`b_i`$. Write $`k`$ for their count. In this
@@ -118,7 +111,7 @@ It is positive for $`k\ge2`$. The smallest eigenvalue stays at $`h`$ while
 the largest exceeds $`H`$, so the condition number rises. With one active
 eigenvalue the projection is simply $`db`$.
 
-## How much room do two bounds leave?
+## The nearest adjustment with both bounds fixed
 
 Interchanging $`P`$ and $`Q`$ makes both arguments decrease together.
 The upper-only solution then violates the lower bound for $`k\ge2`$.
@@ -160,7 +153,7 @@ vector and the first coordinate already extends past its eigenvalue.
 Without such coupling an untouched eigenvalue can remain the largest
 and the strict conclusion about conditioning need not hold.
 
-## Letting the scale move
+## A fixed ratio and a variable scale
 
 For a condition limit $`K=H/h`$ introduce a positive scale $`\ell`$.
 The two matrix inequalities are affine in $`x`$ and $`\ell`$.
@@ -184,11 +177,9 @@ at two different upper penalties. Only the penalty difference times
 the difference of the quadratic forms remains. This permits nested
 bisection.
 
-There is a trap at $`\ell=c_1`$. The lower constraint forces $`x_1=0`$ in
-the eigenbasis, but the omitted $`b_1`$ still enters the optimality test.
-The following bound explains why.
+At the endpoint $`\ell=c_1`$, the lower constraint forces $`x_1=0`$ in the eigenbasis. Dropping this coordinate from the optimality test would lose the contribution of $`b_1`$. We can recover it from a lower bound on the loss.
 
-### Checking the minimum
+### A certificate of optimality
 
 Take positive semidefinite matrices $`Y,Z`$ with
 $`\mathrm{tr}Y=K\mathrm{tr}Z`$. Put $`D=Z-Y`$ and let $`r`$
@@ -236,7 +227,7 @@ $`\Delta/(2K)`$ to $`Z`$ along that coordinate. These tests supply
 sufficient certificates. A rounded scale alone cannot identify a
 boundary solution.
 
-### Keeping the rounding honest
+### Bounds on numerical error
 
 [The checker](certify.py) uses rational arithmetic on the original
 covariances. Congruence turns the test on $`M(db)-yI`$ into one on
@@ -254,7 +245,7 @@ rounding $`d`$. This encloses $`K`$ in $`[K_-,K_+]`$.
 Integer square roots enclose each distance. Taking medians of the lower
 and upper percentage reductions separately bounds the true median.
 [The intervals](intervals.csv) certify the reported movement and
-savings for the ratio cap. They say nothing about forecast accuracy.
+savings for the ratio cap.
 
 ## Related methods
 

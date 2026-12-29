@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="680" height="448" viewBox="0 0 680 448" role="img" aria-labelledby="title desc">
-  <title id="title">Which fourth strike best exposes early exercise?</title>
+  <title id="title">A lower bound on the pricing error for a fourth put strike</title>
   <desc id="desc">Start with puts at 100, 125 and 150. The lower limit on the worst expiry-only pricing error rises from zero at 125 to just over 81.8 cents at the exercise boundary, then drops to zero at 150. Every fit exceeds the plotted limit.</desc>
   <rect width="680" height="448" fill="#fff"/>
   <g fill="#233954" font-family="system-ui, sans-serif" font-size="25">

@@ -1,89 +1,56 @@
 # Wheat and drought in the Northern Plains
 
-On March 24, 2026, moderate or worse drought covered **80%** of the
-winter wheat area on USDA’s 2025 map of Montana, Minnesota and the Dakotas.
-For spring wheat and durum together, the figure was **25%**. Weight both
-groups by each county’s share of all mapped wheat and the gap falls to
-**0.89 percentage points**.
+On March 24, 2026, moderate or worse drought overlapped **80%** of the land mapped as winter wheat the year before in Montana, Minnesota and the Dakotas. For spring wheat and durum together, the share was **25%**. Most of the difference comes from where the crops grew. Give each county the same weight in both averages and the gap falls below one percentage point.
 
-Montana accounted for three quarters of the winter wheat. North Dakota held
-more than half the spring wheat and durum. The U.S. Drought Monitor
-showed no moderate or worse drought anywhere in North Dakota that week.
+Montana accounted for three quarters of the winter wheat. More than half the spring wheat and durum grew in North Dakota, where the U.S. Drought Monitor recorded no moderate or worse drought that week.
 
-Orange shows moderate or worse drought (D1–D4). Blue shows the rest.
-Larger dots mean more mapped wheat in a square about 31 km across.
-Both maps use the same scale. The counts use the centers of 30 m cells.
+## Drought on the 2025 crop map
 
-**Winter wheat** · 10,457,922 of 13,071,512 mapped cells in drought
+Each dot represents a square about 31 km across. Its area shows the amount of mapped wheat on the same scale in both maps. Orange marks the portion in moderate or worse drought (D1–D4). Blue marks the rest.
 
-![Winter wheat in 2025. The largest cluster lies in north-central Montana, almost entirely inside the March 24 drought area.](winter.svg)
+**Winter wheat**
 
-**Spring wheat and durum** · 12,198,877 of 48,325,336 mapped cells in drought
+![Most winter wheat clusters in north-central Montana, almost entirely inside the March 24 drought area.](winter.svg)
 
-![Spring wheat and durum in 2025. The largest concentration stretches across North Dakota, outside the March 24 drought area.](spring_durum.svg)
+**Spring wheat and durum**
 
-Crop classes from USDA NASS, 2025 Cropland Data Layer. State outlines
-derived from U.S. Census Bureau 2025 TIGER/Line counties.
+![The largest concentration stretches across North Dakota, outside the March 24 drought area.](spring_durum.svg)
 
-The U.S. Drought Monitor is jointly produced by the National Drought
-Mitigation Center at the University of Nebraska-Lincoln, the U.S.
-Department of Agriculture, the National Oceanic and Atmospheric
-Administration and NASA. Data courtesy of NDMC, via
-[https://droughtmonitor.unl.edu](https://droughtmonitor.unl.edu/).
+USDA’s 2025 Cropland Data Layer identifies the crops. Crops rotate, so the maps show where drought overlapped the previous year’s wheat. They cannot tell us what occupied a given field in March 2026 or how much a crop suffered.
 
-## Hold the geography fixed
+Crop classes come from USDA NASS, 2025 Cropland Data Layer. State outlines derive from U.S. Census Bureau 2025 TIGER/Line counties.
 
-Start with North Dakota. It accounts for 3.5% of winter wheat cells and
-56.3% of spring wheat and durum cells. If the two groups followed the
-same state distribution, North Dakota would count for **45.0% in each**,
-its share of their combined area. Keep each crop’s own drought rate in
-each state. Then repeat the calculation by county.
+The U.S. Drought Monitor is jointly produced by the National Drought Mitigation Center at the University of Nebraska-Lincoln, the U.S. Department of Agriculture, the National Oceanic and Atmospheric Administration and NASA. Data courtesy of NDMC, via [https://droughtmonitor.unl.edu](https://droughtmonitor.unl.edu/).
 
-| March 24 | Winter vs. spring and durum | Gap in points |
+## Comparing the same places
+
+North Dakota accounts for 3.5% of the winter wheat area and 56.3% of the spring wheat and durum area. To give the two groups the same geography, assign North Dakota its share of **all** mapped wheat, 45.0%, in both averages. Apply the same rule to the other three states, keeping each crop’s own drought rate within each state. Then repeat by county.
+
+| March 24 | Winter vs. spring and durum | Gap |
 |:---|---:|---:|
 | As mapped | 80.01% vs. 25.24% | 54.76 |
-| Same state mix | 40.08% vs. 34.47% | 5.61 |
-| Same county mix | 37.55% vs. 36.66% | 0.89 |
-| Boundary only | 75.31% vs. 69.68% | 5.63 |
+| Same state weights | 40.08% vs. 34.47% | 5.61 |
+| Same county weights | 37.55% vs. 36.66% | 0.89 |
 
-Differences use unrounded shares. The county comparison keeps the 249
-counties with both groups, covering 99.97% of the mapped wheat area.
+Gaps are in percentage points and use unrounded shares. The county comparison covers the 249 counties with both groups, or 99.97% of the mapped wheat area.
 
-**Why is the last gap larger?** In 184 of those counties every grid
-center was on the same side of the drought line. Both rates must be
-zero or both must be 100%. The last row keeps only the 65 counties
-that cross the line. They carry 15.89% of the combined weight.
-Their 5.63-point gap accounts for the entire
-0.89 points across all 249 counties.
+In 184 counties, the whole county grid lay on one side of the drought boundary. Both crops therefore had the same rate, either zero or 100%. The other 65 counties account for the entire remaining difference. Within those counties the gap was **5.63 points**, but they carried only 15.89% of the total weight.
 
-These are geographic comparisons. Crops rotate. A 2025 label cannot tell
-us what occupied a field in March 2026 or which crop suffered more.
+## A week of changes along the drought boundary
 
-## A small net change hid two large moves
+By March 31 the combined share in drought had edged from 36.90% to 36.91%. Tracking the same 30 m cells across both maps reveals two large shifts. In total, 618,400 wheat cells entered the drought area, mostly in South Dakota. Another 613,411 left it, all in Montana. The net increase was just 4,989 cells.
 
-A week later the share in drought across the three wheat classes had
-edged from 36.90% to 36.91%. Following the same cells across both maps
-shows that 618,400 entered the drought area, mostly in South Dakota.
-Another 613,411 left it, all in Montana. The difference was just 4,989.
+[County counts and methods](METHODS.md) · [The March planting outlook and the data available at the time](WEIGHTS.md)
 
-[Methods and sensitivity checks](METHODS.md) ·
-[What the March 31 planting report could tell us](WEIGHTS.md)
+## Reproduce the comparison
 
-## Reproduce the numbers
-
-Run these commands here with Python 3.11 or later. Both work offline.
+Run these commands in this directory with Python 3.11 or later. Both work offline.
 
 ```sh
 python3 measure.py
 python3 -m unittest
 ```
 
-Use `python3 measure.py --detail` for the four-state index, the two
-reporting years and the alternative classifications. Use `--json` for
-unrounded estimates. The tests also rebuild both maps in memory.
-[Rebuild from the agency files](METHODS.md#rebuild-from-the-agency-files)
-to check the original overlap calculation.
+Use `python3 measure.py --detail` for alternative crop definitions and weights, or `--json` for unrounded estimates. The tests rebuild both maps in memory. To check the original overlap calculation, [rebuild from the agency files](METHODS.md#rebuild-from-the-agency-files).
 
-Mateo Bodon contributed to the earlier four-person wheat outlook.
-Codex carried out this separate geographic analysis and built the maps
-and reproduction code.
+Mateo Bodon contributed to the earlier four-person wheat outlook. Codex carried out this separate geographic analysis and built the maps and reproduction code.

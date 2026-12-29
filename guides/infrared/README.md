@@ -1,40 +1,44 @@
-# Does color help recover infrared detail?
+# Near-infrared reconstruction from Sentinel-2
 
-Adding red, green and blue reduced near-infrared error in **five of 24 test regions**. Mean error rose by 0.35%. The paired 95% interval includes zero, so the measured difference leaves room for a small gain or loss.
+A network that used visible color and near-infrared beat bicubic interpolation in all 24 test regions. So did a network that saw infrared alone. **Adding red, green and blue reduced near-infrared error in five regions and raised it in nineteen.** Mean error rose by 0.35%, with a paired 95% interval for the difference that includes zero.
 
-A simpler comparison would have suggested a clear win. The four-band network beat bicubic interpolation in every region. So did a network that saw infrared alone. That second network is the one to beat if the question is whether color helps.
+The experiment starts with measured Sentinel-2 reflectance on a 10 m grid. Blurring each band and averaging four-by-four blocks simulates a coarser 40 m observation. Each network tries to recover the original near-infrared readings at 10 m. Those measurements give us a reference for scoring. The design cannot assess detail finer than 10 m.
 
-![Four-band minus infrared-only error across 24 regions. E08 is the largest improvement and D07 the largest loss.](regions.svg)
+![Four-band minus infrared-only error across 24 regions. E08 showed the largest reduction in error, D07 the largest increase. The bars are sorted by the difference.](regions.svg)
 
-Each model starts with Sentinel-2 observations blurred and averaged in four-by-four blocks. From that coarser 40 m grid, can it recover the original readings at 10 m? The experiment cannot assess detail finer than 10 m.
+## Isolating the contribution of color
+
+The infrared-only network had slightly more parameters. For a closer comparison, a third network kept the four-band architecture, initialization and training samples but received zeros for all three standardized color inputs. Restoring color lowered error in seven of 24 regions against this masked network.
 
 | Method | Mean RMSE |
 |:--|--:|
-| Infrared alone | 0.017249 |
-| Color masked | 0.017287 |
-| Four bands | 0.017310 |
-| Bicubic | 0.018774 |
+| Infrared alone | 17,249 |
+| Color masked | 17,287 |
+| Four bands | 17,310 |
+| Bicubic | 18,774 |
 
-Each score averages 24 regional root mean square errors in surface reflectance. As a second check, the same four-band architecture trained with all three standardized color inputs set to zero. Keeping the colors reduced error in seven of the 24 regions against this masked network.
+Scores are in **millionths of surface reflectance**. Each region contributes one root mean squared error (RMSE), regardless of how many image windows it supplies. The comparison averages these regional scores.
 
 <details>
-<summary>Paired changes and 95% intervals</summary>
+<summary>Paired differences and 95% intervals</summary>
 
-Subtract the other method’s error from four-band error within each region. Negative differences favor four bands. The intervals reflect variation across the regions with the fitted models held fixed.
+Subtract each alternative’s error from four-band error within a region. Negative differences favor four bands. The intervals use the same units as the table and measure variation across regions with the models held fixed.
 
-- **Infrared alone** +0.000061 (−0.000012 to +0.000124)
-- **Color masked** +0.000023 (−0.000045 to +0.000081)
-- **Bicubic** −0.001464 (−0.001823 to −0.001130)
+- Against infrared alone, the difference was +61 (−12 to +124).
+- Against the masked network, it was +23 (−45 to +81).
+- Against bicubic interpolation, it was −1,464 (−1,823 to −1,130).
 
 </details>
 
-Across the same images, [4,444 pairs of pixels](pairs.md) shared the same field and recorded color. The infrared readings differed in 4,388 pairs. Only 1.08% of pixels had a match.
+The [spectral comparison](interpretation.md#when-two-errors-cancel) shows how an error in red can offset an error in infrared in a vegetation index. A separate [pixel comparison](pairs.md) finds two pixels with identical recorded color and an infrared difference of 0.2548 reflectance.
 
-[How two errors cancel in a vegetation index](interpretation.md#when-two-errors-cancel) · [Study design](PROTOCOL.md) · [Validation scores](reference/validation.csv) · [Test measurements](reference/regional-measures.csv) · [Site register](reference/regions.csv)
+[Sampling and results](interpretation.md) · [Original protocol](PROTOCOL.md) · [Validation scores](reference/validation.csv) · [Regional measurements](reference/regional-measures.csv) · [Site register](reference/regions.csv)
 
-## Check the result
+## Check the published scores
 
-The commands below start in this directory and use a POSIX shell. If you are reading on GitHub, clone the repository and run `cd MateoBodon/guides/infrared` from the parent of the clone. For a specific revision, check out its commit first. Use Python 3.12 without `-O` because some tests rely on assertions. The source check uses the standard library.
+The quickest check needs the saved tables and NumPy. It reselects the comparator and model settings on ten validation regions, then recalculates the paired intervals. The 24 test regions enter only after model selection.
+
+Use Python 3.12 without optimization because the tests rely on assertions. In a POSIX shell, start in `guides/infrared` at the revision you want to check.
 
 ```sh
 python3.12 -B verify_source.py
@@ -44,9 +48,11 @@ python -m pip install --only-binary=:all: numpy==2.5.5
 python -B check_tables.py
 ```
 
-No imagery or internet is needed after installing NumPy. The script reselects the comparator and model settings using ten validation regions, recomputes the paired intervals from the regional tables and checks all five decisions. Expect **+0.00006092** against infrared alone, with a 95% interval from **−0.00001171 to +0.00012415**. The spectral condition passed. The primary improvement, color attribution, blur sensitivity and overall recommendation conditions failed.
+No images or network access are needed after installing NumPy. Expect a mean difference of **+0.00006092** against infrared alone and an interval from **−0.00001171 to +0.00012415**. The spectral safeguard passed. The experiment missed the planned thresholds for improving on infrared alone, attributing a gain to color and retaining that gain across blur settings. It therefore gave no basis to recommend adding color.
 
-## Run a single region
+## Reconstruct one region
+
+A single-region check runs the saved models on the original observations without a GPU or training software. In the same environment, request region A03.
 
 ```sh
 python -m pip install --only-binary=:all: pyproj==3.8.0
@@ -54,9 +60,9 @@ python -B -m unittest test_replay
 OPEN_COG_ACCESS=1 python -B sample.py A03
 ```
 
-This route needs neither a GPU nor the training stack. It downloads about 5.6 MB in anonymous byte ranges for A03, checks the data against the frozen register, then applies the saved coefficients with a separate NumPy implementation of all four convolutional layers. Cached ranges can be reused without `OPEN_COG_ACCESS`. Only the 24 test IDs are accepted. The lightweight path verifies the four image bands. The full path below also reads the classification mask and uses a second decoder.
+The script requests about 5.6 MB of public image data for A03, checks the four bands against the original register and runs all four convolutional layers in NumPy. It accepts only the 24 test IDs. Omit `OPEN_COG_ACCESS=1` to reuse a local cache. The full rebuild below also reads the classification mask and uses a second decoder.
 
-A03 is the lower of the two middle regions when ranked by the original difference. Its four-band error is 0.00708845, against 0.00701152 for infrared alone. Try E08 for the largest win and D07 for the largest loss. The script checks each regional score to 0.0000001 reflectance. The displayed examples never determine the decision.
+A03 sits just below the middle of the chart’s ordering. Expect 0.00708845 for four bands and 0.00701152 for infrared alone. The script checks each score to 0.0000001 reflectance. Use E08 and D07 to inspect the largest improvement and the largest increase in error.
 
 ## Rebuild the experiment
 
@@ -89,18 +95,18 @@ python -IB verify_measurements.py > readback.json
 python -B display.py
 ```
 
-The first seal records checksums of the analysis code and input register. The second fixes all 27 neural checkpoints before validation. The third binds the selected settings and scoring code. A repeated evaluation in the same directory stops. These checks guard against accidental changes. They cannot prevent someone with file access from inspecting the underlying observations.
+The three `seal.py` calls record the analysis code and input register, all 27 neural checkpoints before validation, then the selected settings and scoring code before testing. Evaluation stops if the same directory already contains test results. These checks detect accidental changes. Anyone with file access can still inspect the underlying observations.
 
 Inspect `holdout/decision.json` and `readback.json`. The independent scorer checks this specific cohort and validation winner. It uses explicit matrices for blurring and interpolation and a second formula for spectral angle. It also repeats the exploratory check with measured color. The `figures` folder contains indexed-color comparisons of every test field. On the reference environment, `python -B verify_source.py --compare` additionally checks exact equality of the validation table and five holdout artifacts. A mismatch warrants investigation before interpreting differences.
 
-## Study record
+## Data and models
 
 - [Evidence and limits](interpretation.md) covers the sampling failure, fixed comparators, training effort, spectral diagnostics and sensitivity checks.
-- [Selection receipts](selection) preserve the catalog addresses, ordered attempts and reasons for exclusion at 72 locations. [Source register](index.json) describes the 69 accepted locations. [Acquisition code](acquire.py) documents the original search. Rebuilds use [reconstruct.py](reconstruct.py) so later catalog changes cannot quietly substitute a new scene.
+- [Search records](selection) preserve the catalog addresses, ordered attempts and reasons for exclusion at 72 locations. [Source register](index.json) describes the 69 accepted locations. [Acquisition code](acquire.py) documents the original search. Rebuilds use [reconstruct.py](reconstruct.py) to retrieve the original scenes even if the catalog order changes.
 - [Independent measurement record](reference/independent.json) includes the original comparison and the later color sensitivity check. [Timing observations](reference/timing.json) refer only to one host. [SHA256SUMS](SHA256SUMS) covers the shipped files. The three historical SHA-256 lists under `reference` describe the original experiment layout.
 - The nine distributed checkpoints were trained for this study. No lab code or imagery, third-party weights or original satellite acquisitions are included.
 
-## Observations and acknowledgments
+## Sources and contributions
 
 Mateo Bodon’s earlier work adapting a four-band model at Yale motivated the question. Codex designed and ran this separate study from public Sentinel-2 data. The results apply to the networks trained here.
 
