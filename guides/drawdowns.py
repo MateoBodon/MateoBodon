@@ -1,10 +1,12 @@
-"""Draw the two complete drawdown histories shown on the GitHub profile.
+"""Draw the monthly drawdown comparison shown on the GitHub profile.
 
-Run with Python 3.10 or later and the public Microalpha daily report.
+Run with Python 3.10 or later and an authorized copy of the July 2026 Microalpha report.
     python3 drawdowns.py daily.csv > drawdowns.svg
 
-Source (the strategy includes modeled costs, the fixed portfolio does not):
-https://github.com/MateoBodon/microalpha/blob/35f1edc99cec34e504f743e4b66681211a7e91cb/docs/assets/market_case/daily.csv
+The report attributes market and cash returns to the Kenneth R. French Data
+Library. Only the strategy pays modeled costs. The figure shows each month's
+largest drawdown from the running high, rounded to one decimal place.
+https://mateobodon.github.io/microalpha/market-case/
 
 Codex prepared this chart from the published backtest.
 """
@@ -32,19 +34,22 @@ def drawdowns(rows, column):
 def chart(data):
     data = data.replace(b"\r\n", b"\n")
     if hashlib.sha256(data).hexdigest() != REPORT:
-        raise ValueError("Use daily.csv from the revision linked above.")
+        raise ValueError("The daily report differs from the July 2026 study file.")
     rows = list(csv.DictReader(io.StringIO(data.decode("utf-8"))))
     dates = [date.fromisoformat(row["date"]) for row in rows]
     if len(rows) != 2198 or dates != sorted(set(dates)):
         raise ValueError("Expected 2,198 distinct trading dates in order.")
 
+    months = sorted({(d.year, d.month) for d in dates})
+    step = 478 / len(months)
+
     def x(day):
-        return 75 + 478 * (day - dates[0]).days / (dates[-1] - dates[0]).days
+        return 75 + step * (months.index((day.year, day.month)) + 0.5)
 
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 346" '
            'width="768" height="461" role="img" aria-labelledby="title details">',
            '<title id="title">Drawdowns in two simulated U.S. stock portfolios</title>',
-           '<desc id="details">Each series shows the decline from its own running high '
+           '<desc id="details">Each bar shows one month’s largest decline from the portfolio’s running high '
            'over the same dates, January 2017 to September 2025. The daily rule reached '
            'its worst drawdown in December 2018 and the fixed allocation in March 2020.</desc>',
            '<rect width="576" height="346" fill="#f8fafc"/>',
@@ -58,6 +63,10 @@ def chart(data):
         loss = min(values)
         when = dates[values.index(loss)]
         trough = f"{when:%b} {when.day}, {when.year}"
+        monthly = dict.fromkeys(months, 0.0)
+        for day, dd in zip(dates, values):
+            m = (day.year, day.month)
+            monthly[m] = max(monthly[m], round(-100 * dd, 1))
         if loss < -0.25:
             raise ValueError("The decline exceeds the chart scale.")
         out.extend([
@@ -72,11 +81,12 @@ def chart(data):
         for year in (2019, 2021, 2023, 2025):
             out.append(f'<path d="M{x(date(year,1,1)):.2f} {top}v98" stroke="#d5ddeb" '
                        'stroke-dasharray="3 4"/>')
-        path = "M" + " ".join(f"{x(day):.2f},{top - 400*dd:.2f}" for day, dd in zip(dates, values))
-        out.append(f'<path d="{path} V{top} H75Z" fill="{ink}" opacity=".13"/>')
-        out.append(f'<path d="{path}" fill="none" stroke="{ink}" stroke-width="1.7" '
-                   'stroke-linecap="round" stroke-linejoin="round"/>')
-        out.append(f'<circle cx="{x(when):.2f}" cy="{top - 400*loss:.2f}" '
+        for i, decline in enumerate(monthly.values()):
+            left = 75 + i * step + 0.35
+            out.append(f'<rect x="{left:.2f}" y="{top}" width="{step-0.7:.2f}" '
+                       f'height="{4*decline:.1f}" fill="{ink}"/>')
+        worst = monthly[(when.year, when.month)]
+        out.append(f'<circle cx="{x(when):.2f}" cy="{top + 4*worst:.1f}" '
                    f'r="5.5" fill="{ink}" stroke="white" stroke-width="1.7"/>')
     for year in (2017, 2019, 2021, 2023, 2025):
         out.append(f'<text x="{x(date(year,1,1)):.2f}" y="330" text-anchor="middle">{year}</text>')

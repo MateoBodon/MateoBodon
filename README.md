@@ -6,9 +6,9 @@ I study applied mathematics at Yale and maintain two libraries for pricing optio
 
 **[Quant Pricer](https://github.com/MateoBodon/quant-pricer-cpp)** is a C++ options library with Python bindings. A price check once missed a hedge error. At zero volatility, the library used the forward price to value a call but today’s stock price to decide whether its delta was zero. [Move the stock price](https://mateobodon.com/work/quant-pricer) to see when that distinction matters, or [read the fix](https://github.com/MateoBodon/quant-pricer-cpp/commit/fd52fa42d2c198630743f16e3406598610ee8f29).
 
-**[Microalpha](https://github.com/MateoBodon/microalpha)** is a Python backtesting engine. In a [U.S. equity backtest](https://mateobodon.com/work/microalpha) from January 2017 through September 2025, a daily rule cut stock exposure when volatility rose. Its worst decline from a previous peak was smaller than that of a fixed mix of stocks and cash.
+**[Microalpha](https://github.com/MateoBodon/microalpha)** is a Python backtesting engine. In a [U.S. equity backtest](https://mateobodon.com/work/microalpha) from January 2017 through September 2025, a daily rule cut stock exposure when volatility rose. The bars show each month’s largest decline from the portfolio’s running high. A fixed mix of stocks and cash provides the benchmark.
 
-[![Declines from each portfolio’s previous peak, January 2017 to September 2025. The daily rule’s worst drawdown was 15.3% in December 2018. The fixed mix fell 22.4% in March 2020.](guides/drawdowns.svg)](https://mateobodon.com/work/microalpha)
+[![Worst monthly drawdowns from each portfolio’s previous peak, January 2017 to September 2025. The daily rule’s worst drawdown was 15.3% in December 2018. The fixed mix fell 22.4% in March 2020.](guides/drawdowns.svg)](https://mateobodon.com/work/microalpha)
 
 The fixed mix was closer to its previous peak on December 24, 2018. The daily rule was closer on March 23, 2020. Both targeted 10% annual volatility. Only the rule paid modeled costs. Its advantage in risk-adjusted returns remains uncertain.
 
@@ -27,7 +27,9 @@ My [preprint](https://doi.org/10.21203/rs.3.rs-10743822/v1) studies how quickly 
 - [Wheat and drought](guides/wheat/README.md) — The gap in drought exposure between wheat classes nearly disappears when both get the same county weights.
 - [Near-infrared imagery](guides/infrared/README.md) — Color improved on an infrared-only network in five of 24 regions.
 
-[Rebuild the drawdown chart](guides/drawdowns.py) with the published [daily returns](https://github.com/MateoBodon/microalpha/blob/35f1edc99cec34e504f743e4b66681211a7e91cb/docs/assets/market_case/daily.csv). For offline use, download the [learning grid](guides/convergence.html) or the [risk comparison](guides/risk.html) and open the file in a browser. On phones, choose **More file actions → Download**. The [grid checker](guides/verify_grid.py) compares the embedded results with the source tables.
+[Rebuild the drawdown chart](guides/drawdowns.py) with an authorized copy of the [Microalpha report](https://mateobodon.github.io/microalpha/reproducibility/). The study attributes the market and cash returns to the Kenneth R. French Data Library.
+
+For offline use, download the [learning grid](guides/convergence.html) or the [risk comparison](guides/risk.html) and open the file in a browser. On phones, choose **More file actions → Download**. The [grid checker](guides/verify_grid.py) compares the embedded results with the source tables.
 
 </details>
 
