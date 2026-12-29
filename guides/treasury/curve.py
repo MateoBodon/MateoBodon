@@ -115,6 +115,11 @@ def report(curves):
         )
     print("* At least one spread is zero. Split requires strictly opposite signs.")
     print("The last three columns require both magnitudes to meet the threshold.")
+    one = [d for d, (a, b) in pairs.items() if (a < 0) != (b < 0)]
+    tied = [d for d in one if 0 in pairs[d]]
+    print(f"Exactly one negative spread on {len(one)} dates.")
+    if tied:
+        print("One spread was negative and the other was zero on", ", ".join(map(str, tied)))
     print("\nConsecutive publications with opposite signs:")
     for split, dates in groupby(pairs, key=lambda d: opposite(*pairs[d])):
         if split:

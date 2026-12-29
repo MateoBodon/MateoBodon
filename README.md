@@ -4,7 +4,9 @@ I study applied mathematics at Yale and maintain two libraries for pricing optio
 
 ## Option pricing and portfolio risk
 
-**[Quant Pricer](https://github.com/MateoBodon/quant-pricer-cpp)** is a C++ options library with Python bindings. A price check once missed a hedge error. At zero volatility, the library used the forward price to value a call but today’s stock price to decide whether its delta was zero. [Move the stock price](https://mateobodon.com/work/quant-pricer) to see when that distinction matters, or [read the fix](https://github.com/MateoBodon/quant-pricer-cpp/commit/fd52fa42d2c198630743f16e3406598610ee8f29).
+**[Quant Pricer](https://github.com/MateoBodon/quant-pricer-cpp)** is a C++ options library with Python bindings. An earlier simulation priced a $4.10 knock-out call at just over a cent. The adjustment for sampling noise should have averaged to zero. Applying it only to paths that avoided the barrier [turned the call payoff into a put payoff](https://mateobodon.com/work/quant-pricer).
+
+A separate [hedge error](https://github.com/MateoBodon/quant-pricer-cpp/commit/fd52fa42d2c198630743f16e3406598610ee8f29) left the option price unchanged. At zero volatility, the code used the forward price to value the call and today’s stock price to calculate its delta. [Compare delta with full repricing](https://mateobodon.github.io/quant-pricer-cpp/docs/images/zero-volatility.html).
 
 **[Microalpha](https://github.com/MateoBodon/microalpha)** is a Python backtesting engine. In a [U.S. equity backtest](https://mateobodon.com/work/microalpha) from January 2017 through September 2025, a daily rule cut stock exposure when volatility rose. The bars show each month’s largest decline from the portfolio’s running high. A fixed mix of stocks and cash provides the benchmark.
 
@@ -23,7 +25,7 @@ My [preprint](https://doi.org/10.21203/rs.3.rs-10743822/v1) studies how quickly 
 
 - [Treasury yields](guides/treasury/README.md) — The ten-year yield barely changed between two September dates. Its spreads against the two-year and three-month yields both reversed sign.
 - [Covariance matrices](guides/treasury/covariance/README.md) — A change to one variance passes every check on pairs and triples of yields. Four maturities expose the error.
-- [Early exercise](guides/exercise/README.md) — In a two-step tree, three puts can almost hide the right to exercise early. A fourth strike forces a pricing error above 81.8 cents.
+- [Early exercise](guides/exercise/README.md) — Hold the forward price and discount factor fixed in a two-step tree. A European model can match three American puts to within a cent each. Adding the $145.45 strike forces an error above 81.8 cents.
 - [Wheat and drought](guides/wheat/README.md) — The gap in drought exposure between wheat classes nearly disappears when both get the same county weights.
 - [Near-infrared imagery](guides/infrared/README.md) — Color improved on an infrared-only network in five of 24 regions.
 
@@ -36,6 +38,6 @@ For offline use, download the [learning grid](guides/convergence.html) or the [r
 <details>
 <summary>Contributions</summary>
 
-I reviewed and approved every result in [version 1.0.3-dev.2 of the reproduction](https://github.com/MateoBodon/learning-from-prices-reproduction/tree/9cc1f676775f146569219a4ef8f382282cefc03a). I worked on four-band imagery at Yale and contributed to a team wheat outlook. The satellite and crop studies here are separate projects. Codex prepared the charts, research notes and offline tools, ran the public-data studies, implemented the hedge and learning corrections and checked the backtest estimates.
+I reviewed and approved every result in [version 1.0.3-dev.2 of the reproduction](https://github.com/MateoBodon/learning-from-prices-reproduction/tree/9cc1f676775f146569219a4ef8f382282cefc03a). I worked on four-band imagery at Yale and contributed to a team wheat outlook. The satellite and crop studies here are separate projects. Codex implemented the barrier, hedge and learning corrections, derived the put bounds and checked the backtest estimates. It also ran the public-data studies and prepared the charts, research notes and offline tools.
 
 </details>

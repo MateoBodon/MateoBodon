@@ -124,6 +124,46 @@ def verify(cap, extra):
     return error
 
 
+def check_zero_rate_fit():
+    """Keep the American tree. Change only the European financing terms."""
+    law = {Q(25): Q(4, 25), EARLY: Q(6, 25), Q(100): Q(4, 25), NOW: Q(11, 25)}
+    require(sum(law.values()) == 1 and min(law.values()) > 0)
+    require(sum(s * p for s, p in law.items()) == 100)
+
+    def european(k):
+        return sum(p * max(k - s, 0) for s, p in law.items())
+
+    def gaps(k):
+        # Original tree: exercise today, or choose independently whether to
+        # exercise after the first fall and after the first rise.
+        def payoff(s):
+            return max(k - s, 0)
+
+        weight = Q(2, 5)
+        down = (payoff(50), weight * (payoff(25) + payoff(100)))
+        up = (payoff(200), weight * (payoff(100) + payoff(400)))
+        policies = [payoff(100)] + [weight * (d + u) for d in down for u in up]
+        value = european(k)
+        return [value - price for price in policies]
+
+    # Each policy and the European price are affine between these knots.
+    # No policy beats the European price at either end. One policy attains
+    # it at both ends, so the maximum equals it throughout the interval.
+    knots = sorted({0, 25, 50, 100, 200, 400, *law})
+    for left, right in pairwise(knots):
+        a, b = gaps(left), gaps(right)
+        require(min(a) == min(b) == 0, left, right)
+        require(any(x == y == 0 for x, y in zip(a, b, strict=True)), left, right)
+
+    # No further bends. Every gap has nonnegative slope and immediate
+    # exercise has zero gap at 400 and zero slope thereafter.
+    a, b = gaps(400), gaps(401)
+    require(all(x <= y for x, y in zip(a, b, strict=True)))
+    require(a[0] == b[0] == 0)
+    for k, target in ((100, 20), (125, 34), (Q("145.45"), Q("45.452")), (150, 50)):
+        require(european(k) == put(k) == target, k)
+
+
 def library_check():
     import math
 
@@ -155,6 +195,7 @@ def main():
     require([put(k) for k in THREE] == [20, 34, 50])
     require([transformed(k) for k in THREE] == [56, 54, 54])
     require(limit(NOW) == Q(9, 11))
+    print("European fit with the original forward of 156.25 and discount factor of 0.64")
     print("Strike      American put    Transformed call")
     for k in (100, 125, NOW, 150):
         print(f"{str(k):>8} {str(put(k)):>15} {str(transformed(k)):>19}")
@@ -190,8 +231,11 @@ def main():
     best = max(cents, key=limit)
     require(best == Q(14545, 100) and limit(best) == Q(409, 500))
     print(
-        "\nWith no ceiling, the strongest cent strike is 145.45. Error must exceed 81.80 cents."
+        "\nAt that forward and discount factor, with no ceiling, the strongest "
+        "cent strike is 145.45. Error must exceed 81.80 cents."
     )
+    check_zero_rate_fit()
+    print("At zero interest the European fit is exact at every nonnegative strike.")
     if args.library:
         library_check()
 

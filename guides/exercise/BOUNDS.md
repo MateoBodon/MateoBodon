@@ -1,12 +1,10 @@
 # Sharp bounds for fitting American puts with European prices
 
-The stock in the [two-year tree](README.md) finishes at 25, 100 or 400. A European model that matches the puts at 100 and 125 exactly needs a stock price ceiling of at least **800**. Add the put at 150 and exact agreement becomes impossible even without a ceiling.
+Keep the forward price of **156.25** and the discount factor of **0.64** from the [two-year tree](README.md). A European model that matches the puts struck at 100 and 125 needs a stock price ceiling of at least **800**. Add the put at 150 and exact agreement becomes impossible even without a ceiling.
 
-The size of the error depends on which other strikes we test. We first construct an exact fit for two puts, then find the fourth strike that makes the largest error as large as possible. For any fixed ceiling of at least 400, the bounds below come with a distribution that attains them.
+The error on those three puts can still be arbitrarily small. Adding a fourth strike strictly between 125 and 150 sets a positive lower bound on the error. The bound is highest where exercising today and waiting are worth the same. If we [change the interest rate](#the-same-prices-at-zero-interest), a European model can fit every strike exactly.
 
-Prices are in dollars per share. We allow any nonnegative stock price
-S at expiry with risk-neutral mean 156.25. We keep the original
-discount factor D = 0.64.
+Prices are in dollars per share. Let S be any nonnegative stock price at expiry with risk-neutral mean 156.25. Write D for the discount factor.
 
 ## The upper tail implied by two puts
 
@@ -54,13 +52,30 @@ in the modified tree. The remaining 1/8 at 800 contributes nothing
 to these puts.
 
 Take the larger of W(k) and k − 100. From 100 through 150, W(k)
-is 0.56k − 36. Immediate exercise catches it at **r = 1600/11**
-and wins thereafter. Even beyond this interval, raising the strike by
-one dollar increases the value of waiting by at most 80 cents. The first possible payment is a year away.
+is 0.56k − 36. Immediate exercise catches it at **r = 1600/11** and wins thereafter.
+
+## The same prices at zero interest
+
+Keep the American prices from the original tree. For the European model alone, set interest to zero. With the stock still at 100 and no dividends, the forward price is now 100 and the discount factor is 1.
+
+| Stock at expiry | Probability |
+|---:|---:|
+| 25 | 4/25 |
+| 200/3 | 6/25 |
+| 100 | 4/25 |
+| 1600/11 | 11/25 |
+
+The probabilities sum to one. Their contributions to the mean are 4, 16, 16 and 64, which sum to 100. One model keeps the stock at 100 through the first year and draws its final price from this distribution.
+
+Up to the exercise boundary r, the first three outcomes give exactly the three terms of W(k). The fourth pays nothing. Above r every outcome pays, so the European put is worth k − 100.
+
+The American price also stays at k − 100 for every strike above r. A one-dollar increase in the strike can raise each option value a year from now by at most a dollar, whether the holder exercises then or waits until expiry. Discounting one year makes the increase in W at most 80 cents. Immediate exercise gains the full dollar. Once it catches up, it stays ahead.
+
+The prices therefore agree at **every nonnegative strike**. At 100, 125, 145.45 and 150 they are 20, 34, 45.452 and 50. The [exact check](check.py) compares the European price with immediate exercise and the four possible ways of exercising after the first move. Between successive bends, each policy has a linear value and one policy matches the European price at both ends. The check also compares slopes beyond the last bend.
 
 ## Choosing a fourth strike
 
-Keep strikes 100, 125 and 150. Add any k between 125 and 150.
+Return to the original forward price of 156.25 and discount factor D = 0.64. Keep strikes 100, 125 and 150 and add any k between 125 and 150.
 Transform the targets to c(k) = A(k) + 100 − Dk. A fitted European
 put transforms to a genuine call C(k) with the same pricing error.
 The targets at 100, 125 and 150 are 56, 54 and 54. Between the

@@ -13,17 +13,21 @@ The lines connect the two September observations. To measure the slope between m
 
 ## Inversions across the curve
 
-The spreads had opposite signs on **233 of 998** publication dates from 2022 through 2025. The disagreements could last for months. From July 6 to October 17, 2022, only the spread against the two-year yield was negative, a run of 72 observations. From September 6 to December 12, 2024, only the spread against the three-month yield was negative, a run of 67 observations.
+The spreads had **opposite signs on 233 of 998 publication dates** from 2022 through 2025. On those dates the ten-year yield lay strictly between the two shorter yields.
 
-| Position of the ten-year yield | Dates |
+| Ten-year yield | Dates |
 |:---|---:|
-| Below the two-year only | 78 |
-| Below the three-month only | 155 |
+| Below 2Y, above 3M | 78 |
+| Above 2Y, below 3M | 155 |
 | Below both | 463 |
 | Above both | 290 |
 | Equal to either | 12 |
 
-Some disagreements were small. Requiring each spread to be at least 10 basis points from zero leaves 120 disagreements. At 25 basis points, 20 remain. A tie on either spread always goes in the last row.
+**Exactly one spread was negative on 236 dates.** The extra three were August 27, 29 and 30, 2024. The three-month yield exceeded the ten-year yield while the two-year and ten-year yields were equal.
+
+Two stretches account for 139 of the 233 dates with opposite signs. From July 6 to October 17, 2022, the ten-year yield stayed below the two-year yield and above the three-month yield for 72 consecutive observations. From September 6 to December 12, 2024, the order reversed for 67 observations. A tie ends a run.
+
+Some differences were small. Requiring each spread to be at least 10 basis points from zero leaves 120 dates with opposite signs. At 25 basis points, 20 remain.
 
 ## Data and calculation
 
@@ -33,7 +37,7 @@ From this directory, use Python 3.10 or later. These commands use the standard l
 
 ```sh
 python3 curve.py
-python3 compare.py > comparison.svg
+python3 compare.py > sep.svg
 ```
 
 With internet access, `python3 curve.py --fetch` checks the file against [Treasury’s XML feed](https://home.treasury.gov/treasury-daily-interest-rate-xml-feed) without changing it.
