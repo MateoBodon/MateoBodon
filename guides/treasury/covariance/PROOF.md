@@ -18,10 +18,10 @@ the chosen maturity and the rest.
 \end{aligned}
 ```
 
-For any weights $`(1,z)`$ the variance under $`M(x)`$ is
+For weights $`(1,z)`$, let $`v=z+C^{-1}x`$. The variance under $`M(x)`$ is
 
 ```math
-t-x^TC^{-1}x+(z+C^{-1}x)^TC(z+C^{-1}x).
+t-x^TC^{-1}x+v^TCv.
 ```
 
 Weights with zero first entry give a nonnegative variance because $`C`$ is positive definite. Rescale any other vector so its first entry is one. The quadratic term vanishes at $`z=-C^{-1}x`$, so $`M(x)`$ is positive semidefinite exactly when $`t\ge x^TC^{-1}x`$. At equality it is singular.
@@ -126,7 +126,10 @@ x_i=\frac{b_i}{1+\alpha p_i+\beta s_i}.
 For the reference $`db`$ to solve this equation, $`L=1/d-1`$ must satisfy
 
 ```math
-L(c_i-h)(H-c_i)=\alpha(H-c_i)+\beta(c_i-h)
+\begin{aligned}
+ &L(c_i-h)(H-c_i)\\
+ &\quad=\alpha(H-c_i)+\beta(c_i-h)
+\end{aligned}
 ```
 
 at every active eigenvalue. A strictly concave quadratic and a line
@@ -198,7 +201,10 @@ $`x=b-2r`$. The inner product sums entrywise products.
 To see how the solver uses the bound, at an interior scale write
 
 ```math
-p=(C-\ell I)^{-1}x,\qquad q=(K\ell I-C)^{-1}x.
+\begin{aligned}
+ p&=(C-\ell I)^{-1}x,\\
+ q&=(K\ell I-C)^{-1}x.
+\end{aligned}
 ```
 
 For multipliers $`\alpha,\beta`$ as above take the outer products of
