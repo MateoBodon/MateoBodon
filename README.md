@@ -2,15 +2,17 @@
 
 I study applied mathematics at Yale and maintain two libraries for pricing options and testing investment strategies. My [portfolio](https://mateobodon.com/) also covers [satellite imagery](https://mateobodon.com/work/remote-sensing) and [a magnetic case for a split keyboard](https://mateobodon.com/work/corne).
 
-## Option pricing and portfolio risk
+## Option pricing
 
-**[Quant Pricer](https://github.com/MateoBodon/quant-pricer-cpp)** prices options in C++ and exposes the same routines in Python. The simulator used to apply a control variate only to paths that survived a barrier. For one [knock-out call](https://github.com/MateoBodon/quant-pricer-cpp/blob/main/docs/Validation.md#knock-out-calls-and-the-stock-control), that adjustment turned the payoff into a put. On the same paths, removing it raised the estimate from a penny to **&#36;4.03**, within one standard error of the **&#36;4.10** analytic price.
+**[Quant Pricer](https://github.com/MateoBodon/quant-pricer-cpp)** is a C++ options library with a Python interface. At a stock price of 100, an earlier version priced a [barrier put](https://github.com/MateoBodon/quant-pricer-cpp/blob/9985f9e8215b3608449f7bd8d19aabfc76036231/docs/product/BARRIER_PUT.md) correctly to the cent but reported a delta of **−0.602** instead of **+0.100**. A holder using that delta to hedge would buy stock when the correct hedge called for selling it.
 
-In a [study of euro losses](guides/euro/README.md) using European Central Bank rates, shortening the volatility window from 250 days to 63 reduced the number of breaches in 2024. The average gap on breach days rose from 29 to 37 basis points, enough to make the forecast worse. The reverse happened in 2023.
+[Keep the price at 100 and change the stock’s history](https://mateobodon.github.io/quant-pricer-cpp/docs/images/barrier-put.html). The put activates when the stock touches 120. Before the first hit, a rise makes activation more likely, so the put can gain value. If the stock has already reached 120 and returned to 100, the put behaves like an ordinary put. Its delta is **−0.496**.
 
-**[Microalpha](https://github.com/MateoBodon/microalpha)** is a Python backtesting engine. In a [U.S. equity backtest](https://mateobodon.com/work/microalpha) from January 2017 through September 2025, two portfolios targeted 10% annual volatility. One kept 62.5% in stocks, based on volatility from 2010 through 2016. The other adjusted its position each day using the previous 21 sessions.
+## Portfolio risk
 
-Over the full period, the daily rule’s worst drawdown was 15.3%, compared with 22.4% for the fixed mix. In December 2018 the fixed mix held up better. Each bar shows the deepest decline that month from the portfolio’s running high.
+**[Microalpha](https://github.com/MateoBodon/microalpha)** is a Python backtesting engine. In a [US stock backtest](https://mateobodon.com/work/microalpha), two portfolios aimed for 10% annual volatility. One kept 62.5% in stocks based on volatility from 2010 through 2016. The other adjusted its exposure each day using the previous 21 trading sessions.
+
+From January 2017 through September 2025, the daily rule’s worst drawdown was **15.3%**, compared with **22.4%** for the fixed mix. In December 2018 the fixed mix held up better. Each bar shows the deepest decline that month from the portfolio’s running high.
 
 [![Each bar shows the deepest drawdown that month. The daily rule was 15.3% below its peak on December 24, 2018. The fixed mix was 22.4% below its peak on March 23, 2020.](guides/drawdowns.svg)](https://mateobodon.com/work/microalpha)
 
@@ -18,33 +20,27 @@ The daily rule held 44% in stocks on December 24, 2018 and just 12% on March 23,
 
 ## Learning from Prices
 
-My [preprint](https://doi.org/10.21203/rs.3.rs-10743822/v1) studies how quickly the weights on a signal and on expected supply settle down in a model by Francesca Bastianello and Paul Fontanier. An error in my reproduction combined weights from different rounds.
+My [preprint](https://doi.org/10.21203/rs.3.rs-10743822/v1) studies how quickly the weights on a signal and on expected supply settle down in a model by Francesca Bastianello and Paul Fontanier. My original calculation mistakenly paired weights from different rounds.
 
-In one case, the corrected rule met a 1% error limit for the first time at round 586. It slipped back outside the limit twice before staying within it from **590** through 1,000. The earlier formula took until **938**. My preprint lists no starts between 500 and 1,000, so applying its rule gives 1,000 for both.
+In one example, the corrected rule first met a 1% error limit at round 586. It slipped outside the limit twice before staying within it from **590** through 1,000. The earlier formula took until **938**. My table allowed only twelve starting rounds, with none between 500 and 1,000. It would report **1,000** for both.
 
-The [offline guide](guides/convergence.html) compares every update with the twelve starting rounds in the preprint. A [follow-up calculation](guides/persistence.md) shows how the choice of scale changes the answer. In one setting the error stayed within 5% of the largest stationary weight from update 132. Requiring each weight to come within 5% of its own stationary value took until update 1,912.
-
-[The original error](https://mateobodon.com/work/learning-from-prices) · [Corrected tables and code](https://github.com/MateoBodon/learning-from-prices-reproduction) · [Other papers](https://mateobodon.com/#research)
+[Compare the two formulas](https://mateobodon.com/work/learning-from-prices) · [Corrected tables and code](https://github.com/MateoBodon/learning-from-prices-reproduction) · [Other papers](https://mateobodon.com/#research)
 
 ## Satellite imagery and mine production
 
-I coauthored a [Tearline study of three copper and cobalt mines](https://www.nga.mil/assets/files/2025_Tearline_Yearbook_web.pdf#page=39) in the Democratic Republic of the Congo. At Kisanfu, our team identified six new tanks that separate solids from liquid during processing.
+I coauthored a [Tearline study of three copper and cobalt mines](https://www.nga.mil/assets/files/2025_Tearline_Yearbook_web.pdf#page=39) in the Democratic Republic of the Congo. At Kisanfu, our team identified six new tanks that separate solids from liquid during processing. The [production figures](guides/kisanfu/README.md) show why rising cobalt output can coincide with less cobalt per tonne of copper.
 
-The [mine’s production figures](guides/kisanfu/README.md) show that daily cobalt output rose in the last quarter of 2024. Copper output grew faster, so cobalt per tonne of copper fell.
-
-In a [Sentinel-2 image](guides/infrared/clipping.md), one pixel had higher reflectance in red than in near infrared. About 32 metres away, the order reversed. The training code’s clipping rule gave both pixels identical values in all four bands.
+I also worked on four-band satellite imagery at Yale. In a separate [test on public Sentinel-2 data](guides/infrared/clipping.md), the training code’s reflectance limits erased a difference between two nearby pixels. Their vegetation indices were **−0.043** and **+0.027**. Recomputing the index from the capped reflectance values gave **+0.250** for both.
 
 <details>
-<summary>Research notes and offline tools</summary>
+<summary>Research notes and downloads</summary>
 
-- [Option hedges](https://mateobodon.github.io/quant-pricer-cpp/docs/images/zero-volatility.html) — Move the stock price across the exercise boundary to see where the hedge breaks down.
-- [Implied volatility](https://mateobodon.github.io/quant-pricer-cpp/docs/images/implied-volatility.html) — For one seven-day call, rounding to cents gives the same quote at 0% and 20% volatility.
-- [Treasury yields](guides/treasury/README.md) — The ten-year yield barely changed between two September dates. Its spreads against the two-year and three-month yields both reversed sign.
-- [Large yield changes](guides/treasury/cutoffs/README.md) — Five daily rises in the seven-year yield exceeded 16 basis points in 2024. Only two exceeded 17. The other three landed on the cutoff.
-- [Covariance matrices](guides/treasury/covariance/README.md) — A change to one variance passes every check on pairs and triples of yields. Four maturities expose the error.
-- [Early exercise](guides/exercise/README.md) — Hold the forward price and discount factor fixed in a two-step tree. A European model can match three American puts to within a cent each. Adding the $145.45 strike forces an error above 81.8 cents.
-- [Wheat and drought](guides/wheat/README.md) — The gap in drought exposure between wheat classes nearly disappears when both get the same county weights.
-- [Infrared reconstruction](guides/infrared/README.md) — Adding color reduced error in five of 24 test regions.
+- **Options** · [A call priced like a put](https://mateobodon.com/work/quant-pricer), [delta at zero volatility](https://mateobodon.github.io/quant-pricer-cpp/docs/images/zero-volatility.html), [implied volatility from a rounded quote](https://mateobodon.github.io/quant-pricer-cpp/docs/images/implied-volatility.html) and [the value of early exercise](guides/exercise/README.md).
+- **Market risk** · [Forecasts of euro losses](guides/euro/README.md). With a shorter volatility window, losses exceeded the 99% threshold less often in 2024. The average overshoot rose from 29 to 37 basis points.
+- **Treasury yields** · [Two measures of inversion](guides/treasury/README.md), [moving a cutoff by one basis point](guides/treasury/cutoffs/README.md) and [a covariance error that only appears across four maturities](guides/treasury/covariance/README.md).
+- **Wheat and drought** · The gap in drought exposure between two wheat classes nearly disappears when [each uses the same county weights](guides/wheat/README.md).
+- **Satellite imagery** · The [four-band model](guides/infrared/README.md) beat the infrared-only model in five of 24 regions. With the architecture held fixed, restoring color lowered error in seven.
+- **Learning from Prices** · [How the scale of the error changes the convergence time](guides/persistence.md).
 
 [Rebuild the drawdown chart](guides/drawdowns.py) with an authorized copy of the [Microalpha report](https://mateobodon.github.io/microalpha/reproducibility/). The study attributes the market and cash returns to the Kenneth R. French Data Library.
 
