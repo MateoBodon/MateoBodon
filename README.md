@@ -18,7 +18,7 @@ The fixed mix was closer to its previous peak on December 24, 2018. The daily ru
 
 My [preprint](https://doi.org/10.21203/rs.3.rs-10743822/v1) studies how quickly the weights on a signal and on expected supply settle down in a model by Francesca Bastianello and Paul Fontanier. One formula in my reproduction paired weights from different steps. In one case the corrected formula met a 1% error limit from update 590 through 1,000. The old formula took until update 938. The table reports 1,000 for both because it skips from 500 to 1,000.
 
-The [offline guide](guides/convergence.html) compares all 1,000 possible starts with the twelve allowed in the table. Across the stable settings and four error limits, 11,926 comparisons gave the same listed start. In 6,660 of them the corrected rule met the limit earlier.
+The [offline guide](guides/convergence.html) compares every update with the twelve starts in the table. A [follow-up calculation](guides/persistence.md) shows how the choice of scale changes the answer. In one setting the error stayed within 5% of the largest stationary weight from update 132. Requiring each weight to come within 5% of its own stationary value took until update 1,912.
 
 [The original error](https://mateobodon.com/work/learning-from-prices) · [Corrected tables and code](https://github.com/MateoBodon/learning-from-prices-reproduction) · [Other papers](https://mateobodon.com/#research)
 
@@ -41,6 +41,6 @@ For offline use, download the [learning grid](guides/convergence.html) or the [r
 <details>
 <summary>Contributions</summary>
 
-I reviewed and approved every result in [version 1.0.3-dev.2 of the reproduction](https://github.com/MateoBodon/learning-from-prices-reproduction/tree/9cc1f676775f146569219a4ef8f382282cefc03a). I worked on four-band imagery at Yale and contributed to a team wheat outlook. The satellite and crop studies here are separate projects. Codex corrected the barrier, hedge and learning calculations, compared the timing at every update, derived the put bounds and checked the backtest estimates. It also ran the public-data studies and prepared the charts, research notes and offline tools.
+I reviewed and approved every result in [version 1.0.3-dev.2 of the reproduction](https://github.com/MateoBodon/learning-from-prices-reproduction/tree/9cc1f676775f146569219a4ef8f382282cefc03a). I worked on four-band imagery at Yale and contributed to a team wheat outlook. The satellite and crop studies here are separate projects. Codex corrected the barrier, hedge and learning calculations, derived the stopping rule and the put bounds and checked the backtest estimates. It also ran the public-data studies and prepared the charts, research notes and offline tools.
 
 </details>
