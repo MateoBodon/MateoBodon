@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare the largest increases in published U.S. Treasury yields with the previous year’s 99th percentile. Inspect the dates and see how ties change the result.">
+<title>Large rises in Treasury yields</title>
+<style>
+:root {
+  --page: #f9f9f5; --panel: #fff; --ink: #122b3b; --dim: #476071;
+  --ink2: #193f59; --hair: #cdd7d8; --blue: #075b8d; --pale: #e4f1f8;
+  --bar: #1775aa; --small: #9eafb4; --marked: #863f17; --amber: #fdf0dc;
+  --serif: Georgia, "Times New Roman", serif;
+}
+* {box-sizing:border-box}
+body {
+  margin:0; color:var(--ink); background:var(--page);
+  font: 1rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+main {width:min(1020px, 92%); margin:auto; padding:clamp(1.25rem,4vw,3.5rem) 0 3rem}
+h1,h2,h3,p,figure {margin:0}
+h1,h2,h3 {font-family:var(--serif); line-height:1.1; text-wrap:balance; font-weight:400}
+h1 {font-size:clamp(2.25rem,5.2vw,3.8rem); letter-spacing:-.038em}
+h2 {font-size:clamp(1.55rem,3vw,2.1rem);letter-spacing:-.02em}
+h3 {font-size:1.85rem}
+a, .text {color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover, .text:hover {text-decoration-thickness:2px}
+button,select,input {font:inherit;color:inherit}
+input,select,button,summary {cursor:pointer}
+input,select,button {margin:0; min-height:44px}
+button {border:0;background:none}
+:focus-visible, .switch input:focus-visible+span {outline:3px solid var(--blue);outline-offset:4px}
+.text {padding:0;text-align:left;text-decoration-line:underline}
+#headline {font:clamp(1.24rem,2.35vw,1.55rem)/1.4 var(--serif);margin:.75rem 0 1.55rem;max-width:48em;text-wrap:balance;scroll-margin-top:1rem}
+#headline:focus {outline:none}
+#headline strong {color:var(--blue);font-weight:600}
+.controls {display:grid;grid-template-columns:1fr 1.15fr 1.7fr;gap:1.25rem;padding:1rem 0 1.4rem;border-top:1px solid var(--hair)}
+.label, .controls legend {display:block;color:var(--dim);font-size:.87rem;font-weight:600;padding:0;margin:0 0 .35rem}
+fieldset {min-width:0;border:0;padding:0;margin:0}
+select, .switch, .picker {width:100%;border:1px solid #869da6;border-radius:6px;background:var(--panel)}
+select {padding:0 .6rem}
+.switch {display:grid;grid-template-columns:1fr 1fr;border:0}
+.switch input {position:absolute;width:1px;height:1px;min-height:0;opacity:0}
+.switch span {
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  padding:.25rem .3rem;border:1px solid #869da6;min-height:44px;text-align:center;
+}
+.switch label:first-child span {border-radius:6px 0 0 6px}
+.switch label:last-child span {border-radius:0 6px 6px 0}
+.switch input:checked+span {color:white;background:var(--ink2);border-color:var(--ink2)}
+.switch input:not(:checked)+span:hover, .picker button:enabled:hover {background:var(--pale)}
+figure {background:var(--panel);border-block:1px solid var(--hair)}
+figcaption, .sub,footer {color:var(--dim);font-size:.94rem}
+figcaption {display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.3rem;padding:.85rem 1.3rem;border-bottom:1px solid var(--hair)}
+figcaption b {color:var(--ink);margin-right:auto;font-weight:600}
+.limit {color:var(--marked);font-weight:600;display:flex;align-items:center;gap:.55rem}
+.limit::before{content:"";height:1.05rem;border-left:2px dashed currentColor}
+.charts {display:grid;grid-template-columns:1fr 1fr}
+.charts section {padding:1.2rem 1.3rem 1.45rem;min-width:0}
+.charts section+section {border-left:1px solid var(--hair)}
+.year {display:flex;align-items:baseline;gap:.15rem .7rem;flex-wrap:wrap;margin-bottom:.85rem}
+.year span {font-size:.91rem;color:var(--dim)}
+.row {display:grid;grid-template-columns:3.65rem minmax(40px,1fr) 2.05rem 3.1rem;gap:.55rem;align-items:center;min-height:2.25rem;font-size:.92rem}
+.row b {text-align:right;font-size:1rem;font-weight:600}
+.row time {white-space:nowrap}
+.track {position:relative;align-self:stretch;display:flex;align-items:center;border-left:1px solid var(--hair);background:linear-gradient(to right,transparent calc(50% - .5px),var(--hair) 50%,transparent calc(50% + .5px));border-right:1px solid var(--hair)}
+.track::after {content:"";position:absolute;inset:0 auto 0 var(--cut);border-left:2px dashed var(--marked)}
+.track i {display:block;width:var(--length);background:var(--small);height:1.08rem}
+.above .track i {background:var(--bar)}
+.equal .track i {background:var(--amber);border:1px solid var(--marked);border-right:0}
+.flag {color:var(--dim);font-size:.83rem}
+.above .flag {color:var(--blue);font-weight:650}
+.equal .flag {color:var(--marked)}
+.scale {min-height:1.5rem;color:var(--dim);font-size:.8rem}
+.scale span {grid-column:2;display:flex;justify-content:space-between;align-self:start;padding-top:.2rem}
+.context {padding-top:.9rem;max-width:86ch;text-wrap:pretty}
+.sub {line-height:1.55}
+.examples {display:flex;align-items:center;flex-wrap:wrap;gap:0 1.4rem;margin:.25rem 0 1rem}
+.examples .text {font-size:.97rem}
+details {border-block:1px solid var(--hair);padding:0 0 0 .05rem}
+summary {display:flex;align-items:center;gap:1rem;list-style:none;padding:1.25rem 0}
+summary::-webkit-details-marker {display:none}
+summary::after {content:"+";font-size:1.6rem;margin-left:auto;line-height:1;color:var(--blue)}
+details[open] summary::after {content:"−"}
+.proof {max-width:78ch;padding:0 0 1.7rem}
+.proof p+p, .proof p+div {margin-top:.8rem}
+.try {display:flex;flex-wrap:wrap;gap:.7rem 1.1rem;align-items:center}
+.picker {display:inline-grid;grid-template-columns:2.75rem 4rem 2.75rem;width:auto;overflow:visible}
+.picker button {font-size:1.25rem}
+.picker button:disabled {opacity:.4;cursor:default}
+.picker input {border:0;border-inline:1px solid var(--hair);padding:0 .15rem;color:var(--ink);background:transparent;text-align:center;cursor:text;appearance:textfield}
+.picker input::-webkit-inner-spin-button,.picker input::-webkit-outer-spin-button {appearance:none}
+.scale i {font-style:normal}
+#rankNote {margin-top:1rem}
+#test {font-weight:650;color:var(--blue)}
+#test.invalid {color:var(--marked)}
+#x[aria-invalid=true] {background:var(--amber)}
+#ranks {display:flex;gap:.4rem;margin:1rem 0;max-width:34rem}
+#ranks div {flex:1;padding:.65rem .2rem;background:var(--panel);text-align:center;border-block:1px solid var(--hair)}
+#ranks b {display:block;font-size:1.28rem}
+#ranks span {display:block;color:var(--dim);font-size:.85rem}
+#ranks div:first-child, #ranks div:last-child {background:var(--pale);border-color:var(--blue)}
+#ranks.same div {background:var(--amber);border-color:var(--marked)}
+footer {padding-top:1.25rem;max-width:85ch}
+footer p+p {margin-top:.5rem}
+[hidden] {display:none!important}
+@media(max-width:850px) {
+  .charts section {padding:1rem}
+  .row {gap:.4rem}
+  .controls {gap:.8rem}
+}
+@media(max-width:745px) {
+  main {width:min(94%,580px)}
+  .charts {grid-template-columns:auto}
+  .charts section+section {border-top:1px solid var(--hair);border-left:0}
+  .charts section {padding:.82rem .8rem}
+  .year {margin-bottom:.45rem}
+  .controls {grid-template-columns:1fr 1.25fr;padding-bottom:1rem}
+  .controls fieldset {grid-column:1/-1}
+  #headline {margin:.7rem 0 1.15rem}
+  figcaption {padding:.72rem .8rem;gap:.15rem .85rem}
+  .examples {margin-bottom:.5rem}
+  .row {min-height:2.08rem}
+  .row.scale {min-height:1.16rem}
+  .switch span {font-size:.96rem}
+}
+@media(max-width:450px) {
+  main {width:91%}
+  .controls {gap:.72rem}
+  .year {gap:.1rem .5rem}
+  .year span {font-size:.83rem}
+  .row {grid-template-columns:3.2rem minmax(32px,1fr) 1.85rem 2.65rem;font-size:.85rem;gap:.28rem}
+  .row b {font-size:.91rem}
+  .flag {font-size:.77rem}
+  .scale {font-size:.76rem}
+  .charts section,figcaption {padding-inline:.55rem}
+  .charts h3 {font-size:1.48rem}
+  select {padding-left:.3rem;padding-right:.05rem}
+  .examples {display:block}
+  .examples .text {display:block}
+  #ranks span {font-size:.76rem}
+  #ranks b {font-size:1.08rem}
+}
+@media(forced-colors:active) {
+  .track i {border:1px solid CanvasText}
+  .switch input:checked+span {border:3px solid Highlight;text-decoration:underline}
+}
+@media print {
+  :root {--page:#fff}
+  main {width:100%;padding:0}
+  body {print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:10pt}
+  h1 {font-size:24pt}
+  .controls,.examples,.picker,summary::after {display:none}
+  .charts {grid-template-columns:1fr 1fr}
+  .charts section+section {border-top:0;border-left:1px solid var(--hair)}
+  figure, .proof, #ranks {break-inside:avoid}
+  details:not([open]) {display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Large rises in Treasury yields</h1>
+<noscript>
+<p>In 2024 the seven-year yield rose by more than 16 basis points on five days. Only two rises exceeded 17 bp. The increases on February 13, June 7 and October 4 were exactly 17 bp. Enable JavaScript to compare years and maturities, or read the <a href="https://github.com/MateoBodon/MateoBodon/tree/main/guides/treasury/cutoffs">study and proof</a>.</p>
+</noscript>
+<div id="reader" hidden>
+<p id="headline" tabindex="-1" aria-live="polite" aria-atomic="true"></p>
+<div class="controls">
+  <label><span class="label">Maturity</span>
+  <select id="term">
+    <option value="1M">1 month</option><option value="2M">2 months</option><option value="3M">3 months</option>
+    <option value="6M">6 months</option><option value="1Y">1 year</option><option value="2Y">2 years</option>
+    <option value="3Y">3 years</option><option value="5Y">5 years</option><option value="7Y" selected>7 years</option>
+    <option value="10Y">10 years</option><option value="20Y">20 years</option><option value="30Y">30 years</option>
+  </select></label>
+  <label><span class="label">Years</span>
+  <select id="year">
+    <option value="2023">2022 to 2023</option><option value="2024" selected>2023 to 2024</option><option value="2025">2024 to 2025</option>
+  </select></label>
+  <fieldset><legend>Cutoff in the earlier year</legend>
+    <div class="switch">
+      <label><input type="radio" name="rank" value="3" checked><span>Third largest</span></label>
+      <label><input type="radio" name="rank" value="2"><span>Second largest</span></label>
+    </div>
+  </fieldset>
+</div>
+<figure>
+  <figcaption><b id="caption"></b><span class="limit" id="level"></span></figcaption>
+  <div class="charts">
+    <section aria-labelledby="oldYear">
+      <div class="year"><h3 id="oldYear"></h3><span id="fit"></span></div>
+      <div id="earlier"></div>
+    </section>
+    <section aria-labelledby="newYear">
+      <div class="year"><h3 id="newYear"></h3><span id="result"></span></div>
+      <div id="later"></div>
+    </section>
+  </div>
+</figure>
+<div class="context sub">
+  <p id="note"></p>
+</div>
+<div class="examples">
+  <button class="text" id="case" type="button">Compare the ten-year yield in 2024</button>
+</div>
+<details id="theorem">
+  <summary><h2>Why some counts are impossible</h2></summary>
+  <div class="proof">
+    <p id="pool"></p>
+    <div class="try">
+      <label for="x">Changes above the cutoff</label>
+      <div class="picker">
+        <button id="less" type="button" aria-label="Decrease count">−</button>
+        <input id="x" aria-describedby="test" type="number" min="0" value="3" step="1" inputmode="numeric" required>
+        <button id="more" type="button" aria-label="Increase count">+</button>
+      </div>
+      <span id="test" role="status"></span>
+    </div>
+    <p id="rankNote" class="sub"></p>
+    <div id="ranks"></div>
+    <p id="reason"></p>
+    <p><a href="https://github.com/MateoBodon/MateoBodon/tree/main/guides/treasury/cutoffs#possible-counts">Proof and exact assignment probabilities</a></p>
+  </div>
+</details>
+</div>
+<footer>
+<p>Changes run between consecutive publication dates within each calendar year. One basis point (bp) is 0.01 percentage point. The U.S. Treasury <a href="https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/treasury-yield-curve-methodology">fits par yields</a> to indicative bid quotes.</p>
+<p><a href="https://github.com/MateoBodon/MateoBodon/blob/main/guides/treasury/treasury.csv">Daily yields, 2022–25</a> · <a href="https://github.com/MateoBodon/MateoBodon/tree/main/guides/treasury/cutoffs">Methods and code</a></p>
+</footer>
+</main>
+<script id="moves" type="application/json">{"1M-2023":{"m":248,"n":249,"earlier":[[28,"2022-10-13"],[27,"2022-09-08"],[27,"2022-10-20"]],"later":[[106,"2023-05-04"],[57,"2023-04-25"],[40,"2023-03-30"],[36,"2023-04-27"],[31,"2023-05-11"]],"groups":[[106,1],[57,1],[40,1],[36,1],[31,1],[28,1],[27,2],[23,1],[22,3],[21,2],[19,1],[18,3],[16,3],[15,5],[14,4],[13,3],[12,1],[11,1],[10,4],[9,4],[8,6],[7,7],[6,16],[5,12],[4,16],[3,21],[2,42],[1,59],[0,85],[-1,74],[-2,37],[-3,20],[-4,13],[-5,9],[-6,9],[-7,2],[-8,7],[-10,3],[-12,1],[-13,1],[-14,1],[-15,2],[-17,1],[-19,2],[-20,3],[-24,1],[-26,1],[-27,1],[-55,1],[-71,1]]},"2M-2023":{"m":248,"n":249,"earlier":[[20,"2022-06-13"],[20,"2022-07-07"],[19,"2022-07-13"]],"later":[[27,"2023-03-30"],[22,"2023-05-25"],[16,"2023-05-02"],[16,"2023-05-18"]],"groups":[[27,1],[22,1],[20,2],[19,1],[16,3],[15,3],[13,1],[12,4],[11,3],[10,5],[9,4],[8,12],[7,4],[6,16],[5,20],[4,17],[3,23],[2,50],[1,71],[0,108],[-1,61],[-2,36],[-3,13],[-4,11],[-5,4],[-6,8],[-7,1],[-8,2],[-9,6],[-10,1],[-15,1],[-16,1],[-17,2],[-21,1]]},"3M-2023":{"m":248,"n":249,"earlier":[[34,"2022-06-13"],[22,"2022-10-11"],[20,"2022-07-11"]],"later":[[29,"2023-03-20"],[21,"2023-05-30"],[17,"2023-03-27"],[17,"2023-03-30"],[17,"2023-05-01"]],"groups":[[34,1],[29,1],[22,1],[21,1],[20,1],[17,6],[16,1],[15,2],[14,1],[13,5],[12,2],[11,4],[10,2],[9,5],[8,8],[7,12],[6,5],[5,15],[4,18],[3,25],[2,55],[1,68],[0,74],[-1,60],[-2,48],[-3,30],[-4,23],[-5,4],[-6,5],[-7,1],[-8,4],[-9,2],[-11,2],[-12,1],[-13,1],[-14,1],[-15,1],[-22,1]]},"6M-2023":{"m":248,"n":249,"earlier":[[27,"2022-06-13"],[21,"2022-06-21"],[19,"2022-09-13"]],"later":[[21,"2023-03-16"],[16,"2023-03-21"],[12,"2023-02-27"],[12,"2023-03-14"]],"groups":[[27,1],[21,2],[19,1],[18,2],[17,2],[16,1],[14,1],[12,4],[11,2],[10,6],[9,5],[8,17],[7,13],[6,14],[5,15],[4,29],[3,28],[2,47],[1,62],[0,58],[-1,63],[-2,48],[-3,25],[-4,18],[-5,11],[-6,3],[-7,3],[-8,8],[-9,2],[-11,1],[-15,2],[-20,1],[-23,1],[-36,1]]},"1Y-2023":{"m":248,"n":249,"earlier":[[31,"2022-06-13"],[26,"2022-06-14"],[23,"2022-02-10"],[23,"2022-06-10"]],"later":[[34,"2023-03-21"],[30,"2023-03-16"],[19,"2023-03-27"]],"groups":[[34,1],[31,1],[30,1],[26,1],[23,2],[22,1],[19,2],[18,2],[17,1],[15,4],[14,6],[12,2],[11,6],[10,5],[9,7],[8,9],[7,12],[6,22],[5,29],[4,25],[3,41],[2,37],[1,42],[0,45],[-1,42],[-2,33],[-3,27],[-4,31],[-5,6],[-6,6],[-7,15],[-8,6],[-9,5],[-10,3],[-11,4],[-12,3],[-13,2],[-16,2],[-17,1],[-18,1],[-20,1],[-22,1],[-23,1],[-26,1],[-28,1],[-60,1]]},"2Y-2023":{"m":248,"n":249,"earlier":[[34,"2022-06-13"],[25,"2022-02-10"],[23,"2022-06-10"]],"later":[[25,"2023-03-21"],[21,"2023-02-03"],[21,"2023-03-16"]],"groups":[[34,1],[25,2],[23,1],[21,3],[19,3],[18,1],[17,7],[16,3],[15,4],[14,1],[13,4],[12,7],[11,4],[10,14],[9,13],[8,17],[7,24],[6,18],[5,34],[4,22],[3,40],[2,25],[1,21],[0,23],[-1,24],[-2,32],[-3,25],[-4,17],[-5,18],[-6,12],[-7,10],[-8,8],[-9,8],[-10,5],[-11,9],[-12,8],[-13,5],[-14,2],[-15,5],[-16,1],[-17,3],[-20,1],[-21,2],[-22,1],[-23,1],[-25,1],[-26,1],[-27,3],[-30,1],[-33,1],[-57,1]]},"3Y-2023":{"m":248,"n":249,"earlier":[[35,"2022-06-13"],[23,"2022-08-05"],[22,"2022-06-10"]],"later":[[21,"2023-02-03"],[21,"2023-03-21"],[21,"2023-03-27"]],"groups":[[35,1],[23,1],[22,1],[21,4],[20,2],[19,1],[17,5],[16,5],[15,3],[14,9],[13,7],[12,3],[11,4],[10,8],[9,20],[8,17],[7,25],[6,18],[5,29],[4,25],[3,29],[2,30],[1,24],[0,25],[-1,19],[-2,27],[-3,22],[-4,16],[-5,17],[-6,13],[-7,11],[-8,11],[-9,8],[-10,6],[-11,6],[-12,3],[-13,7],[-14,10],[-15,7],[-16,2],[-17,1],[-18,2],[-19,1],[-22,4],[-24,2],[-25,2],[-27,1],[-31,1],[-32,1],[-43,1]]},"5Y-2023":{"m":248,"n":249,"earlier":[[31,"2022-06-13"],[21,"2022-08-05"],[19,"2022-03-21"],[19,"2022-08-02"],[19,"2022-09-26"]],"later":[[18,"2023-02-03"],[18,"2023-03-27"],[17,"2023-03-21"],[17,"2023-06-29"]],"groups":[[31,1],[21,1],[19,3],[18,5],[17,3],[15,2],[14,9],[13,11],[12,9],[11,4],[10,12],[9,21],[8,19],[7,11],[6,31],[5,26],[4,23],[3,23],[2,19],[1,33],[0,24],[-1,22],[-2,23],[-3,22],[-4,20],[-5,16],[-6,16],[-7,7],[-8,12],[-9,9],[-10,8],[-11,8],[-12,4],[-13,8],[-14,5],[-15,7],[-16,3],[-17,4],[-18,2],[-19,2],[-21,1],[-23,2],[-24,1],[-26,1],[-28,2],[-29,1],[-32,1]]},"7Y-2023":{"m":248,"n":249,"earlier":[[29,"2022-06-13"],[21,"2022-09-26"],[19,"2022-03-21"],[19,"2022-09-22"]],"later":[[17,"2023-02-03"],[17,"2023-03-27"],[16,"2023-06-29"]],"groups":[[29,1],[21,1],[19,2],[18,2],[17,3],[16,3],[15,1],[14,5],[13,5],[12,11],[11,14],[10,15],[9,14],[8,29],[7,14],[6,22],[5,22],[4,26],[3,26],[2,22],[1,24],[0,16],[-1,33],[-2,18],[-3,25],[-4,15],[-5,19],[-6,16],[-7,14],[-8,12],[-9,10],[-10,9],[-11,8],[-12,4],[-13,6],[-14,9],[-15,3],[-16,5],[-17,2],[-18,2],[-19,1],[-20,1],[-21,2],[-22,1],[-24,2],[-31,2]]},"10Y-2023":{"m":248,"n":249,"earlier":[[28,"2022-06-13"],[19,"2022-09-22"],[19,"2022-09-26"]],"later":[[15,"2023-03-27"],[15,"2023-05-01"],[15,"2023-07-27"]],"groups":[[28,1],[19,2],[18,1],[15,5],[14,6],[13,6],[12,9],[11,7],[10,13],[9,21],[8,23],[7,20],[6,15],[5,25],[4,36],[3,24],[2,25],[1,18],[0,18],[-1,25],[-2,32],[-3,22],[-4,10],[-5,26],[-6,20],[-7,14],[-8,13],[-9,8],[-10,14],[-11,8],[-12,5],[-13,5],[-14,2],[-15,8],[-16,5],[-17,1],[-19,1],[-23,1],[-25,1],[-30,1]]},"20Y-2023":{"m":248,"n":249,"earlier":[[23,"2022-06-13"],[17,"2022-09-22"],[14,"2022-03-21"],[14,"2022-05-05"],[14,"2022-09-26"],[14,"2022-09-27"]],"later":[[17,"2023-09-21"],[15,"2023-05-01"],[15,"2023-11-09"],[14,"2023-07-27"],[14,"2023-08-03"],[14,"2023-09-25"]],"groups":[[23,1],[17,2],[15,2],[14,7],[13,5],[12,6],[11,10],[10,8],[9,10],[8,17],[7,23],[6,25],[5,30],[4,25],[3,26],[2,30],[1,21],[0,30],[-1,27],[-2,31],[-3,31],[-4,16],[-5,19],[-6,15],[-7,19],[-8,19],[-9,7],[-10,8],[-11,6],[-12,5],[-13,3],[-14,4],[-15,4],[-16,1],[-17,2],[-19,1],[-26,1]]},"30Y-2023":{"m":248,"n":249,"earlier":[[22,"2022-06-13"],[15,"2022-09-22"],[15,"2022-09-27"]],"later":[[17,"2023-05-01"],[16,"2023-09-21"],[15,"2023-08-03"]],"groups":[[22,1],[17,1],[16,1],[15,3],[14,4],[13,6],[12,3],[11,9],[10,5],[9,18],[8,17],[7,20],[6,21],[5,29],[4,22],[3,36],[2,26],[1,25],[0,35],[-1,28],[-2,32],[-3,22],[-4,24],[-5,15],[-6,16],[-7,21],[-8,18],[-9,8],[-10,7],[-11,7],[-12,3],[-13,3],[-14,5],[-15,1],[-16,2],[-17,1],[-18,1],[-28,1]]},"1M-2024":{"m":249,"n":249,"earlier":[[106,"2023-05-04"],[57,"2023-04-25"],[40,"2023-03-30"]],"later":[[11,"2024-09-26"],[7,"2024-10-03"],[6,"2024-08-01"],[6,"2024-08-22"]],"groups":[[106,1],[57,1],[40,1],[36,1],[31,1],[22,1],[21,1],[18,2],[15,1],[14,2],[11,1],[10,4],[9,3],[8,3],[7,5],[6,6],[5,6],[4,9],[3,14],[2,35],[1,70],[0,135],[-1,91],[-2,32],[-3,24],[-4,12],[-5,5],[-6,8],[-7,3],[-8,3],[-9,1],[-10,1],[-11,1],[-14,1],[-15,2],[-17,1],[-19,2],[-20,3],[-24,1],[-26,1],[-27,1],[-55,1],[-71,1]]},"2M-2024":{"m":249,"n":249,"earlier":[[27,"2023-03-30"],[22,"2023-05-25"],[16,"2023-05-02"],[16,"2023-05-18"]],"later":[[9,"2024-09-26"],[7,"2024-07-03"],[5,"2024-02-01"],[5,"2024-04-04"],[5,"2024-05-24"]],"groups":[[27,1],[22,1],[16,2],[13,1],[11,2],[10,2],[9,3],[8,6],[7,2],[6,4],[5,7],[4,9],[3,11],[2,26],[1,79],[0,157],[-1,102],[-2,36],[-3,14],[-4,6],[-5,5],[-6,6],[-7,4],[-8,2],[-9,3],[-10,1],[-14,1],[-15,1],[-16,1],[-17,2],[-21,1]]},"3M-2024":{"m":249,"n":249,"earlier":[[29,"2023-03-20"],[21,"2023-05-30"],[17,"2023-03-27"],[17,"2023-03-30"],[17,"2023-05-01"]],"later":[[6,"2024-03-04"],[6,"2024-06-03"],[6,"2024-08-05"],[6,"2024-12-30"]],"groups":[[29,1],[21,1],[17,3],[13,1],[11,3],[9,1],[8,1],[7,2],[6,5],[5,10],[4,10],[3,16],[2,42],[1,62],[0,131],[-1,96],[-2,51],[-3,25],[-4,16],[-5,6],[-6,4],[-7,1],[-8,3],[-9,1],[-11,2],[-12,1],[-13,1],[-14,1],[-22,1]]},"6M-2024":{"m":249,"n":249,"earlier":[[21,"2023-03-16"],[16,"2023-03-21"],[12,"2023-02-27"],[12,"2023-03-14"]],"later":[[10,"2024-03-04"],[9,"2024-08-06"],[8,"2024-10-04"]],"groups":[[21,1],[16,1],[12,2],[11,1],[10,4],[9,3],[8,8],[7,4],[6,6],[5,4],[4,17],[3,20],[2,48],[1,67],[0,97],[-1,85],[-2,56],[-3,26],[-4,17],[-5,11],[-6,5],[-7,1],[-8,7],[-9,1],[-15,2],[-20,2],[-23,1],[-36,1]]},"1Y-2024":{"m":249,"n":249,"earlier":[[34,"2023-03-21"],[30,"2023-03-16"],[19,"2023-03-27"]],"later":[[18,"2024-10-04"],[16,"2024-04-10"],[13,"2024-02-02"]],"groups":[[34,1],[30,1],[19,1],[18,1],[17,1],[16,1],[15,3],[14,2],[13,1],[12,3],[11,2],[10,4],[9,2],[8,6],[7,5],[6,10],[5,21],[4,28],[3,35],[2,37],[1,60],[0,50],[-1,54],[-2,36],[-3,40],[-4,33],[-5,11],[-6,7],[-7,17],[-8,1],[-9,4],[-10,3],[-11,5],[-12,3],[-13,1],[-16,1],[-18,1],[-20,1],[-23,1],[-26,1],[-28,1],[-29,1],[-60,1]]},"2Y-2024":{"m":249,"n":249,"earlier":[[25,"2023-03-21"],[21,"2023-02-03"],[21,"2023-03-16"]],"later":[[23,"2024-04-10"],[23,"2024-10-04"],[18,"2024-02-13"]],"groups":[[25,1],[23,2],[21,2],[19,1],[18,2],[17,4],[16,2],[15,3],[14,2],[13,2],[12,5],[11,3],[10,10],[9,7],[8,12],[7,25],[6,12],[5,30],[4,24],[3,34],[2,28],[1,32],[0,40],[-1,24],[-2,31],[-3,20],[-4,22],[-5,22],[-6,17],[-7,17],[-8,11],[-9,11],[-10,4],[-11,6],[-12,9],[-13,3],[-14,1],[-15,2],[-16,2],[-17,2],[-20,1],[-21,2],[-22,1],[-26,1],[-27,2],[-28,1],[-30,1],[-33,1],[-57,1]]},"3Y-2024":{"m":249,"n":249,"earlier":[[21,"2023-02-03"],[21,"2023-03-21"],[21,"2023-03-27"]],"later":[[25,"2024-04-10"],[22,"2024-10-04"],[19,"2024-02-13"]],"groups":[[25,1],[22,1],[21,3],[19,1],[18,1],[17,4],[16,3],[15,1],[14,7],[13,4],[12,3],[11,4],[10,6],[9,15],[8,12],[7,20],[6,13],[5,34],[4,23],[3,29],[2,28],[1,36],[0,28],[-1,24],[-2,29],[-3,28],[-4,19],[-5,16],[-6,22],[-7,17],[-8,12],[-9,11],[-10,5],[-11,7],[-12,3],[-13,6],[-14,4],[-15,3],[-16,2],[-17,1],[-18,1],[-19,1],[-22,4],[-24,2],[-25,1],[-26,1],[-31,1],[-43,1]]},"5Y-2024":{"m":249,"n":249,"earlier":[[18,"2023-02-03"],[18,"2023-03-27"],[17,"2023-03-21"],[17,"2023-06-29"]],"later":[[24,"2024-04-10"],[19,"2024-02-02"],[19,"2024-10-04"],[18,"2024-02-13"],[17,"2024-06-07"]],"groups":[[24,1],[19,2],[18,3],[17,3],[15,2],[14,7],[13,5],[12,8],[11,8],[10,8],[9,8],[8,12],[7,18],[6,18],[5,28],[4,24],[3,35],[2,26],[1,34],[0,29],[-1,21],[-2,32],[-3,25],[-4,20],[-5,16],[-6,26],[-7,13],[-8,10],[-9,13],[-10,6],[-11,7],[-12,2],[-13,6],[-14,2],[-15,5],[-16,1],[-17,4],[-18,1],[-19,2],[-21,1],[-22,1],[-23,1],[-24,1],[-26,1],[-28,2]]},"7Y-2024":{"m":249,"n":249,"earlier":[[17,"2023-02-03"],[17,"2023-03-27"],[16,"2023-06-29"]],"later":[[21,"2024-04-10"],[19,"2024-02-02"],[17,"2024-02-13"],[17,"2024-06-07"],[17,"2024-10-04"]],"groups":[[21,1],[19,1],[17,5],[16,1],[15,1],[14,4],[13,6],[12,11],[11,8],[10,10],[9,9],[8,17],[7,16],[6,15],[5,20],[4,28],[3,32],[2,32],[1,29],[0,20],[-1,33],[-2,32],[-3,27],[-4,18],[-5,19],[-6,18],[-7,21],[-8,16],[-9,8],[-10,6],[-11,6],[-12,4],[-13,4],[-14,5],[-15,1],[-16,4],[-17,2],[-18,1],[-19,1],[-20,1],[-21,2],[-22,1],[-24,2]]},"10Y-2024":{"m":249,"n":249,"earlier":[[15,"2023-03-27"],[15,"2023-05-01"],[15,"2023-07-27"]],"later":[[19,"2024-04-10"],[16,"2024-02-02"],[16,"2024-11-06"],[15,"2024-06-07"]],"groups":[[19,1],[16,2],[15,4],[14,4],[13,7],[12,8],[11,4],[10,10],[9,14],[8,16],[7,16],[6,12],[5,23],[4,29],[3,31],[2,29],[1,27],[0,26],[-1,32],[-2,39],[-3,24],[-4,22],[-5,26],[-6,17],[-7,18],[-8,14],[-9,6],[-10,10],[-11,7],[-12,4],[-13,3],[-14,1],[-15,5],[-16,3],[-17,1],[-19,2],[-23,1]]},"20Y-2024":{"m":249,"n":249,"earlier":[[17,"2023-09-21"],[15,"2023-05-01"],[15,"2023-11-09"]],"later":[[16,"2024-04-10"],[16,"2024-11-06"],[15,"2024-07-01"]],"groups":[[17,1],[16,2],[15,3],[14,3],[13,6],[12,5],[11,4],[10,6],[9,10],[8,14],[7,18],[6,24],[5,19],[4,29],[3,23],[2,34],[1,25],[0,34],[-1,38],[-2,34],[-3,39],[-4,25],[-5,20],[-6,15],[-7,24],[-8,13],[-9,7],[-10,3],[-11,4],[-12,3],[-13,4],[-14,3],[-15,3],[-16,2],[-19,1]]},"30Y-2024":{"m":249,"n":249,"earlier":[[17,"2023-05-01"],[16,"2023-09-21"],[15,"2023-08-03"]],"later":[[16,"2024-11-06"],[14,"2024-04-10"],[13,"2024-02-05"],[13,"2024-04-01"],[13,"2024-04-15"],[13,"2024-07-01"]],"groups":[[17,1],[16,2],[15,1],[14,3],[13,8],[12,4],[11,4],[10,4],[9,11],[8,14],[7,17],[6,21],[5,22],[4,25],[3,36],[2,30],[1,30],[0,32],[-1,30],[-2,41],[-3,28],[-4,34],[-5,23],[-6,17],[-7,20],[-8,12],[-9,4],[-10,5],[-11,6],[-12,3],[-13,2],[-14,3],[-15,2],[-16,2],[-18,1]]},"1M-2025":{"m":249,"n":248,"earlier":[[11,"2024-09-26"],[7,"2024-10-03"],[6,"2024-08-01"],[6,"2024-08-22"]],"later":[[9,"2025-06-30"],[9,"2025-12-31"],[8,"2025-06-27"],[8,"2025-07-31"],[6,"2025-09-25"],[6,"2025-10-02"]],"groups":[[11,1],[9,2],[8,2],[7,1],[6,4],[5,4],[4,7],[3,14],[2,25],[1,67],[0,162],[-1,106],[-2,46],[-3,24],[-4,11],[-5,4],[-6,6],[-7,5],[-8,1],[-9,1],[-10,1],[-11,1],[-12,1],[-14,1]]},"2M-2025":{"m":249,"n":248,"earlier":[[9,"2024-09-26"],[7,"2024-07-03"],[5,"2024-02-01"],[5,"2024-04-04"],[5,"2024-05-24"]],"later":[[12,"2025-06-18"],[10,"2025-06-12"],[7,"2025-07-03"],[6,"2025-06-26"],[5,"2025-09-25"],[5,"2025-10-30"]],"groups":[[12,1],[10,1],[9,1],[7,2],[6,1],[5,5],[4,7],[3,11],[2,24],[1,69],[0,147],[-1,136],[-2,42],[-3,26],[-4,7],[-5,7],[-6,3],[-7,4],[-8,1],[-9,1],[-14,1]]},"3M-2025":{"m":249,"n":248,"earlier":[[6,"2024-03-04"],[6,"2024-06-03"],[6,"2024-08-05"],[6,"2024-12-30"]],"later":[[9,"2025-11-03"],[8,"2025-05-12"],[8,"2025-06-02"]],"groups":[[9,1],[8,2],[6,4],[5,2],[4,8],[3,10],[2,30],[1,65],[0,161],[-1,117],[-2,43],[-3,30],[-4,11],[-5,6],[-6,1],[-7,2],[-8,1],[-9,2],[-11,1]]},"6M-2025":{"m":249,"n":248,"earlier":[[10,"2024-03-04"],[9,"2024-08-06"],[8,"2024-10-04"]],"later":[[9,"2025-04-09"],[7,"2025-10-29"],[6,"2025-03-03"],[6,"2025-07-03"]],"groups":[[10,1],[9,2],[8,1],[7,3],[6,3],[5,1],[4,6],[3,19],[2,36],[1,83],[0,136],[-1,93],[-2,48],[-3,31],[-4,15],[-5,7],[-6,6],[-8,2],[-9,2],[-15,1],[-20,1]]},"1Y-2025":{"m":249,"n":248,"earlier":[[18,"2024-10-04"],[16,"2024-04-10"],[13,"2024-02-02"]],"later":[[20,"2025-04-09"],[11,"2025-10-29"],[10,"2025-08-05"]],"groups":[[20,1],[18,1],[16,1],[13,1],[12,2],[11,1],[10,3],[9,2],[8,3],[7,5],[6,6],[5,18],[4,19],[3,35],[2,42],[1,56],[0,57],[-1,69],[-2,55],[-3,42],[-4,30],[-5,15],[-6,11],[-7,11],[-8,1],[-9,1],[-10,2],[-11,3],[-12,2],[-23,1],[-29,1]]},"2Y-2025":{"m":249,"n":248,"earlier":[[23,"2024-04-10"],[23,"2024-10-04"],[18,"2024-02-13"]],"later":[[20,"2025-04-09"],[13,"2025-01-10"],[13,"2025-05-02"]],"groups":[[23,2],[20,1],[18,1],[16,1],[15,1],[14,1],[13,3],[12,5],[11,1],[10,7],[8,9],[7,19],[6,6],[5,27],[4,32],[3,29],[2,36],[1,31],[0,61],[-1,32],[-2,37],[-3,31],[-4,24],[-5,24],[-6,16],[-7,17],[-8,13],[-9,11],[-10,5],[-11,4],[-12,5],[-13,1],[-16,1],[-20,1],[-25,1],[-28,1]]},"3Y-2025":{"m":249,"n":248,"earlier":[[25,"2024-04-10"],[22,"2024-10-04"],[19,"2024-02-13"]],"later":[[20,"2025-04-09"],[15,"2025-01-10"],[13,"2025-04-11"],[13,"2025-05-02"],[13,"2025-05-08"]],"groups":[[25,1],[22,1],[20,1],[19,1],[18,1],[16,1],[15,1],[14,1],[13,5],[12,2],[11,3],[10,3],[9,7],[8,6],[7,17],[6,15],[5,29],[4,26],[3,35],[2,22],[1,44],[0,32],[-1,39],[-2,38],[-3,36],[-4,26],[-5,24],[-6,26],[-7,18],[-8,8],[-9,11],[-10,4],[-11,5],[-12,3],[-13,1],[-14,1],[-21,1],[-22,1],[-26,1]]},"5Y-2025":{"m":249,"n":248,"earlier":[[24,"2024-04-10"],[19,"2024-02-02"],[19,"2024-10-04"]],"later":[[18,"2025-04-09"],[14,"2025-06-06"],[13,"2025-01-10"],[13,"2025-05-08"]],"groups":[[24,1],[19,2],[18,2],[17,1],[14,3],[13,3],[12,2],[11,8],[10,4],[9,3],[8,6],[7,17],[6,14],[5,28],[4,28],[3,45],[2,29],[1,35],[0,31],[-1,29],[-2,42],[-3,26],[-4,30],[-5,25],[-6,31],[-7,16],[-8,6],[-9,9],[-10,5],[-11,9],[-13,3],[-14,1],[-19,1],[-20,1],[-22,1]]},"7Y-2025":{"m":249,"n":248,"earlier":[[21,"2024-04-10"],[19,"2024-02-02"],[17,"2024-02-13"],[17,"2024-06-07"],[17,"2024-10-04"]],"later":[[15,"2025-04-09"],[13,"2025-01-10"],[13,"2025-04-07"],[13,"2025-06-06"]],"groups":[[21,1],[19,1],[17,3],[15,2],[14,1],[13,6],[12,4],[11,3],[10,6],[9,5],[8,6],[7,13],[6,16],[5,27],[4,34],[3,37],[2,34],[1,32],[0,28],[-1,30],[-2,41],[-3,37],[-4,23],[-5,32],[-6,17],[-7,17],[-8,15],[-9,8],[-10,5],[-11,4],[-12,4],[-14,1],[-15,1],[-17,1],[-19,1],[-21,1]]},"10Y-2025":{"m":249,"n":248,"earlier":[[19,"2024-04-10"],[16,"2024-02-02"],[16,"2024-11-06"]],"later":[[14,"2025-04-07"],[11,"2025-04-08"],[11,"2025-05-08"],[11,"2025-06-06"]],"groups":[[19,1],[16,2],[15,1],[14,3],[13,4],[12,2],[11,5],[10,3],[9,6],[8,14],[7,9],[6,14],[5,27],[4,31],[3,39],[2,33],[1,35],[0,30],[-1,38],[-2,39],[-3,33],[-4,34],[-5,26],[-6,19],[-7,14],[-8,15],[-9,5],[-10,7],[-11,2],[-12,2],[-14,3],[-19,1]]},"20Y-2025":{"m":249,"n":248,"earlier":[[16,"2024-04-10"],[16,"2024-11-06"],[15,"2024-07-01"]],"later":[[17,"2025-04-07"],[15,"2025-04-08"],[12,"2025-04-10"],[12,"2025-04-21"]],"groups":[[17,1],[16,2],[15,2],[13,3],[12,6],[11,2],[10,3],[9,9],[8,8],[7,11],[6,21],[5,16],[4,35],[3,36],[2,32],[1,39],[0,32],[-1,44],[-2,38],[-3,41],[-4,37],[-5,18],[-6,14],[-7,21],[-8,8],[-9,6],[-10,6],[-11,2],[-12,1],[-13,1],[-14,1],[-16,1]]},"30Y-2025":{"m":249,"n":248,"earlier":[[16,"2024-11-06"],[14,"2024-04-10"],[13,"2024-02-05"],[13,"2024-04-01"],[13,"2024-04-15"],[13,"2024-07-01"]],"later":[[17,"2025-04-07"],[14,"2025-04-10"],[13,"2025-04-08"]],"groups":[[17,1],[16,1],[14,2],[13,5],[12,4],[11,3],[10,3],[9,7],[8,10],[7,11],[6,20],[5,17],[4,40],[3,33],[2,36],[1,38],[0,27],[-1,45],[-2,45],[-3,28],[-4,38],[-5,24],[-6,18],[-7,15],[-8,9],[-9,6],[-10,5],[-11,3],[-12,1],[-15,1],[-16,1]]}}</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const moves = JSON.parse(el("moves").textContent);
+const ranks = document.querySelectorAll("input[name=rank]");
+const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const words = ["zero","one","two","three","four","five","six"];
+const ordinal = k => k === 3 ? "third" : "second";
+const count = n => words[n] || String(n);
+const bp = v => String(v).replace("-", "−");
+let state;
+
+function readLink() {
+  const args = new URLSearchParams(location.hash.slice(1));
+  const term = [...el("term").options].some(o => o.value === args.get("term")) ? args.get("term") : "7Y";
+  const year = ["2023","2024","2025"].includes(args.get("year")) ? Number(args.get("year")) : 2024;
+  const k = args.get("rank") === "2" ? 2 : 3;
+  const x = Number(args.get("count"));
+  const open = args.has("count");
+  state = {term,year,k,x: open && Number.isInteger(x) && x >= 0 && x <= sample(term,year).n ? x : 3};
+  el("theorem").open = open;
+  draw();
+}
+
+function writeLink(replace = false) {
+  const {term,year,k,x} = state;
+  const args = new URLSearchParams({term,year,rank:k});
+  if (el("theorem").open) args.set("count", x);
+  const hash = "#" + args;
+  if (location.hash !== hash) {
+    history[replace ? "replaceState" : "pushState"](null, "", hash);
+  }
+}
+
+function sample(term,year) {
+  return moves[term + "-" + year];
+}
+
+function bars(target, records, cutoff, maximum) {
+  const chart = el(target);
+  chart.replaceChildren();
+  chart.style.setProperty("--cut", 100 * cutoff / maximum + "%");
+  for (const [v, date] of records) {
+    const category = v > cutoff ? "Above" : v === cutoff ? "Equal" : "Below";
+    const day = months[Number(date.slice(5,7)) - 1] + " " + Number(date.slice(8));
+    const row = document.createElement("div");
+    row.className = "row " + category.toLowerCase();
+    row.style.setProperty("--length", 100 * v / maximum + "%");
+    row.innerHTML = '<time datetime="' + date + '">' + day + '</time>' +
+      '<span class="track" aria-hidden="true"><i></i></span>' +
+      '<b>' + v + '</b><span class="flag">' + category + '</span>';
+    chart.append(row);
+  }
+  const axis = document.createElement("div");
+  axis.className = "row scale";
+  axis.setAttribute("aria-hidden", "true");
+  axis.innerHTML = "<span><i>0</i><i>" + maximum/2 + "</i><i>" + maximum + "</i></span>";
+  chart.append(axis);
+}
+
+function draw() {
+  const {term,year,k} = state;
+  const {m,n,earlier,later} = sample(term,year);
+  const cutoff = earlier[k-1][0];
+  const above = later.filter(([v]) => v > cutoff).length;
+  const equal = later.filter(([v]) => v === cutoff).length;
+  const tenor = parseInt(term, 10) + (term.endsWith("Y") ? "-year" : "-month");
+  el("term").value = term;
+  el("year").value = year;
+  ranks.forEach(input => input.checked = Number(input.value) === k);
+  let finding = above === 0 ?
+    "In " + year + ", no daily rise in the " + tenor + " yield exceeded <strong>" + cutoff + " basis points</strong>." :
+    "In " + year + ", the " + tenor + " yield rose by <strong>more than " + cutoff + " basis points on " +
+    count(above) + (above === 1 ? " day" : " days") + "</strong>.";
+  if (equal === 1) {
+    const match = later.find(([v]) => v === cutoff);
+    const day = new Date(match[1] + "T00:00:00Z").toLocaleDateString("en-US", {month:"long", day:"numeric", timeZone:"UTC"});
+    finding += " The rise on " + day + " matched the cutoff.";
+  }
+  if (equal > 1) finding += " The yield rose by exactly " + cutoff + " basis points on " + count(equal) + " days.";
+  el("headline").innerHTML = finding;
+  el("caption").textContent = "Largest daily increases in basis points";
+  el("level").textContent = "Cutoff " + cutoff + " bp";
+  el("oldYear").textContent = year - 1;
+  el("newYear").textContent = year;
+  el("fit").textContent = (k === 3 ? "Third" : "Second") + " largest of " + m + " changes";
+  el("result").textContent = above + " of " + n + " above the cutoff";
+  const maximum = Math.ceil((Math.max(earlier[0][0], later[0][0]) + 1) / 10) * 10;
+  bars("earlier", earlier, cutoff, maximum);
+  bars("later", later, cutoff, maximum);
+  const gap = earlier[1][0] - earlier[2][0];
+  const third = later.filter(([v]) => v > earlier[2][0]).length;
+  const second = later.filter(([v]) => v > earlier[1][0]).length;
+  const change = gap === 0 ? "The second and third largest increases were equal, so either rank gives the same cutoff." :
+    "Using the second largest instead raises the cutoff to " + earlier[1][0] + " bp" +
+    (third === second ? " and leaves the count unchanged." : " and cuts the count from " + count(third) + " to " + count(second) + ".");
+  el("note").textContent = "For " + (year - 1) + ", the nearest-rank 99th percentile was the third largest change (" +
+    earlier[2][0] + " bp). " + change;
+  el("case").textContent = term === "7Y" && year === 2024 ?
+    "Compare the ten-year yield in 2024" : "Compare the seven-year yield in 2024";
+  el("pool").textContent = "Pool all " + (m+n) + " changes, including declines and zeros. Assign any " + m +
+    " to " + (year-1) + " and the rest to " + year + ". For each assignment, set the cutoff again using the " + ordinal(k) +
+    " largest change in the first group. Tied values can rule out entire counts in the second group.";
+  el("x").max = n;
+  state.x = Math.min(state.x, n);
+  showCount();
+}
+
+function showCount() {
+  const {term,year,k,x} = state;
+  const {groups,n} = sample(term,year);
+  el("x").removeAttribute("aria-invalid");
+  el("test").classList.remove("invalid");
+  el("x").value = x;
+  el("less").disabled = x === 0;
+  el("more").disabled = x === n;
+  const strip = el("ranks");
+  strip.replaceChildren();
+  strip.hidden = x === 0;
+  if (x === 0) {
+    el("test").textContent = "Zero is possible";
+    el("rankNote").textContent = "";
+    el("reason").textContent = "Assign the " + count(k) + " largest changes to the earlier year. Nothing left can exceed its cutoff.";
+    return;
+  }
+  const pool = groups.flatMap(([value, frequency]) => Array(frequency).fill(value));
+  const same = pool[x-1] === pool[x+k-1];
+  el("test").textContent = x + (same ? " is impossible" : " is possible");
+  el("rankNote").textContent = "Changes in both years, ranked from largest to smallest (bp)";
+  strip.classList.toggle("same",same);
+  for (let rank=x; rank <= x+k; rank++) {
+    const block = document.createElement("div");
+    block.innerHTML = "<span>Rank " + rank + "</span><b>" + bp(pool[rank-1]) + "</b>";
+    strip.append(block);
+  }
+  const v = bp(pool[x-1]);
+  if (same) {
+    const higher = pool.filter(a => a > pool[x-1]).length;
+    const atLeast = pool.filter(a => a >= pool[x-1]).length;
+    const first = higher === 0 ? "no changes exceed the cutoff" :
+      "at most " + higher + (higher === 1 ? " change exceeds" : " changes exceed") + " the cutoff";
+    el("reason").textContent = "At " + v + " bp or higher, " + first + ". Below " + v +
+      " bp, at least " + atLeast + " changes exceed it. At most " + (k-1) + " can belong to " + (year-1) +
+      ", leaving at least " + (atLeast-k+1) + " in " + year + ".";
+    return;
+  }
+  el("reason").textContent =
+    "Assign " + (x===1 ? "the largest change" : "the " + x + " largest changes") +
+    " to the later year and the next " + count(k) + " to the earlier year. The cutoff is then " + bp(pool[x+k-1]) +
+    " bp. All remaining changes are at or below it, so the count stays at " + x + ".";
+}
+
+function setCount(value) {
+  state.x = Math.min(+el("x").max, Math.max(0, value));
+  showCount();
+  writeLink(true);
+}
+
+document.querySelector(".controls").addEventListener("change", () => {
+  state.term = el("term").value;
+  state.year = Number(el("year").value);
+  state.k = Number([...ranks].find(r => r.checked).value);
+  draw();
+  writeLink();
+});
+el("case").addEventListener("click", () => {
+  state = {term: state.term === "7Y" && state.year === 2024 ? "10Y" : "7Y", year:2024, k:3, x:3};
+  draw();
+  writeLink();
+  el("headline").focus({preventScroll:true});
+  el("headline").scrollIntoView({block:"start"});
+});
+el("theorem").addEventListener("toggle", () => writeLink(true));
+el("less").addEventListener("click", () => setCount(state.x-1));
+el("more").addEventListener("click", () => setCount(state.x+1));
+el("x").addEventListener("input", e => {
+  const field = e.target;
+  if (field.validity.valid) {
+    setCount(field.valueAsNumber);
+    return;
+  }
+  field.setAttribute("aria-invalid", "true");
+  el("test").classList.add("invalid");
+  el("test").textContent = "Enter a whole number from 0 to " + field.max + ".";
+  el("less").disabled = el("more").disabled = true;
+  el("rankNote").textContent = el("reason").textContent = "";
+  el("ranks").hidden = true;
+});
+el("x").addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.validity.valid) e.currentTarget.blur();
+  if (e.key === "Escape") showCount();
+});
+window.addEventListener("popstate", readLink);
+window.addEventListener("hashchange", readLink);
+readLink();
+el("reader").hidden = false;
+</script>
+</body>
+</html>

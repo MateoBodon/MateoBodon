@@ -37,9 +37,13 @@ From this directory, use Python 3.10 or later. These commands use the standard l
 
 ```sh
 python3 curve.py
-python3 compare.py > sep.svg
+python3 compare.py > y.svg
 ```
 
 With internet access, `python3 curve.py --fetch` checks the file against [Treasury’s XML feed](https://home.treasury.gov/treasury-daily-interest-rate-xml-feed) without changing it.
 
-The [San Francisco Fed](https://www.frbsf.org/research-and-insights/publications/economic-letter/2022/05/current-recession-risk-according-to-yield-curve/) explains why economists track both spreads. The [covariance study](covariance/README.md) uses daily changes in these same yields to test an adjustment to a risk model. Codex prepared the comparison and code.
+The [San Francisco Fed](https://www.frbsf.org/research-and-insights/publications/economic-letter/2022/05/current-recession-risk-according-to-yield-curve/) explains why economists track both spreads.
+
+Two studies use daily changes in these yields. The [percentile comparison](cutoffs/README.md) counts rises above the previous year’s 99th percentile. The [covariance study](covariance/README.md) shows how replacing one variance can imply a negative variance for a combination of four maturities.
+
+Codex prepared the comparison and code.

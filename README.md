@@ -26,6 +26,7 @@ The [offline guide](guides/convergence.html) compares all 1,000 possible starts 
 <summary>Research notes and offline tools</summary>
 
 - [Treasury yields](guides/treasury/README.md) — The ten-year yield barely changed between two September dates. Its spreads against the two-year and three-month yields both reversed sign.
+- [Large yield changes](guides/treasury/cutoffs/README.md) — Five daily rises in the seven-year yield exceeded 16 basis points in 2024. Only two exceeded 17. The other three landed on the cutoff.
 - [Covariance matrices](guides/treasury/covariance/README.md) — A change to one variance passes every check on pairs and triples of yields. Four maturities expose the error.
 - [Early exercise](guides/exercise/README.md) — Hold the forward price and discount factor fixed in a two-step tree. A European model can match three American puts to within a cent each. Adding the $145.45 strike forces an error above 81.8 cents.
 - [Wheat and drought](guides/wheat/README.md) — The gap in drought exposure between wheat classes nearly disappears when both get the same county weights.
