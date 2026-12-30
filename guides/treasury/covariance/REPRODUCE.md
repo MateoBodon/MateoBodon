@@ -1,23 +1,12 @@
 # Reproducing the Treasury variance study
 
-Start with the exact test for a negative variance. It uses only Python 3.11 or later and the standard library. The [numerical repairs](#recalculate-the-repairs) also need NumPy.
+Run `python3 bounds.py` in `guides/treasury/covariance` with [treasury.csv](../treasury.csv) one directory above. It verifies the file and calculates the variance bounds using exact fractions. Expect **25 incompatible substitutions for daily changes and 28 for weekly changes**.
 
-Run the commands in `guides/treasury/covariance` with [treasury.csv](../treasury.csv) one directory above. They read local files and leave the source data unchanged.
+The following checks use only the standard library in Python 3.11 or later. The [numerical repairs](#recalculate-the-repairs) also need NumPy.
 
-```sh
-python3 bounds.py
-python3 witnesses.py
-python3 sensitivity.py
-python3 groups.py --figure 2M > check.svg
-python3 -m unittest -q
-```
-
-Expect 25 incompatible substitutions for daily changes and 28 for weekly changes. In the two-month example from 2023, seven groups of four should rule out the new variance.
-
-- `bounds.py` verifies the data file and calculates the thresholds with exact fractions.
-- `witnesses.py` finds the smallest groups that expose contradictions missed by pairs. It also checks the assumptions in the [proof](PROOF.md).
-- `sensitivity.py` varies the calendar rules described below.
-- `groups.py` draws the [two-month chart](two-month.svg). Compare it with `check.svg` before running the test suite.
+- `python3 witnesses.py` finds the smallest groups that expose contradictions missed by pairs. In the two-month example from 2023, seven groups of four should rule out the new variance. The program also checks the assumptions in the [proof](PROOF.md).
+- `python3 sensitivity.py` varies the calendar rules described below.
+- `python3 groups.py --figure 2M > check.svg` redraws the [two-month chart](two-month.svg). Compare the two images, then run `python3 -m unittest -q`.
 
 ## Sample and covariance estimates
 
@@ -47,7 +36,9 @@ The original design specified all adjacent years, the daily and weekly definitio
 
 ## Calendar sensitivity
 
-| Sampling change | Failures | Missed by pairs |
+Each sample tests 36 substitutions. The last column counts invalid substitutions that still pass every pairwise check.
+
+| Sample | Invalid | Missed |
 |:---|---:|---:|
 | Daily | 25 | 2 |
 | Include the prior close¹ | 25 | 2 |
@@ -69,12 +60,9 @@ fails without a pairwise warning.
 
 ## Recalculate the repairs
 
-The reference run used Python 3.12.2 and NumPy 2.5.5 on Apple silicon. On macOS or Linux, create a fresh environment and run the following commands.
+The reference run used Python 3.12.2 and NumPy 2.5.5 on Apple silicon. On macOS or Linux, create a fresh environment with `python3.12 -m venv .venv`. Activate it with `. .venv/bin/activate` and install NumPy with `python -m pip install numpy==2.5.5`.
 
 ```sh
-python3.12 -m venv .venv
-. .venv/bin/activate
-python -m pip install numpy==2.5.5
 python repairs.py
 python certify.py
 python verify.py

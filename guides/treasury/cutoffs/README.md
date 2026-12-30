@@ -69,19 +69,13 @@ This comparison isolates what ties do to the count. It reassigns changes already
 
 The [daily file](../treasury.csv) contains U.S. Treasury par yields for 2022–25. Treasury [fits the curve to indicative bid quotes](https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/treasury-yield-curve-methodology) and publishes the [series under CC0](https://catalog.data.gov/dataset/interest-rate-statistics-daily-treasury-yield-curve-rates). A basis point is 0.01 percentage point. Convert each yield to integer basis points before subtracting the previous published value. Keep declines and zeros. Exclude changes that cross a year boundary.
 
-Run these commands in this directory with Python 3.10 or later. They use the standard library and the file in the parent directory.
+Run `python3 counts.py` in this directory for all 36 comparisons. It uses the file one directory above and the standard library in Python 3.10 or later.
 
-```sh
-python3 counts.py
-python3 counts.py --csv
-python3 counts.py --law 7Y
-python3 counts.py --check
-python3 test_counts.py
-```
+`python3 counts.py --csv` lists the dates above each cutoff separately from the dates that matched it. Add `--include-boundary` to include December-to-January changes in the later year. The strict totals stay at 55 and 38, although the extra observations can change the assignment probabilities.
 
-The CSV includes the dates above and equal to each cutoff. The third command prints the probability of each count and its upper tail, with a comparison against distinct values. It defaults to 2024 and the third largest change. Add `--year 2025` or `--rank 2` to change either choice. The last two check the interactive data against the daily file and compare the formulas with exhaustive assignments on small samples.
+`python3 counts.py --law 7Y` gives the probability of each count in the seven-year example and the probability of reaching or exceeding that count. The last column shows the upper tail if all changes were distinct. The defaults are 2024 and the third largest change. Use `--year 2025` or `--rank 2` to change either choice.
 
-Adding `--include-boundary` to the first command assigns each December-to-January change to January. The two strict totals stay at 55 and 38. The additional observations can still change the assignment probabilities.
+`python3 counts.py --check` compares the chart inputs with the daily file. For an independent check of the formulas, run `python3 test_counts.py` to enumerate all assignments in small samples.
 
 [Check the source file against Treasury](../README.md#data-and-calculation) · [Explore the yield curve](https://mateobodon.com/risk-lab)
 

@@ -33,14 +33,9 @@ Some differences were small. Requiring each spread to be at least 10 basis point
 
 The U.S. Treasury [fits a par yield curve](https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/treasury-yield-curve-methodology) to indicative bid quotes. The [daily file](treasury.csv) contains yields in percent for all 12 maturities available throughout the first four full years after the December 2021 method change. Treasury publishes the [source series](https://catalog.data.gov/dataset/interest-rate-statistics-daily-treasury-yield-curve-rates) under CC0.
 
-From this directory, use Python 3.10 or later. These commands use the standard library and work offline. The first prints the counts and all runs of opposite signs. The second draws the figure.
+Run `python3 curve.py` in this directory to see the counts and each stretch of opposite signs. To redraw the September comparison, run `python3 compare.py > sep.svg`. Both work offline with the standard library in Python 3.10 or later.
 
-```sh
-python3 curve.py
-python3 compare.py > y.svg
-```
-
-With internet access, `python3 curve.py --fetch` checks the file against [Treasury’s XML feed](https://home.treasury.gov/treasury-daily-interest-rate-xml-feed) without changing it.
+With internet access, `python3 curve.py --fetch` compares the file with [Treasury’s XML feed](https://home.treasury.gov/treasury-daily-interest-rate-xml-feed) without changing it.
 
 The [San Francisco Fed](https://www.frbsf.org/research-and-insights/publications/economic-letter/2022/05/current-recession-risk-according-to-yield-curve/) explains why economists track both spreads.
 

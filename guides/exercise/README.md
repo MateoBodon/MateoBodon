@@ -40,15 +40,9 @@ The exact exercise boundary is **1600/11**, where waiting and exercising tie. Ad
 
 ## Reproduce the comparison
 
-From this directory, use Python 3.11 or later and the standard library.
+From this directory, run `python3 check.py` with Python 3.11 or later. It prices the tree, checks the fitted distributions and verifies the zero-interest example at every strike.
 
-```sh
-python3 check.py
-python3 figure.py > fit.svg
-python3 independent.py
-```
-
-The first command prices the tree, checks the fitted distributions and verifies the zero-interest example at every strike. The second draws the figure. The [independent solver](independent.py) works directly from the put payoffs and checks the bounds by [linear programming](BOUNDS.md#an-independent-check).
+Run `python3 figure.py > fit.svg` to redraw the figure. For a separate check, `python3 independent.py` solves the [linear programs](BOUNDS.md#an-independent-check) directly from the put payoffs. All three commands use only the standard library.
 
 To check the tree against [Quant Pricer](https://github.com/MateoBodon/quant-pricer-cpp/tree/11747992a06d6e7758dfb7e93f6aa4e6f064eaca), follow the library’s build instructions at the linked revision, then return here in the same Python environment. Run `python3 check.py --library`. The check calls `american_binomial` with two steps, annual volatility ln(2) and continuously compounded interest ln(1.25). The bounds follow separately from the payoffs.
 
