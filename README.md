@@ -22,6 +22,12 @@ The [offline guide](guides/convergence.html) compares every update with the twel
 
 [The original error](https://mateobodon.com/work/learning-from-prices) · [Corrected tables and code](https://github.com/MateoBodon/learning-from-prices-reproduction) · [Other papers](https://mateobodon.com/#research)
 
+## Satellite imagery and mine production
+
+I coauthored a Tearline study of three copper and cobalt mines in the Democratic Republic of the Congo. At Kisanfu, our team identified six new tanks that separate solids from liquid during processing.
+
+A separate [comparison of the mine’s reported output](guides/kisanfu/README.md) shows how daily cobalt production rose in the last quarter of 2024 while cobalt per tonne of copper fell.
+
 <details>
 <summary>Research notes and offline tools</summary>
 
@@ -41,6 +47,6 @@ For offline use, download the [learning grid](guides/convergence.html) or the [r
 <details>
 <summary>Contributions</summary>
 
-I reviewed and approved every result in [version 1.0.3-dev.2 of the reproduction](https://github.com/MateoBodon/learning-from-prices-reproduction/tree/9cc1f676775f146569219a4ef8f382282cefc03a). I worked on four-band imagery at Yale and contributed to a team wheat outlook. The satellite and crop studies here are separate projects. Codex corrected the barrier, hedge and learning calculations, derived the stopping rule and the put bounds and checked the backtest estimates. It also ran the public-data studies and prepared the charts, research notes and offline tools.
+I reviewed and approved every result in [version 1.0.3-dev.2 of the reproduction](https://github.com/MateoBodon/learning-from-prices-reproduction/tree/9cc1f676775f146569219a4ef8f382282cefc03a). I worked on four-band imagery at Yale and contributed to a team wheat outlook. The infrared and crop comparisons here are separate projects. Codex corrected the barrier, hedge and learning calculations, derived the stopping rule and the put bounds and checked the backtest estimates. It also ran the public-data studies and prepared the charts, research notes and offline tools.
 
 </details>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="508" height="397" viewBox="0 0 508 397" role="img" aria-labelledby="title desc">
+<title id="title">Kisanfu output in the last quarter of 2024</title>
+<desc id="desc">Change from the first nine months of the year. Both daily averages rose. The ratio of cobalt to copper fell.</desc>
+<rect width="508" height="397" fill="#f8faf9"/>
+<g font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#132c42">
+<text x="23" y="35" font-size="24" font-weight="bold">Kisanfu, October–December 2024</text>
+<text x="23" y="64" fill="#385268">Change from January–September</text>
+<text x="43.0" y="370" text-anchor="middle" font-size="22" fill="#385268">−5%</text>
+<text x="181.0" y="370" text-anchor="middle" font-size="22" fill="#385268">0%</text>
+<text x="319.0" y="370" text-anchor="middle" font-size="22" fill="#385268">5%</text>
+<text x="457.0" y="370" text-anchor="middle" font-size="22" fill="#385268">10%</text>
+<text x="23" y="110">Copper cathodes per day</text>
+<text x="482" y="110" fill="#135f8c" font-weight="bold" text-anchor="end">+7.5%</text>
+<path d="M43.0 133H457.0" stroke="#cbd6db" stroke-width="1.5"/>
+<path d="M43.0 120v26" stroke="#c0cdd3" stroke-width="1.5"/>
+<path d="M181.0 120v26" stroke="#132c42" stroke-width="1.5"/>
+<path d="M319.0 120v26" stroke="#c0cdd3" stroke-width="1.5"/>
+<path d="M457.0 120v26" stroke="#c0cdd3" stroke-width="1.5"/>
+<rect x="181.000" y="123" width="207.597" height="20" fill="#135f8c"/>
+<text x="23" y="203">Contained cobalt per day</text>
+<text x="482" y="203" fill="#135f8c" font-weight="bold" text-anchor="end">+2.9%</text>
+<path d="M43.0 226H457.0" stroke="#cbd6db" stroke-width="1.5"/>
+<path d="M43.0 213v26" stroke="#c0cdd3" stroke-width="1.5"/>
+<path d="M181.0 213v26" stroke="#132c42" stroke-width="1.5"/>
+<path d="M319.0 213v26" stroke="#c0cdd3" stroke-width="1.5"/>
+<path d="M457.0 213v26" stroke="#c0cdd3" stroke-width="1.5"/>
+<rect x="181.000" y="216" width="80.023" height="20" fill="#135f8c"/>
+<text x="23" y="296">Cobalt per tonne of copper</text>
+<text x="482" y="296" fill="#ae481e" font-weight="bold" text-anchor="end">−4.3%</text>
+<path d="M43.0 319H457.0" stroke="#cbd6db" stroke-width="1.5"/>
+<path d="M43.0 306v26" stroke="#c0cdd3" stroke-width="1.5"/>
+<path d="M181.0 306v26" stroke="#132c42" stroke-width="1.5"/>
+<path d="M319.0 306v26" stroke="#c0cdd3" stroke-width="1.5"/>
+<path d="M457.0 306v26" stroke="#c0cdd3" stroke-width="1.5"/>
+<rect x="62.350" y="309" width="118.650" height="20" fill="#ae481e"/>
+</g></svg>
