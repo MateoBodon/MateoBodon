@@ -16,9 +16,11 @@ The fixed mix was closer to its previous peak on December 24, 2018. The daily ru
 
 ## Learning from Prices
 
-My [preprint](https://doi.org/10.21203/rs.3.rs-10743822/v1) studies how quickly the weights on a signal and on expected supply settle down in a model by Francesca Bastianello and Paul Fontanier. One formula in my reproduction paired weights from different steps. Using both weights from the same update changed at least one of four timing estimates in 5,823 of 8,100 settings. The same 1,833 settings remained locally unstable.
+My [preprint](https://doi.org/10.21203/rs.3.rs-10743822/v1) studies how quickly the weights on a signal and on expected supply settle down in a model by Francesca Bastianello and Paul Fontanier. One formula in my reproduction paired weights from different steps. In one case the corrected formula met a 1% error limit from update 590 through 1,000. The old formula took until update 938. The table reports 1,000 for both because it skips from 500 to 1,000.
 
-[Explore the correction](https://mateobodon.com/work/learning-from-prices) · [Corrected tables and code](https://github.com/MateoBodon/learning-from-prices-reproduction) · [Other papers](https://mateobodon.com/#research)
+The [offline guide](guides/convergence.html) compares all 1,000 possible starts with the twelve allowed in the table. Across the stable settings and four error limits, 11,926 comparisons gave the same listed start. In 6,660 of them the corrected rule met the limit earlier.
+
+[The original error](https://mateobodon.com/work/learning-from-prices) · [Corrected tables and code](https://github.com/MateoBodon/learning-from-prices-reproduction) · [Other papers](https://mateobodon.com/#research)
 
 <details>
 <summary>Research notes and offline tools</summary>
@@ -31,13 +33,13 @@ My [preprint](https://doi.org/10.21203/rs.3.rs-10743822/v1) studies how quickly 
 
 [Rebuild the drawdown chart](guides/drawdowns.py) with an authorized copy of the [Microalpha report](https://mateobodon.github.io/microalpha/reproducibility/). The study attributes the market and cash returns to the Kenneth R. French Data Library.
 
-For offline use, download the [learning grid](guides/convergence.html) or the [risk comparison](guides/risk.html) and open the file in a browser. On phones, choose **More file actions → Download**. The [grid checker](guides/verify_grid.py) compares the embedded results with the source tables.
+For offline use, download the [learning grid](guides/convergence.html) or the [risk comparison](guides/risk.html) and open the file in a browser. On phones, choose **More file actions → Download**. The [grid checker](guides/verify_grid.py) compares the listed starts and stability labels with the source tables.
 
 </details>
 
 <details>
 <summary>Contributions</summary>
 
-I reviewed and approved every result in [version 1.0.3-dev.2 of the reproduction](https://github.com/MateoBodon/learning-from-prices-reproduction/tree/9cc1f676775f146569219a4ef8f382282cefc03a). I worked on four-band imagery at Yale and contributed to a team wheat outlook. The satellite and crop studies here are separate projects. Codex implemented the barrier, hedge and learning corrections, derived the put bounds and checked the backtest estimates. It also ran the public-data studies and prepared the charts, research notes and offline tools.
+I reviewed and approved every result in [version 1.0.3-dev.2 of the reproduction](https://github.com/MateoBodon/learning-from-prices-reproduction/tree/9cc1f676775f146569219a4ef8f382282cefc03a). I worked on four-band imagery at Yale and contributed to a team wheat outlook. The satellite and crop studies here are separate projects. Codex corrected the barrier, hedge and learning calculations, compared the timing at every update, derived the put bounds and checked the backtest estimates. It also ran the public-data studies and prepared the charts, research notes and offline tools.
 
 </details>

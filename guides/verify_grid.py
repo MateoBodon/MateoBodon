@@ -1,14 +1,14 @@
-"""Compare the offline guide with two local copies of results/stability_grid.json.
+"""Check the listed starts in the offline guide against both published grids.
 
 Download the original and corrected tables linked in the guide, then run
 
     python3 verify_grid.py original.json corrected.json
 
 Only Python 3.10+ and its standard library are needed. No network calls.
-This checks the displayed data, independently of the guide's JavaScript.
-For the underlying mathematics run make audit-partial in the corrected repo.
-The scope is the two specified builds. Their recorded hashes pin all inputs.
-Written by OpenAI Codex for the numerical reproduction portfolio.
+This checker reads the arrays behind “Listed starts” without running
+JavaScript. The guide uses a separate calculation for “Every update”.
+See PARTIAL_ORBIT.md for the coefficient paths. The recorded hashes
+identify the exact input files. Codex wrote this checker.
 """
 
 import hashlib
@@ -27,10 +27,13 @@ STEPS = ("NOT_ATTAINED_BY_1000", 1, 2, 3, 5, 10, 20, 50, 99, 100, 200, 500, 1000
 
 def check(old_file: Path, new_file: Path, page: Path) -> tuple[int, int]:
     html = page.read_text(encoding="utf-8")
-    embedded = re.search(r"const S=(\[[0-9,]+\]),K=", html)
-    if not embedded:
-        raise ValueError("Expected one packed data array")
-    packed = json.loads(embedded[1])
+    arrays = re.findall(r"const S=(\[[0-9,]+\]),K=(\[[0-9,]+\]),", html)
+    if len(arrays) != 1:
+        raise ValueError("Expected one grid and its list of starts")
+    data_text, starts_text = arrays[0]
+    if json.loads(starts_text) != [0, *STEPS[1:]]:
+        raise ValueError("The guide uses a different list of starts")
+    packed = json.loads(data_text)
     if len(packed) != 32800:
         raise ValueError("Expected 32,800 comparisons")
     changed = [0, 0]
@@ -53,6 +56,8 @@ def check(old_file: Path, new_file: Path, page: Path) -> tuple[int, int]:
                     unstable, pair = divmod(code, 256)
                     old, new = divmod(pair, 16)
                     label = "UNSTABLE" if unstable else "STABLE"
+                    if max(old, new) >= len(STEPS):
+                        raise ValueError(f"Invalid code at position {slot}")
                     actual = STEPS[new if version else old]
                     if actual != row["persistent_entry"][tol] or row["asymptotic"] != label:
                         raise ValueError(f"Entry {slot} disagrees with {path.name}")
@@ -68,5 +73,5 @@ if __name__ == "__main__":
         raise SystemExit("Usage: python3 verify_grid.py original.json corrected.json")
     page_path = Path(__file__).with_name("convergence.html")
     grid, sweep = check(Path(sys.argv[1]), Path(sys.argv[2]), page_path)
-    print("Checked all 32,800 pairs and their stability labels.")
+    print("Checked all 32,800 pairs of listed results and their stability labels.")
     print(f"{grid:,} grid entries and {sweep:,} sweep entries changed.")
