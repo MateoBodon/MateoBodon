@@ -130,6 +130,50 @@ details summary{min-height:28px}
   .track>div{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .legend span:before{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+nav a{min-height:44px;display:inline-flex;align-items:center;line-height:1.25}
+.short-nav{display:none}
+#sequence .lede strong{white-space:nowrap}
+#scheme,#interpretation{margin:.75rem 0 1.2rem;text-wrap:pretty}
+#years td,#years tbody th{padding-block:.78rem}
+#years thead th:not(:first-child){color:var(--ink);white-space:nowrap}
+#years thead th:not(:first-child):before{display:inline-block;content:"";width:1em;height:.58em;background:var(--blue);margin-right:.35em;vertical-align:.08em}
+#years thead th:last-child:before{border-radius:50%;width:.69em;height:.69em;background:var(--accent);vertical-align:.01em}
+#years .area{width:100%;padding-inline:1.25rem}
+#years .rail{display:block;position:relative;height:12px;background:var(--soft)}
+#years .count{height:100%;background:var(--blue);display:block}
+#years .expected{position:absolute;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid white}
+#markers,#condition{color:var(--muted);font-size:.94rem;line-height:1.47;text-wrap:pretty}
+#frequency{margin-top:.52rem;font-size:1.32rem}
+#distribution{padding:0;margin:.4rem 0 1rem}
+#distribution div{display:flex;gap:1em;justify-content:space-between;border-bottom:1px solid var(--line);padding:.66em 0;font-size:.96rem}
+#distribution dd{margin:0;font-weight:600;color:var(--ink);text-align:right;white-space:nowrap}
+#matching{margin-top:.82rem;text-wrap:pretty}
+#permutation-export{display:inline-block;align-self:flex-start;white-space:nowrap;padding:.65rem .84rem;border-radius:.36rem;color:white;background:var(--blue);font-weight:570;text-decoration:none;text-align:center}
+#permutation-export:hover{background:var(--ink)}
+#permutation-export[hidden]{display:none}
+@media(max-width:840px){
+ #permutation-export{align-self:stretch}
+ #frequency{margin-top:0}
+}
+@media(max-width:480px){
+ nav{gap:clamp(.65rem,3.6vw,1.1rem)}
+ #years .area{padding-inline:.69rem}
+ #years td,#years tbody th{padding-block:.57rem}
+ #scheme,#interpretation{margin:.65rem 0 .95rem}
+ #frequency{font-size:1.15rem}
+ #distribution div{font-size:.91rem;padding-block:.56em}
+ #sequence .period select{max-width:100%}
+}
+@media(max-width:421px){
+ .long-nav{display:none}
+ .short-nav{display:inline}
+ nav{justify-content:space-between}
+}
+@media print{
+ #permutation-export,#limit-export{display:none}
+ #years *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #distribution div{font-size:10pt}
+}
 </style>
 </head>
 <body>
@@ -137,14 +181,15 @@ details summary{min-height:28px}
 <header>
   <h1>Forecasting losses on the euro</h1>
   <nav aria-label="Study">
-    <a id="accuracy" href="#2024" aria-current="page">Forecast accuracy</a>
-    <a id="timing" href="#2022-07-06">Breach dates</a>
+    <a id="accuracy" href="#2024" aria-current="page" aria-label="Forecast accuracy"><span class="long-nav">Forecast accuracy</span><span class="short-nav">Accuracy</span></a>
+    <a id="timing" href="#2022-07-06" aria-label="Breach dates"><span class="long-nav">Breach dates</span><span class="short-nav">Breaches</span></a>
+    <a id="ordering" href="#order">Order of losses</a>
   </nav>
 </header>
 <p id="warning" role="alert">The charts need JavaScript and the rates stored in this file. Open a complete copy in a browser.</p>
 <div id="study" hidden>
 <section id="comparison" aria-label="Forecast accuracy">
-  <p class="lede">A 99% loss threshold should be exceeded about once in 100 days. These forecasts for the euro against the dollar differ only in how many days they use to estimate volatility.</p>
+  <p class="lede">A forecast can miss less often but by more. Both estimates of the euro’s 99% loss threshold use the average loss over 250 days. One measures volatility over that full period and the other uses just the last 63 days.</p>
   <div class="panels">
     <figure aria-labelledby="score-title">
       <div class="period">
@@ -194,7 +239,7 @@ details summary{min-height:28px}
   </details>
 </section>
 <section id="calendar" aria-label="Breach dates" hidden>
-  <p class="lede">From 2022 through 2025 the euro’s daily loss against the dollar exceeded the 250-day model’s 99% threshold on <strong>29 of 1,023 days</strong>. At 99% coverage, you’d expect about ten.</p>
+  <p class="lede">From 2022 through 2025, the euro’s daily loss against the dollar exceeded the 250-day model’s 99% threshold on <strong>29 of 1,023 days</strong>. At 99% coverage you would expect about ten.</p>
 <div class="panels">
   <figure aria-labelledby="chartTitle">
     <h2 id="chartTitle">Gap above the threshold in basis points</h2>
@@ -219,11 +264,12 @@ details summary{min-height:28px}
     <div aria-live="polite" aria-atomic="true">
       <p id="move"></p>
       <table aria-label="Changing the observation window">
-        <thead><tr><th scope="col">Returns used</th><th scope="col">Threshold</th><th scope="col">Breach</th></tr></thead>
+        <thead><tr><th scope="col">Calculation</th><th scope="col">Threshold</th><th scope="col">Breach</th></tr></thead>
         <tbody id="values"></tbody>
       </table>
       <p id="decision"></p>
     </div>
+    <p id="matching">The shifted window and the prediction limit flagged the <strong>same 28 dates</strong>, even though their thresholds differed every day. The shifted window includes today’s loss. The prediction limit uses only the prior 250 changes.</p>
   </article>
 </div>
 <details>
@@ -235,14 +281,63 @@ details summary{min-height:28px}
     <p id="example"></p>
   </div>
 </details>
+<details>
+  <summary>The 99% prediction limit</summary>
+  <div>
+    <p>We have to estimate the mean and standard deviation from past losses. If the losses are independent draws from the same normal distribution, a one-sided <a href="https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/predboun.htm" target="_top">prediction limit</a> accounts for that uncertainty. It uses the same 250 earlier changes but raises the multiplier from 2.32635 to 2.34609.</p>
+    <p>That small increase put the limit just above the loss on July 6, 2022. A list of breach dates alone cannot tell you which calculation a spreadsheet used. Check the last date in the formula and the threshold it produced.</p>
+    <p><a id="limit-export" download="euro-limits.csv">Daily limits and decisions, 2022–25 (CSV)</a></p>
+  </div>
+</details>
+</section>
+<section id="sequence" aria-label="Order of losses" hidden>
+  <p class="lede">The euro’s daily loss exceeded the 99% threshold 29 times in 2022–25. Mixing daily changes across the four years produced at least 29 breaches in <strong>3.1%</strong> of sequences. Keeping each year’s gains and losses together raised that share to <strong>13.4%</strong>.</p>
+  <div class="panels">
+    <figure>
+      <div class="period">
+        <h2 id="yearly">Breaches by year</h2>
+        <select id="shuffle" aria-label="How to reorder the daily changes">
+          <option value="order">Across 2022–25</option>
+          <option value="by-year">Within each year</option>
+          <option value="opening">Include the first 250</option>
+        </select>
+      </div>
+      <p id="scheme"></p>
+      <table id="years" aria-labelledby="yearly" aria-describedby="markers">
+        <thead><tr><th scope="col">Year</th><td aria-hidden="true"></td><th scope="col">Actual</th><th scope="col">Mean</th></tr></thead>
+        <tbody id="by-year-values"></tbody>
+      </table>
+      <figcaption id="markers">Bars show the actual count. Each dot marks the average over 99,999 random orderings.</figcaption>
+    </figure>
+    <article aria-live="polite" aria-atomic="true" aria-labelledby="frequency">
+      <h2 id="frequency"></h2>
+      <p id="interpretation"></p>
+      <dl id="distribution">
+        <div><dt>Median count</dt><dd id="median"></dd></div>
+        <div><dt>Middle 95% of counts</dt><dd id="central"></dd></div>
+        <div><dt>At least 29 breaches</dt><dd id="at-least"></dd></div>
+      </dl>
+      <p id="condition">These comparisons were chosen after seeing the 29 breaches. Each assumes its possible sequences were equally likely.</p>
+    </article>
+  </div>
+  <details>
+    <summary>Recalculating the forecasts</summary>
+    <div>
+      <p>Each sequence uses every daily change once. Only the order changes. At each date the model adds 2.326 sample standard deviations to the mean loss over the previous 250 changes. It counts a breach if the next loss exceeds that threshold.</p>
+      <p>The <a href="https://mateobodon.github.io/quant-pricer-cpp/md_docs_2Coverage.html" target="_top">frequency test</a> asks a different question. If each day independently had a 1% chance of a breach, 29 or more would occur about once in a million samples this long. That calculation takes the odds as given. In a rolling forecast, a large loss can raise the threshold for the next 250 days.</p>
+      <p id="sampling"></p>
+    </div>
+  </details>
 </section>
 <footer>
-  <p>The <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_top">European Central Bank</a> publishes indicative US dollar rates per euro. The study uses changes between successive releases through December 29, 2026. It excludes interest. <a href="https://github.com/MateoBodon/MateoBodon/tree/main/guides/euro" target="_top">Derivation and source files</a></p>
+  <p>The <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_top">European Central Bank</a> publishes indicative US dollar rates per euro. Daily losses measure the percentage decline between successive releases. The series runs through December 29, 2026 and excludes interest. <a href="https://github.com/MateoBodon/MateoBodon/tree/main/guides/euro" target="_top">Derivation and source files</a></p>
   <a id="history" download="euro-scores.csv">All forecasts, 2000–26 (CSV)</a>
   <a id="save" download="euro-daily.csv">Daily forecasts, 2022–25 (CSV)</a>
+  <a id="permutation-export" download="euro-orders.csv" hidden>Reordering results (CSV)</a>
 </footer>
 </div>
 </main>
+<script type="application/json" id="permutations">{"scored":{"byYear":[891662,505132,505956,505903],"counts":[[13,1],[15,6],[16,38],[17,134],[18,499],[19,1443],[20,3666],[21,7250],[22,11994],[23,15728],[24,16922],[25,15511],[26,11789],[27,7703],[28,4178],[29,1973],[30,759],[31,286],[32,85],[33,28],[34,6]]},"annual":{"byYear":[1179950,275290,684721,438576],"counts":[[16,1],[17,15],[18,87],[19,293],[20,941],[21,2385],[22,5031],[23,8636],[24,12760],[25,15600],[26,16034],[27,14114],[28,10726],[29,6983],[30,3681],[31,1741],[32,669],[33,219],[34,68],[35,9],[36,4],[37,2]]},"all":{"byYear":[523985,520021,520819,519375],"counts":[[11,7],[12,29],[13,116],[14,338],[15,924],[16,2257],[17,4893],[18,8187],[19,12208],[20,15402],[21,16198],[22,14655],[23,11096],[24,7044],[25,3908],[26,1798],[27,642],[28,222],[29,60],[30,12],[31,2],[32,1]]}}</script>
 <script type="text/plain" id="rates">
 1999-01-04,1.1789
 1999-01-05,1.179
@@ -7455,12 +7550,16 @@ function calculate() {
     const common = moments(losses.slice(i-249, i));
     const late = moments(losses.slice(i-249, i+1));
     const loss = losses[i], gap = loss - before.threshold;
-    rows.push({date:rates[i+1].date, i, loss, gap, before, common, late});
+    const prediction = before.mean + 2.34609492500032 * before.sd;
+    rows.push({date:rates[i+1].date, i, loss, gap, before, common, late, prediction});
   }
   hits = rows.filter(r => r.gap > 0);
   const changed = rows.filter(r => (r.gap>0) !== (r.loss>r.late.threshold));
   if (hits.length !== 29 || changed.length !== 1 || changed[0].date !== "2022-07-06" ||
-      rows.some(r => (r.gap>0) !== (r.loss>r.common.threshold))) {
+      rows.length !== 1023 || rows.some(r =>
+        (r.gap>0) !== (r.loss>r.common.threshold) ||
+        r.prediction===r.late.threshold ||
+        (r.loss>r.prediction) !== (r.loss>r.late.threshold))) {
     throw Error("The calculated dates differ from the study.");
   }
   smallest = hits.reduce((a,b) => a.gap < b.gap ? a : b);
@@ -7542,14 +7641,15 @@ function show() {
   get("values").replaceChildren(
     valueRow("Prior 250",r,r.before.threshold),
     valueRow("Prior 249",r,r.common.threshold),
-    valueRow("Including this day",r,r.late.threshold)
+    valueRow("Shifted by a day",r,r.late.threshold),
+    valueRow("Prediction limit",r,r.prediction)
   );
   const gap = (10000*r.gap).toFixed(2);
   const lead = r===largest ? "The largest gap" : r===smallest ? "The smallest gap" : "The gap";
-  get("decision").innerHTML = lead+", calculated before rounding, was <b>"+gap+" basis points</b>. "+
+  get("decision").innerHTML = lead+" above the original forecast was <b>"+gap+" basis points</b> using unrounded values. "+
     (r.loss>r.late.threshold ?
-       "Including the loss in the calculation changes the threshold, but the loss still exceeds it." :
-       "When the forecast includes July 6, the threshold rises above the loss. No other breach disappears.");
+       "The loss also crossed the other three thresholds." :
+       "Dropping the oldest change still left a breach. Adding July 6 erased it.");
   get("range").textContent = "The forecast for "+label(r.date)+" uses 250 changes from "+
         label(rates[i-249].date)+" through "+label(rates[i].date)+". The shifted calculation starts on "+
         label(rates[i-248].date)+" and ends on the day of the loss.";
@@ -7589,6 +7689,105 @@ function wire() {
                             r.common.threshold,r.late.threshold].join(","));
   const data=["session,date,ret,loss,var,breach,prior_249,including_today",...daily].join("\r\n")+"\r\n";
   get("save").href=URL.createObjectURL(new Blob([data], {type:"text/csv;charset=utf-8"}));
+}
+
+// Each frequency table is a saved result from check.py --order.
+// The observed decisions, annual means and tail summaries are calculated here.
+const plans = new Map([
+  ["order", {
+    name:"scored",
+    description:"Keep the 250 changes from 2021 in place. Mix the next 1,023 across all four years.",
+    reading:"Even after mixing, 2022 averaged nearly nine breaches. The forecasts began with a quiet stretch. The standard deviation of daily changes was 0.33% in the opening window, against 0.51% over the next four years."
+  }],
+  ["by-year", {
+    name:"annual",
+    description:"Keep the 2021 history and mix the changes within each later year. Each year keeps its own gains and losses.",
+    reading:"Keeping the 2022 moves together raises that year’s average from 8.9 to 11.8 breaches. The standard deviation of daily changes in 2022 was 0.64%, nearly twice the 0.33% in the opening window."
+  }],
+  ["opening", {
+    name:"all",
+    description:"Mix all 1,273 changes. Use the first 250 to start the forecasts and score the remaining 1,023.",
+    reading:"All four years now average close to five breaches. Some losses from 2022–25 can fall in the opening window, and some changes from 2021 can take their place. That changes which losses the model has to predict."
+  }]
+]);
+const years = [2022,2023,2024,2025];
+const draws = 99999;
+const commas = value => value.toLocaleString("en-US");
+let activeOrder = "order";
+
+function summarize({byYear, counts}) {
+  const sum = xs => xs.reduce((total,x)=>total+x,0);
+  if (!Array.isArray(byYear) || byYear.length!==4 || byYear.some(x=>!Number.isSafeInteger(x)||x<0) ||
+      !Array.isArray(counts) || counts.some(([k,n],i)=>!Number.isSafeInteger(k)||k<0||k>rows.length||
+        !Number.isSafeInteger(n)||n<1||(i>0&&counts[i-1][0]>=k)) ||
+      sum(counts.map(([k,n])=>n))!==draws || sum(counts.map(([k,n])=>k*n))!==sum(byYear)) {
+    throw Error("Incomplete frequency table.");
+  }
+  const quantile = p => {
+    let remaining = Math.ceil(draws*p);
+    for (const [k,n] of counts) if ((remaining-=n)<=0) return k;
+  };
+  const matches = counts.find(([k,n])=>k===hits.length);
+  const extreme = sum(counts.map(([k,n])=>k>=hits.length?n:0));
+  const share = extreme/draws;
+  return {
+    means:byYear.map(n=>n/draws), median:quantile(.50), lo:quantile(.025), hi:quantile(.975),
+    extreme, tied:matches?matches[1]:0, share, corrected:(extreme+1)/(draws+1),
+    se:Math.sqrt(share*(1-share)/draws)
+  };
+}
+
+function setupOrder() {
+  const tables=JSON.parse(get("permutations").textContent);
+  const histogramKeys=[...new Set(Object.values(tables).flatMap(t=>t.counts.map(pair=>pair[0])))].sort((a,b)=>a-b);
+  const header=["reorder","draws","observed","equal","at_least","fraction","plus_one_p","mc_se",
+    "p025","median","p975",...years.map(y=>"actual_"+y),...years.map(y=>"mean_"+y),
+    ...histogramKeys.map(k=>"draws_with_"+k)];
+  const actual=years.map(year=>hits.filter(r=>r.date.startsWith(String(year))).length);
+  const data=[header.join(",")];
+  for (const plan of plans.values()){
+    const t=tables[plan.name], s=summarize(t), counts=new Map(t.counts);
+    plan.stats=s;
+    plan.actual=actual;
+    data.push([plan.name,draws,hits.length,s.tied,s.extreme,s.share,s.corrected,s.se,s.lo,s.median,s.hi,
+               ...actual,...s.means,...histogramKeys.map(k=>counts.get(k)||0)].join(","));
+  }
+  const csv = lines => URL.createObjectURL(new Blob([lines.join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"}));
+  get("permutation-export").href=csv(data);
+  get("limit-export").href=csv([
+    "date,loss,prior_250,including_today,predictive,prior_breach,including_today_breach,predictive_breach",
+    ...rows.map(r=>[r.date,r.loss,r.before.threshold,r.late.threshold,r.prediction,Number(r.gap>0),
+                    Number(r.loss>r.late.threshold),Number(r.loss>r.prediction)].join(","))
+  ]);
+  const select=get("shuffle");
+  select.onchange=()=>{location.hash=select.value;};
+}
+
+function displayOrder(key) {
+  const {description,reading,stats:s,actual}=plans.get(key);
+  get("shuffle").value=key;
+  get("scheme").textContent=description;
+  get("by-year-values").replaceChildren(...years.map((year,i)=>{
+    const tr=makeRow(year, "", actual[i], s.means[i].toFixed(1));
+    const cell=tr.children[1];
+    cell.className="area";
+    cell.setAttribute("aria-hidden","true");
+    const bar=cls=>Object.assign(document.createElement("span"),{className:cls});
+    const track=bar("rail"), count=bar("count"), dot=bar("expected");
+    count.style.width=(100*actual[i]/15)+"%";
+    dot.style.left=(100*s.means[i]/15)+"%";
+    track.append(count,dot);
+    cell.append(track);
+    return tr;
+  }));
+  const percent=(100*s.share).toFixed(s.share<.01?3:1);
+  get("frequency").textContent=percent+"% of sequences had at least "+hits.length+" breaches";
+  get("interpretation").textContent=reading;
+  get("median").textContent=s.median;
+  get("central").textContent=s.lo+" to "+s.hi;
+  get("at-least").textContent=commas(s.extreme)+" of "+commas(draws);
+  get("sampling").textContent=commas(s.tied)+" sequences matched the observed count exactly. The percentage above includes these ties. "+
+    "Its Monte Carlo standard error is "+(100*s.se).toFixed(3)+" percentage points. Counting the observed sequence once alongside the random sequences gives a one-sided p-value of "+s.corrected.toFixed(5)+".";
 }
 
 // The original timing study uses 2022–25. For a separate comparison,
@@ -7779,30 +7978,51 @@ function setupComparison() {
 function route() {
   const key=location.hash.slice(1);
   const date=hits.find(r=>r.date===key);
+  const sequence=plans.has(key);
   if (date) current=date;
-  if (!date) activePeriod=periods.has(key) ? key : "2024";
-  get("comparison").hidden=!!date;
-  get("calendar").hidden=!date;
-  get("save").hidden=!date;
-  get("history").hidden=!!date;
-  get("accuracy").href="#"+activePeriod;
-  get("timing").href="#"+(current||smallest).date;
-  get(date?"accuracy":"timing").removeAttribute("aria-current");
-  get(date?"timing":"accuracy").setAttribute("aria-current","page");
+  else if (sequence) activeOrder=key;
+  else activePeriod=periods.has(key) ? key : "2024";
+  const selectedPage=date?"timing":sequence?"ordering":"accuracy";
+  for (const [item,section,link,target] of [
+      ["accuracy","comparison","history",activePeriod],
+      ["timing","calendar","save",(current||smallest).date],
+      ["ordering","sequence","permutation-export",activeOrder]]) {
+    const active=selectedPage===item;
+    get(section).hidden=!active;
+    get(link).hidden=!active;
+    get(item).href="#"+target;
+    if (active) get(item).setAttribute("aria-current","page");
+    else get(item).removeAttribute("aria-current");
+  }
   if (date) show();
+  else if (sequence) displayOrder(activeOrder);
   else displayComparison(activePeriod);
 }
+// Check embedded data where Web Crypto is available, including on local files.
+async function checkData(id, expected) {
+  if (!globalThis.crypto?.subtle) return;
+  const bytes=new TextEncoder().encode(get(id).textContent.trim()+"\n");
+  const digest=await crypto.subtle.digest("SHA-256",bytes);
+  const hex=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,"0")).join("");
+  if (hex!==expected) throw Error("The saved data have changed.");
+}
+
+(async()=>{
 try{
+  await checkData("rates","18d1b437401969bb51972e4ac2235013b94821fa508ee1db8ba7bbb90f7bc8ce");
+  await checkData("permutations","9cbb5ac5c222600eb32baa06cb373d6ec501eb3d385aec265a4f83653328d8cf");
   calculate();
   setupComparison();
+  setupOrder();
   wire();
   get("study").hidden=false;
   route();
   get("warning").hidden=true;
 }catch(error){
   get("study").hidden=true;
-  get("warning").textContent="The rates could not be verified. Open an unchanged copy of losses.html from the euro study.";
+  get("warning").textContent="The data could not be verified. Open an unchanged copy of losses.html from the euro study.";
 }
+})();
 </script>
 </body>
 </html>

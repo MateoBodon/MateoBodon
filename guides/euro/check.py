@@ -2,14 +2,15 @@
 
 With no options, check how moving the forecast date changes the breach
 count in 2022–25. Use --scores to compare volatility windows over the
-longer history. Python 3.10+ runs both checks offline. Only --intervals
-requires NumPy.
+longer history. Python 3.10+ runs both checks offline. Use --limits to compare
+all dated cutoffs. The --intervals and --order checks require NumPy.
 """
 
 import argparse
 import csv
 import hashlib
 import io
+import json
 import math
 import re
 from collections import Counter
@@ -340,6 +341,147 @@ def show_intervals(by_year):
         print(f"{length:10d} {low:14.8f} {high:14.8f}")
 
 
+# Prediction for one new normal loss with unknown mean and variance.
+# Use the same 250 earlier returns as the original model.
+PREDICTION = D("2.34609492500032")
+DRAWS = 99_999
+
+
+def normal_model_tail(multiplier):
+    """Marginal miss probability for this 250-observation window.
+
+    Divide a t(249) variate by sqrt(249) and write it as tan(theta).
+    The angular density is proportional to cos(theta)**248. Integrate
+    from theta to pi/2, reducing the even power by two at each step.
+    """
+    angle = math.atan(float(multiplier) / math.sqrt((N - 1) * (1 + 1 / N)))
+    tail, total = math.pi / 2 - angle, math.pi
+    edge = math.sin(angle) * math.cos(angle)
+    for power in range(2, N, 2):
+        tail = ((power - 1) * tail - edge) / power
+        total *= (power - 1) / power
+        edge *= math.cos(angle) ** 2
+    return tail / total
+
+
+def check_limits(returns, rows, filename):
+    """Compare the prior, shifted and predictive limits on every scored date."""
+    if abs(normal_model_tail(PREDICTION) - .01) > 1e-14:
+        raise ArithmeticError("Unexpected prediction multiplier")
+    p = normal_model_tail(QUANTILE)
+    print(f"Independent normal losses: marginal miss rate {p:.6%}, "
+          f"expected count {p * len(rows):.4f}.")
+    losses = [-r for _, r in returns]
+    table = []
+    for row in rows:
+        i = row["session"]
+        mean, sd = moments(losses[i - N:i])
+        predicted = mean + PREDICTION * sd
+        late = row["including_today"]
+        table.append((row["date"], row["loss"], row["var"], late, predicted,
+                      row["breach"], int(row["loss"] > late), int(row["loss"] > predicted)))
+    changes = [r[0] for r in table if r[5] != r[7]]
+    same = sum(r[6] == r[7] for r in table)
+    different = sum(r[3] != r[4] for r in table)
+    print(f"Prediction limit: {sum(r[7] for r in table)} breaches. "
+          f"Changes from the original: {', '.join(changes) or 'none'}.")
+    print(f"Shifted vs. predictive: {same} matching decisions, {different} different limits.")
+    if filename:
+        with filename.open("x", encoding="ascii", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow(("date", "loss", "prior_250", "including_today", "predictive",
+                             "prior_breach", "including_today_breach", "predictive_breach"))
+            writer.writerows(table)
+
+
+def rolling_misses(np, values):
+    """One ordered series per row. Exclude the outcome from both sums."""
+    def prior_sum(x):
+        prefix = np.empty_like(x)
+        prefix[:, 0] = 0
+        np.cumsum(x[:, :-1], axis=1, out=prefix[:, 1:])
+        return prefix[:, N:] - prefix[:, :-N]
+
+    mean = prior_sum(values) / N
+    variance = (prior_sum(values * values) - N * mean * mean) / (N - 1)
+    if not np.all(variance > 0):
+        raise ArithmeticError("Nonpositive variance in the euro data")
+    gap = values[:, N:] - (mean + float(QUANTILE) * np.sqrt(variance))
+    if not np.all(np.abs(gap) > 1e-12):
+        raise ArithmeticError("A close comparison needs a higher precision check")
+    return gap > 0
+
+
+def reorders(np, losses, seed, groups, bounds):
+    """Draw whole orderings with replacement. Refit after each change in order."""
+    generator = np.random.Generator(np.random.PCG64([20261230, seed]))
+    totals = Counter()
+    by_year = np.zeros(len(bounds), dtype=np.int64)
+    for start in range(0, DRAWS, 64):
+        size = min(64, DRAWS - start)
+        draws = np.broadcast_to(losses, (size, len(losses))).copy()
+        for first, stop in groups:
+            block = draws[:, first:stop]
+            generator.permuted(block, axis=1, out=block)
+        hits = rolling_misses(np, draws)
+        totals.update(hits.sum(axis=1).tolist())
+        for j, (first, stop) in enumerate(bounds):
+            by_year[j] += hits[:, first - N:stop - N].sum()
+    if (sum(totals.values()) != DRAWS or
+            sum(k * v for k, v in totals.items()) != by_year.sum()):
+        raise ArithmeticError("Counts disagree across years")
+    return {"byYear": by_year.tolist(), "counts": sorted([k, v] for k, v in totals.items())}
+
+
+def show_order(returns, rows):
+    """Check the published summaries using the recorded daily changes."""
+    try:
+        import numpy as np
+    except ImportError as error:
+        raise ValueError("--order requires NumPy 1.22 or later") from error
+    if np.lib.NumpyVersion(np.__version__) < "1.22.0":
+        raise ValueError("--order requires NumPy 1.22 or later")
+    text = Path(__file__).with_name("losses.html").read_text(encoding="utf-8")
+    section = re.findall(r'<script type="application/json" id="permutations">(.*?)</script>',
+                         text, re.DOTALL)
+    if len(section) != 1:
+        raise ValueError("Missing or duplicate order results in losses.html")
+    saved = json.loads(section[0])
+    losses = np.array([-float(r) for _, r in returns])
+    actual = np.array([row["breach"] for row in rows])
+    if not np.array_equal(rolling_misses(np, losses[None, :])[0], actual):
+        raise ArithmeticError("Original decisions differ from the decimal calculation")
+    # Keep the original 250 losses at the start, except in the last comparison.
+    boundaries = [N]
+    for _, days in groupby(rows, key=lambda row: row["date"][:4]):
+        boundaries.append(boundaries[-1] + sum(1 for _ in days))
+    years = list(zip(boundaries, boundaries[1:]))
+    cases = [("scored", [(N, len(losses))]), ("annual", years), ("all", [(0, len(losses))])]
+    print(f"\n{len(actual)} forecasts, {actual.sum()} breaches. NumPy {np.__version__}. "
+          f"{DRAWS:,} random orderings per comparison.")
+    for seed, (name, groups) in enumerate(cases, 1):
+        result = reorders(np, losses, seed, groups, years)
+        counts = result["counts"]
+        extreme = sum(n for count, n in counts if count >= actual.sum())
+        ties = sum(n for count, n in counts if count == actual.sum())
+        mean = sum(result["byYear"]) / DRAWS
+        ranks = np.repeat([k for k, _ in counts], [n for _, n in counts])
+        low, median, high = np.quantile(ranks, [.025, .5, .975], method="inverted_cdf")
+        p = extreme / DRAWS
+        se = math.sqrt(p * (1 - p) / DRAWS)
+        print(f"{name}: mean {mean:.5f}, median {median}, middle 95% {low} to {high}.")
+        print(f"  {extreme:,} reached the observed count, including {ties:,} ties. "
+              f"Plus-one p = {(extreme + 1) / (DRAWS + 1):.5f}.")
+        print(f"  Monte Carlo standard error: {se * 100:.4f} percentage points.")
+        print("  Annual means:", ", ".join(f"{v / DRAWS:.5f}" for v in result["byYear"]))
+        if result != saved.get(name):
+            raise ValueError(
+                f"{name} differs from the published counts. Check the file and use "
+                "NumPy 2.5.0 to reproduce the original random stream."
+            )
+    print("All three distributions match losses.html.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, help="Check all 7,167 rates against the ECB ZIP")
@@ -350,6 +492,10 @@ def main():
     parser.add_argument("--intervals", action="store_true",
                         help="Resample paired 2000–20 scores with NumPy 1.22 or later")
     parser.add_argument("--chart", type=Path, help="Write the 2000–20 score chart to a new SVG")
+    parser.add_argument("--limits", type=Path,
+                        help="Write all three daily limits and decisions to a new CSV")
+    parser.add_argument("--order", action="store_true",
+                        help="Refit the threshold on reordered losses using NumPy 1.22 or later")
     args = parser.parse_args()
     try:
         with localcontext() as context:
@@ -371,7 +517,7 @@ def main():
                 if args.chart:
                     with args.chart.open("x", encoding="utf-8", newline="\n") as stream:
                         stream.write(chart(by_year))
-                if not (args.compare or args.returns):
+                if not (args.compare or args.returns or args.limits or args.order):
                     return
 
             # Retain the original start date, warm-up and session numbers.
@@ -382,6 +528,10 @@ def main():
             if args.compare:
                 compare(rows, args.compare)
                 print("All dated forecasts and decisions agree.")
+            if args.order:
+                show_order(returns, rows)
+            if args.order or args.limits:
+                check_limits(returns, rows, args.limits)
             if args.returns:
                 with args.returns.open("x", encoding="ascii", newline="") as out:
                     out.write("date,ret\n")

@@ -6,7 +6,7 @@ Only seven dates appeared on both lists. When the euro crossed the longer window
 
 In 2023 the reverse happened. The shorter window raised the breach count from one to three. On 223 of 255 days, the shorter window set a lower threshold and the loss still stayed below it. The improvement on those days more than offset the extra breaches.
 
-[Download the interactive study](losses.html) using **Download raw file** on GitHub, or **More file actions → Download** on a phone. Open the file in a browser. **Forecast accuracy** compares six forecasts on the same dates. **Breach dates** shows how a single day can slip into its own forecast.
+[Download the interactive study](losses.html) using **Download raw file** on GitHub, or **More file actions → Download** on a phone. Open the file in a browser. Compare six forecasts on the same dates, inspect a [timing error a spreadsheet can hide](#a-window-that-ends-one-day-late) or see how [the order of the losses](#the-order-of-the-losses) changes the breach count.
 
 ## Measuring the size of a miss
 
@@ -65,24 +65,70 @@ A spreadsheet can hide this breach. If the rolling calculation includes the loss
 | Drop the oldest change | 1.0943% |
 | Include July 6 as well | 1.1078% |
 
-Removing the oldest change left the loss above the threshold. Adding July 6 raised the threshold enough to hide the breach. It was the only day whose classification changed in the four years.
+Removing the oldest change left the loss above the threshold. Adding July 6 raised the threshold enough to hide the breach. It was the only day whose classification changed in four years.
 
-[Quant Pricer](https://github.com/MateoBodon/quant-pricer-cpp/blob/main/scripts/risk_backtest.py) uses the previous 250 returns. The shifted window illustrates what happens if you include today’s return.
+It is possible to put the threshold above the July 6 loss using only earlier data. The model has to estimate the mean and volatility. A one-sided [prediction limit](https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/predboun.htm) allows for that uncertainty. Under the same normal model, the limit based on the 250 changes through July 5 was **1.1028%**. The next day’s loss fell just below it.
 
-On November 6, 2024, the euro fell 1.85% against a threshold of 0.82%. The gap was just over one percentage point. That loss still counted under either calculation.
+The shifted window and the prediction limit flagged **exactly the same 28 dates**. Their thresholds differed on every one of the 1,023 days. To check a spreadsheet, look at the last input date and the threshold it produced. Even a perfect match between two lists of breaches can hide a timing error.
 
-| Year | Days | Breaches |
-| --- | ---: | ---: |
-| 2022 | 257 | 14 |
-| 2023 | 255 | 1 |
-| 2024 | 256 | 9 |
-| 2025 | 255 | 5 |
+[Quant Pricer](https://github.com/MateoBodon/quant-pricer-cpp/blob/main/scripts/risk_backtest.py) uses the previous 250 changes and the original multiplier. The shifted calculation replaces the oldest change with the outcome.
+
+<details>
+<summary>Estimating the mean and volatility</summary>
+
+Suppose daily losses are independent draws from one normal distribution. Subtract the average of the prior 250 losses from the next loss. The variance of that difference is 251/250 times the variance of one loss. Divide the difference by the sample standard deviation times the square root of 251/250. The result has a Student’s t distribution with 249 degrees of freedom.
+
+This gives a one-sided 99% prediction limit at the sample mean plus **2.34609** sample standard deviations. With the original multiplier of 2.32635, the probability of a breach on any one date is about **1.053%** under those assumptions. That raises the expected count from 10.23 to 10.77. It leaves most of the gap to 29 unexplained.
+
+The same daily changes enter many successive forecasts. The calculation above gives a probability for one date. It does not establish independent breaches across dates.
+
+</details>
 
 ## The effect of including the loss
 
-Both windows contain the same 249 recent changes. Measured against those observations, the loss on July 6 was 2.335 standard deviations above the mean. That exceeds the usual 2.326 cutoff. Including the loss in the window has the same effect on the **decision** as raising the cutoff on the shared observations to 2.357.
+The original and shifted windows share 249 recent changes. Measured against those observations, the loss on July 6 was 2.335 standard deviations above the mean. That exceeds the usual 2.326 cutoff. Including the loss in the window has the same effect on the **decision** as raising the cutoff on the shared observations to 2.357.
 
 The [derivation](#derivation-of-the-shifted-cutoff) applies to any set of 249 prior observations. Compared with those 249 alone, including the new loss can only reduce the number of breaches. Compared with the original 250, the count can move either way because a large observation may have dropped out.
+
+## The order of the losses
+
+Fourteen breaches came in 2022 and just one in 2023. The first forecasts of 2022 used a relatively quiet stretch of data. Daily changes had a standard deviation of 0.33% in the opening window and 0.64% during 2022.
+
+The [frequency test](https://mateobodon.github.io/quant-pricer-cpp/md_docs_2Coverage.html) starts with a fixed probability. If each day independently had a 1% chance of a breach, about one in a million samples of 1,023 days would have at least 29. The rolling model sets a new threshold each day. A large loss can raise that threshold for the next 250 days.
+
+To see how much the sequence matters, keep the 250 opening changes from 2021 in place. Mix the next 1,023 daily changes, including gains, across the four years. For every new sequence, recalculate each forecast from the preceding 250 changes and count the breaches.
+
+In **3.1%** of these sequences, the count reached 29 or more. When the changes stayed within their original calendar years, the share rose to **13.4%**. The biggest shift came in 2022, where the average count rose from 8.9 to 11.8.
+
+The counts in parentheses are the observed breaches. The other columns give the average after mixing daily changes across the four years or within each year.
+
+| Year | Across | Within |
+| --- | ---: | ---: |
+| 2022 (14) | 8.9 | 11.8 |
+| 2023 (1) | 5.1 | 2.8 |
+| 2024 (9) | 5.1 | 6.8 |
+| 2025 (5) | 5.1 | 4.4 |
+
+Each comparison used 99,999 random sequences. The high count looks less unusual once each year keeps its own mix of gains and losses. The observed count prompted these comparisons, so the results are exploratory.
+
+<details>
+<summary>Starting history, sampling error and ties</summary>
+
+A third comparison reorders all 1,273 changes, uses the first 250 as history and scores the rest. It changes both the starting history and the set of losses being predicted. Only 75 of 99,999 sequences (0.075%) reached 29 breaches.
+
+Each sequence uses every daily change exactly once. The 99,999 draws are independent, so a sequence can appear more than once. Each comparison treats the sequences it allows as equally likely. The middle 95% of breach counts ran from 20 to 29 when mixing across years, 21 to 31 within years and 16 to 26 when mixing all 1,273 changes.
+
+| Pool | Median | ≥ 29 |
+| --- | ---: | ---: |
+| Across | 24 | 3,137 |
+| Within | 26 | 13,376 |
+| All | 21 | 75 |
+
+The last column includes 1,973, 6,983 and 60 ties respectively. The Monte Carlo standard errors for the three percentages are 0.055, 0.108 and 0.009 percentage points. They measure the variation from drawing a finite number of sequences.
+
+For a one-sided [randomization test](https://pmc.ncbi.nlm.nih.gov/articles/PMC6405018/), count the observed sequence once alongside the random ones. Add one to each entry in the last column and divide by 100,000. The resulting p-values are 0.03138, 0.13377 and 0.00076.
+
+</details>
 
 ## Rates and reproduction
 
@@ -98,7 +144,12 @@ python3 check.py
 
 The first command prints the six forecasts’ results for each period and calendar year. The second draws the annual comparison in a new file. The last checks the timing calculation on every date in 2022–25. All three use decimal arithmetic.
 
-To repeat the interval estimates, run `python3 check.py --intervals` with NumPy 1.22 or later. The program samples blocks with replacement, wraps them from the last date back to the first and trims each path to the original length.
+To compare both prediction methods with the shifted window, add `--limits limits.csv` to the last command. Use a new file name for each export. The loss and threshold columns are fractions, so a value of 0.01 means 1%.
+
+Two more options use NumPy 1.22 or later.
+
+- `--intervals` repeats the uncertainty estimates for average scores. It samples blocks with replacement, wraps them from the last date back to the first and trims each path to the original length.
+- `--order` repeats all three sequence comparisons and checks the results against the frequency tables in `losses.html`. The original run used NumPy 2.5.0 and PCG64. Each comparison has its own seed in [the code](check.py).
 
 <details>
 <summary>Compare the source rates and the Quant Pricer report</summary>
@@ -146,3 +197,5 @@ c=z\sqrt{\frac{248}{249a}}\approx2.35685.
 ```
 
 This equivalence concerns which side of the line the loss falls on. The line computed after adding the loss still depends on the loss itself. The algebra requires no distributional assumption.
+
+The [project credits](../../README.md) describe Codex’s role in the follow-up calculations, graphics and software.
