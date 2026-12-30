@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400"
+ viewBox="0 0 480 300" role="img" aria-labelledby="title desc">
+<title id="title">Change in the average daily score, in basis points</title>
+<desc id="desc">The 63-day score minus the 250-day score. The greatest
+reductions came in 2008 and 2015. The largest increase came in 2016.
+Calculated from European Central Bank euro reference rates.</desc>
+<rect width="480" height="300" fill="white"/>
+<g font-family="system-ui,sans-serif" fill="#17364d" font-size="18">
+<text x="12" y="24" font-size="20" font-weight="600">63-day score minus 250-day score (bp)</text>
+<rect x="12" y="38" width="14" height="14" fill="#144f94"/>
+<text x="33" y="52">63 days scored better</text>
+<rect x="235" y="38" width="14" height="14" fill="#a23c1e"/>
+<text x="256" y="52">250 days scored better</text>
+<path d="M55 256H460" stroke="#dbe4eb"/><text x="48" y="262" text-anchor="end">−1.2</text>
+<path d="M55 210H460" stroke="#dbe4eb"/><text x="48" y="216" text-anchor="end">−0.8</text>
+<path d="M55 164H460" stroke="#dbe4eb"/><text x="48" y="170" text-anchor="end">−0.4</text>
+<path d="M55 118H460" stroke="#728897"/><text x="48" y="124" text-anchor="end">0</text>
+<path d="M55 72H460" stroke="#dbe4eb"/><text x="48" y="78" text-anchor="end">+0.4</text>
+<g text-anchor="middle">
+<rect x="61.0" y="118.0000" width="14" height="7.4411" fill="#144f94"><title>2000: -0.064705 bp</title></rect>
+<text x="68.0" y="289">2000</text>
+<rect x="79.8" y="118.0000" width="14" height="3.1857" fill="#144f94"><title>2001: -0.027702 bp</title></rect>
+<rect x="98.6" y="118.0000" width="14" height="32.8180" fill="#144f94"><title>2002: -0.285374 bp</title></rect>
+<rect x="117.4" y="110.8900" width="14" height="7.1100" fill="#a23c1e"><title>2003: +0.061826 bp</title></rect>
+<rect x="136.2" y="118.0000" width="14" height="15.7147" fill="#144f94"><title>2004: -0.136649 bp</title></rect>
+<text x="143.2" y="289">2004</text>
+<rect x="155.0" y="117.6089" width="14" height="0.3911" fill="#a23c1e"><title>2005: +0.003401 bp</title></rect>
+<rect x="173.8" y="118.0000" width="14" height="8.7601" fill="#144f94"><title>2006: -0.076175 bp</title></rect>
+<rect x="192.6" y="118.0000" width="14" height="12.2140" fill="#144f94"><title>2007: -0.106209 bp</title></rect>
+<rect x="211.4" y="118.0000" width="14" height="139.0386" fill="#144f94"><title>2008: -1.209032 bp</title></rect>
+<text x="218.4" y="289">2008</text>
+<rect x="230.2" y="102.4146" width="14" height="15.5854" fill="#a23c1e"><title>2009: +0.135525 bp</title></rect>
+<rect x="249.0" y="118.0000" width="14" height="14.2776" fill="#144f94"><title>2010: -0.124153 bp</title></rect>
+<rect x="267.8" y="105.2097" width="14" height="12.7903" fill="#a23c1e"><title>2011: +0.111220 bp</title></rect>
+<rect x="286.6" y="118.0000" width="14" height="15.4797" fill="#144f94"><title>2012: -0.134606 bp</title></rect>
+<text x="293.6" y="289">2012</text>
+<rect x="305.4" y="91.7692" width="14" height="26.2308" fill="#a23c1e"><title>2013: +0.228094 bp</title></rect>
+<rect x="324.2" y="107.7741" width="14" height="10.2259" fill="#a23c1e"><title>2014: +0.088921 bp</title></rect>
+<rect x="343.0" y="118.0000" width="14" height="72.9027" fill="#144f94"><title>2015: -0.633937 bp</title></rect>
+<text x="350.0" y="289">2015</text>
+<rect x="361.8" y="81.5928" width="14" height="36.4072" fill="#a23c1e"><title>2016: +0.316584 bp</title></rect>
+<rect x="380.6" y="116.1397" width="14" height="1.8603" fill="#a23c1e"><title>2017: +0.016177 bp</title></rect>
+<rect x="399.4" y="118.0000" width="14" height="0.1917" fill="#144f94"><title>2018: -0.001667 bp</title></rect>
+<rect x="418.2" y="118.0000" width="14" height="1.8966" fill="#144f94"><title>2019: -0.016492 bp</title></rect>
+<rect x="437.0" y="118.0000" width="14" height="30.4646" fill="#144f94"><title>2020: -0.264909 bp</title></rect>
+<text x="444.0" y="289">2020</text>
+</g>
+</g>
+</svg>

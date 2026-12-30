@@ -6,7 +6,7 @@ I study applied mathematics at Yale and maintain two libraries for pricing optio
 
 **[Quant Pricer](https://github.com/MateoBodon/quant-pricer-cpp)** prices options in C++ and exposes the same routines in Python. The simulator used to apply a control variate only to paths that survived a barrier. For one [knock-out call](https://github.com/MateoBodon/quant-pricer-cpp/blob/main/docs/Validation.md#knock-out-calls-and-the-stock-control), that adjustment turned the payoff into a put. On the same paths, removing it raised the estimate from a penny to **&#36;4.03**, within one standard error of the **&#36;4.10** analytic price.
 
-In a [test with European Central Bank exchange rates](guides/euro/README.md), the euro’s daily loss against the dollar exceeded the model’s 99% threshold on 29 of 1,023 days. The closest call came on July 6, 2022. Including that day in its own forecast would have hidden the breach.
+In a [study of euro losses](guides/euro/README.md) using European Central Bank rates, shortening the volatility window from 250 days to 63 reduced the number of breaches in 2024. The average gap on breach days rose from 29 to 37 basis points, enough to make the forecast worse. The reverse happened in 2023.
 
 **[Microalpha](https://github.com/MateoBodon/microalpha)** is a Python backtesting engine. In a [U.S. equity backtest](https://mateobodon.com/work/microalpha) from January 2017 through September 2025, two portfolios targeted 10% annual volatility. One kept 62.5% in stocks, based on volatility from 2010 through 2016. The other adjusted its position each day using the previous 21 sessions.
 
