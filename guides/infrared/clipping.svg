@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="436" height="451" viewBox="0 0 436 451" role="img" aria-labelledby="chart-title" aria-describedby="values">
+<title id="chart-title">Surface reflectance and the vegetation index before and after clipping</title>
+<desc id="values">Pixel A. Red 54.64%, near infrared 50.09%, NDVI −0.043. Pixel B. Red 70.44%, near infrared 74.28%, NDVI +0.027. Both pixels after clipping. Red 30.00%, near infrared 50.00%, NDVI +0.250. Contains modified Copernicus Sentinel data 2020.</desc>
+<metadata>Analysis and chart by Codex.</metadata>
+<rect width="436" height="451" fill="#fff"/>
+<rect x="0" y="266" width="436" height="112" rx="6" fill="#eef4f3"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#122f3c" font-size="21">
+<text x="12" y="26" fill="#415964">Surface reflectance</text>
+<text x="424" y="26" text-anchor="end" fill="#415964">NDVI</text>
+<path d="M12 39H424" stroke="#b5c6ca"/>
+<text x="12" y="65" font-weight="bold">Pixel A</text>
+<text x="424" y="65" text-anchor="end" font-weight="bold">−0.043</text>
+<text x="12" y="97">Red</text>
+<rect x="97" y="81" width="163.92" height="17" fill="#b74829"/>
+<text x="424" y="97" text-anchor="end">54.64%</text>
+<text x="12" y="129">Near IR</text>
+<rect x="97" y="113" width="150.27" height="17" fill="#026584"/>
+<text x="424" y="129" text-anchor="end">50.09%</text>
+<path d="M12 153H424" stroke="#b5c6ca"/>
+<text x="12" y="179" font-weight="bold">Pixel B</text>
+<text x="424" y="179" text-anchor="end" font-weight="bold">+0.027</text>
+<text x="12" y="211">Red</text>
+<rect x="97" y="195" width="211.32" height="17" fill="#b74829"/>
+<text x="424" y="211" text-anchor="end">70.44%</text>
+<text x="12" y="243">Near IR</text>
+<rect x="97" y="227" width="222.84" height="17" fill="#026584"/>
+<text x="424" y="243" text-anchor="end">74.28%</text>
+<text x="12" y="293" font-weight="bold">Both pixels after clipping</text>
+<text x="424" y="293" text-anchor="end" font-weight="bold">+0.250</text>
+<text x="12" y="325">Red</text>
+<rect x="97" y="309" width="90.00" height="17" fill="#b74829"/>
+<text x="424" y="325" text-anchor="end">30.00%</text>
+<text x="12" y="357">Near IR</text>
+<rect x="97" y="341" width="150.00" height="17" fill="#026584"/>
+<text x="424" y="357" text-anchor="end">50.00%</text>
+<text x="12" y="404" font-size="19" fill="#415964">Sentinel-2 · 2020-06-15 · E11, window 1</text>
+<text x="12" y="434" font-size="17" fill="#415964">Contains modified Copernicus Sentinel data 2020.</text>
+</g>
+</svg>

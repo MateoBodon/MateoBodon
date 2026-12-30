@@ -32,6 +32,8 @@ I coauthored a [Tearline study of three copper and cobalt mines](https://www.nga
 
 The [mine’s production figures](guides/kisanfu/README.md) show that daily cobalt output rose in the last quarter of 2024. Copper output grew faster, so cobalt per tonne of copper fell.
 
+In a [Sentinel-2 image](guides/infrared/clipping.md), one pixel had higher reflectance in red than in near infrared. About 32 metres away, the order reversed. The training code’s clipping rule gave both pixels identical values in all four bands.
+
 <details>
 <summary>Research notes and offline tools</summary>
 
@@ -42,7 +44,7 @@ The [mine’s production figures](guides/kisanfu/README.md) show that daily coba
 - [Covariance matrices](guides/treasury/covariance/README.md) — A change to one variance passes every check on pairs and triples of yields. Four maturities expose the error.
 - [Early exercise](guides/exercise/README.md) — Hold the forward price and discount factor fixed in a two-step tree. A European model can match three American puts to within a cent each. Adding the $145.45 strike forces an error above 81.8 cents.
 - [Wheat and drought](guides/wheat/README.md) — The gap in drought exposure between wheat classes nearly disappears when both get the same county weights.
-- [Near-infrared imagery](guides/infrared/README.md) — Color improved on an infrared-only network in five of 24 regions.
+- [Infrared reconstruction](guides/infrared/README.md) — Adding color reduced error in five of 24 test regions.
 
 [Rebuild the drawdown chart](guides/drawdowns.py) with an authorized copy of the [Microalpha report](https://mateobodon.github.io/microalpha/reproducibility/). The study attributes the market and cash returns to the Kenneth R. French Data Library.
 
@@ -53,6 +55,8 @@ For offline use, download the [learning grid](guides/convergence.html) or the [r
 <details>
 <summary>Contributions</summary>
 
-I reviewed and approved every result in [version 1.0.3-dev.2 of the reproduction](https://github.com/MateoBodon/learning-from-prices-reproduction/tree/9cc1f676775f146569219a4ef8f382282cefc03a). I worked on four-band imagery at Yale and contributed to a team wheat outlook. The infrared and crop comparisons here are separate projects. Codex corrected the barrier, hedge and learning calculations, derived the stopping rule and the put bounds and checked the backtest estimates. It also ran the public-data studies and prepared the charts, research notes and offline tools.
+I reviewed and approved every result in [version 1.0.3-dev.2 of the reproduction](https://github.com/MateoBodon/learning-from-prices-reproduction/tree/9cc1f676775f146569219a4ef8f382282cefc03a). I worked on four-band imagery at Yale and contributed to a team wheat outlook. The satellite and crop calculations here use separate public data. Codex corrected the barrier, hedge and learning calculations, derived the stopping rule and the put bounds and checked the backtest estimates. It also ran the public-data studies and prepared the charts, research notes and offline tools.
+
+Contains modified Copernicus Sentinel data 2020.
 
 </details>

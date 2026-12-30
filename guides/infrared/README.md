@@ -32,7 +32,11 @@ Subtract each alternative’s error from four-band error within a region. Negati
 
 </details>
 
-The [spectral comparison](interpretation.md#when-two-errors-cancel) shows how an error in red can offset an error in infrared in a vegetation index. A separate [pixel comparison](pairs.md) finds two pixels with identical recorded color and an infrared difference of 0.2548 reflectance.
+## Color and surface reflectance
+
+Two [pixels with identical visible color](pairs.md) differed by 25.48 percentage points in near-infrared reflectance. Neighboring pixels can supply information that a single color measurement misses.
+
+Even with all four bands, the choice of scale matters. A [separate check](clipping.md) shows how clipping the measurements in a four-band adaptation of DiT-SR can reverse the sign of a vegetation index. In the reconstruction study above, [errors in red and infrared](interpretation.md#when-two-errors-cancel) sometimes offset each other in the same index.
 
 [Sampling and results](interpretation.md) · [Original protocol](PROTOCOL.md) · [Validation scores](reference/validation.csv) · [Regional measurements](reference/regional-measures.csv) · [Site register](reference/regions.csv)
 
@@ -40,7 +44,7 @@ The [spectral comparison](interpretation.md#when-two-errors-cancel) shows how an
 
 You can check the model choice, paired differences and uncertainty from the saved tables without downloading an image. Start in `guides/infrared` with Python 3.12 and a POSIX shell. Leave assertions enabled.
 
-1. Check the files with `python3.12 -B verify_source.py`. It verifies 149 digests against the [source manifest](SHA256SUMS).
+1. Check the files with `python3.12 -B verify_source.py`. It compares each file with the [source manifest](SHA256SUMS).
 2. Create an environment with `python3.12 -m venv .venv` and activate it with `. .venv/bin/activate`. Install the only dependency for this check with `python -m pip install --only-binary=:all: numpy==2.5.5`.
 3. Run `python -B check_tables.py`. The script selects the comparator and model settings on ten validation regions before it evaluates the 24 test regions.
 
