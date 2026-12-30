@@ -24,7 +24,7 @@ The [offline guide](guides/convergence.html) compares every update with the twel
 
 ## Satellite imagery and mine production
 
-I coauthored a Tearline study of three copper and cobalt mines in the Democratic Republic of the Congo. At Kisanfu, our team identified six new tanks that separate solids from liquid during processing.
+I coauthored a [Tearline study of three copper and cobalt mines](https://www.nga.mil/assets/files/2025_Tearline_Yearbook_web.pdf#page=39) in the Democratic Republic of the Congo. At Kisanfu, our team identified six new tanks that separate solids from liquid during processing.
 
 A separate [comparison of the mine’s reported output](guides/kisanfu/README.md) shows how daily cobalt production rose in the last quarter of 2024 while cobalt per tonne of copper fell.
 

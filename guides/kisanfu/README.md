@@ -6,7 +6,7 @@ Kisanfu produced an average of 240 tonnes of cobalt a day in the last quarter of
 
 ## From satellite images to production figures
 
-A Yale team studied three copper and cobalt mines in the Democratic Republic of the Congo for [Tearline](https://www.tearline.mil/public_page/democratic-republic-of-congo-expansion-of-chinese-owned-cobalt-and-copper-mines-in-the-lualaba-province). Comparing satellite images from 2023 and 2025, the team identified six new circular thickeners at Kisanfu. These tanks separate solids from liquid. The images show where the plant expanded. They cannot tell us how much metal it produced or when each tank entered service.
+A Yale team studied three copper and cobalt mines in the Democratic Republic of the Congo for [Tearline](https://www.nga.mil/assets/files/2025_Tearline_Yearbook_web.pdf#page=39). In [Figure 17 on page 45](https://www.nga.mil/assets/files/2025_Tearline_Yearbook_web.pdf#page=45), satellite images from 2023 and 2025 show six new circular thickeners at Kisanfu. These tanks separate solids from liquid. The images show where the plant expanded. They cannot tell us how much metal it produced or when each tank entered service.
 
 For production, the source is [Kisanfu Mining’s fourth-quarter bulletin](https://en.cmoc.com/uploadfile/2025/0416/20250416051529498.pdf). The first paragraph gives approximate tonnages for the quarter and the whole year. Copper refers to copper cathodes. The cobalt figure counts only the metal contained in cobalt hydroxide.
 
