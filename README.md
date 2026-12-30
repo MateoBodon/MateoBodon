@@ -10,13 +10,15 @@ I study applied mathematics at Yale and maintain two libraries for pricing optio
 
 ## Portfolio risk
 
-**[Microalpha](https://github.com/MateoBodon/microalpha)** is a Python backtesting engine. In a [US stock backtest](https://mateobodon.com/work/microalpha), two portfolios aimed for 10% annual volatility. One kept 62.5% in stocks based on volatility from 2010 through 2016. The other adjusted its exposure each day using the previous 21 trading sessions.
+**[Microalpha](https://github.com/MateoBodon/microalpha)** is a Python backtesting engine. In a [U.S. stock backtest](https://mateobodon.com/work/microalpha), two portfolios aimed for 10% annual volatility. One kept 62.5% in stocks based on volatility from 2010 through 2016. The other adjusted its exposure each day using the previous 21 trading sessions.
 
-From January 2017 through September 2025, the daily rule’s worst drawdown was **15.3%**, compared with **22.4%** for the fixed mix. In December 2018 the fixed mix held up better. Each bar shows the deepest decline that month from the portfolio’s running high.
+The daily rule reached its worst drawdown on December 24, 2018, when it was **15.3%** below its peak. The fixed mix was down 13.0% that day. Its worst drawdown came on March 23, 2020, at **22.4%**. Each bar shows the deepest decline that month from the portfolio’s running high.
 
 [![Each bar shows the deepest drawdown that month. The daily rule was 15.3% below its peak on December 24, 2018. The fixed mix was 22.4% below its peak on March 23, 2020.](guides/drawdowns.svg)](https://mateobodon.com/work/microalpha)
 
-The daily rule held 44% in stocks on December 24, 2018 and just 12% on March 23, 2020. Only the daily rule paid modeled trading costs. Its advantage in risk-adjusted returns remains uncertain.
+From January 2017 through September 2025, the daily rule earned more even though it was the only portfolio charged for trading. Charging both portfolios to rebalance barely changed the gap.
+
+[Starting in 2018](https://mateobodon.github.io/microalpha/timing/) reversed the return ranking. Through September 2025 the fixed mix earned **10.37% a year** against **9.82%** for the daily rule. The daily rule still had the smaller drawdown.
 
 ## Learning from Prices
 
@@ -35,7 +37,7 @@ I also worked on four-band satellite imagery at Yale. In a separate [test on pub
 <details>
 <summary>Research notes and downloads</summary>
 
-- **Options** · [A call priced like a put](https://mateobodon.com/work/quant-pricer), [delta at zero volatility](https://mateobodon.github.io/quant-pricer-cpp/docs/images/zero-volatility.html), [implied volatility from a rounded quote](https://mateobodon.github.io/quant-pricer-cpp/docs/images/implied-volatility.html) and [the value of early exercise](guides/exercise/README.md).
+- **Options** · [A call priced like a put](https://mateobodon.com/work/quant-pricer), [delta at zero volatility](https://mateobodon.github.io/quant-pricer-cpp/docs/images/zero-volatility.html), [implied volatility from a rounded quote](https://mateobodon.github.io/quant-pricer-cpp/docs/images/implied-volatility.html), [an independent price for an Asian call](https://mateobodon.github.io/quant-pricer-cpp/md_docs_2Asian.html) and [the value of early exercise](guides/exercise/README.md).
 - **Market risk** · [Forecasts of euro losses](guides/euro/README.md). With a shorter volatility window, losses exceeded the 99% threshold less often in 2024. The average overshoot rose from 29 to 37 basis points.
 - **Treasury yields** · [Two measures of inversion](guides/treasury/README.md), [moving a cutoff by one basis point](guides/treasury/cutoffs/README.md) and [a covariance error that only appears across four maturities](guides/treasury/covariance/README.md).
 - **Wheat and drought** · The gap in drought exposure between two wheat classes nearly disappears when [each uses the same county weights](guides/wheat/README.md).
@@ -51,7 +53,9 @@ For offline use, download the [learning grid](guides/convergence.html) or the [r
 <details>
 <summary>Contributions</summary>
 
-I reviewed and approved every result in [version 1.0.3-dev.2 of the reproduction](https://github.com/MateoBodon/learning-from-prices-reproduction/tree/9cc1f676775f146569219a4ef8f382282cefc03a). I worked on four-band imagery at Yale and contributed to a team wheat outlook. The satellite and crop calculations here use separate public data. Codex corrected the barrier, hedge and learning calculations, derived the stopping rule and the put bounds and checked the backtest estimates. It also ran the public-data studies and prepared the charts, research notes and offline tools.
+I reviewed and approved every result in [version 1.0.3-dev.2 of the reproduction](https://github.com/MateoBodon/learning-from-prices-reproduction/tree/9cc1f676775f146569219a4ef8f382282cefc03a). I worked on four-band imagery at Yale and contributed to a team wheat outlook. The satellite and crop calculations here use separate public data.
+
+Codex corrected the option pricing, hedging and learning calculations and derived the stopping rule and the put bounds. It tested how the backtest changed with trading costs, execution dates and the starting year. It also ran the public-data studies and prepared the charts, research notes and offline tools.
 
 Contains modified Copernicus Sentinel data 2020.
 

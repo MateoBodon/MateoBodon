@@ -66,19 +66,104 @@ details p{max-width:86ch}
 .change{font-size:1.8rem}
 }
 @media(max-width:375px){.change{font-size:1.6rem}.metrics{padding:14px 12px}.metrics .bar{gap:5px}.metrics small{font-size:.82rem}}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.timing{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(25px,5vw,70px);align-items:start}
+.unit,.pair,.zero-label{color:var(--muted);font-size:.93rem}
+.timing .unit{margin:-4px 0 17px;max-width:50ch}
+.times{margin-bottom:18px}
+.times button{white-space:normal;line-height:1.22;font-size:.97rem;padding-inline:6px;min-height:46px}
+.when{margin:20px 0 8px}
+.times:not([hidden])+#periods .when{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.zero-label,.figline,.pair{display:flex;justify-content:space-between;gap:5px;align-items:baseline}
+.zero-label{position:relative;font-size:.84rem;margin-bottom:4px}
+.zero-label b{position:absolute;left:50%;transform:translateX(-50%);font-weight:500}
+.cohort{padding:9px 0 13px}
+.figline b{font-weight:600;font-size:1rem}
+.figline strong{font:400 1.65rem/1 Georgia,serif}
+.positive strong{color:var(--blue)}.negative strong{color:var(--rust)}
+.baseline{height:11px;position:relative;margin:9px 0 6px;background:var(--tint)}
+.baseline:before{content:"";position:absolute;left:50%;width:1px;top:-4px;bottom:-4px;background:var(--muted);z-index:1}
+.baseline span{position:absolute;top:0;bottom:0}
+.positive .baseline span{left:50%;background:var(--blue)}
+.negative .baseline span{right:50%;background:var(--rust)}
+.loss{padding:12px 0 0;border-top:1px solid var(--line);margin-top:4px}
+.assumptions{margin:18px 0 0}
+.context p{max-width:57ch}
+.context h2{margin-bottom:15px}
+@media(max-width:850px){.timing{grid-template-columns:minmax(0,1fr);gap:23px}.context p{max-width:78ch}.context h2{margin-bottom:10px}}
+@media(max-width:425px){.times button{font-size:.86rem;padding-inline:3px}.pair{font-size:.85rem}.zero-label{font-size:.79rem}.timing .unit{font-size:.9rem}}
+@media(max-width:350px){.pair{font-size:.79rem}.times button{font-size:.84rem}}
+@media print{.switch{display:none!important}#periods [hidden]{display:block!important}.when,.times:not([hidden])+#periods .when{position:static;clip-path:none;width:auto;height:auto}.timing,.summary .split{grid-template-columns:100%}.result-set,figure,table{break-inside:avoid}.baseline{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head>
 <body>
 <header><b>Microalpha</b><a href="https://mateobodon.com/work/microalpha">U.S. equity backtest</a></header>
 <main>
-<h1>Volatility targeting in U.S. equities</h1>
-<p class="intro">Cutting exposure as volatility rose reduced the worst loss from a peak. A <strong>fixed mix of stocks and cash</strong> also absorbed much of the market’s decline without trying to time it.</p>
-<noscript><style>.tools{display:none}noscript p{margin:14px 0}</style><p>From January 2017 through September 2025, annualized returns were 11.77% for the rule, 10.67% for the fixed mix and 15.14% for the market. The deepest losses from a peak were 15.31%, 22.38% and 34.22% respectively.</p><p>The backtest uses market and cash returns from the Kenneth R. French Data Library. Only the rule paid modeled trading costs. All three paired intervals for the excess Sharpe difference include zero. Enable JavaScript to explore the comparisons.</p></noscript>
-<div class="tools">
+<h1>Volatility targeting in U.S. stocks</h1>
+<p class="intro">A portfolio that cut its stock holdings as volatility rose had a smaller worst drawdown than a fixed mix of stocks and cash. It earned more when the portfolios started in 2017 and less when they <strong>started a year later</strong>.</p>
+<section class="timing" aria-labelledby="timing-title">
+<div class="comparison">
+<h2 id="timing-title">Daily rule minus fixed mix</h2>
+<p class="unit">Annual return gap in percentage points through September 30, 2025. Gaps use unrounded returns.</p>
+<div class="switch times" id="trade" role="group" aria-label="When to trade on the signal" hidden>
+<button type="button" id="same" aria-controls="results-same" aria-pressed="true">At the signal close</button>
+<button type="button" id="later" aria-controls="results-later" aria-pressed="false">One close later</button>
+</div>
+<div id="periods" aria-live="polite" aria-atomic="true">
+<div id="results-same" class="result-set">
+<h3 class="when">Trade at the signal close</h3>
+<div class="zero-label" aria-hidden="true"><span>Fixed mix ahead</span><b>0</b><span>Daily rule ahead</span></div>
+<div class="cohort positive">
+<div class="figline"><b>From January 4, 2017</b><strong>+1.04<span class="sr"> percentage points</span></strong></div>
+<div class="baseline" aria-hidden="true"><span style="width:41.74620%"></span></div>
+<p class="pair"><span>Daily rule 11.65%</span><span>Fixed mix 10.60%</span></p>
+</div>
+<div class="cohort negative">
+<div class="figline"><b>From January 2, 2018</b><strong>−0.55<span class="sr"> percentage points</span></strong></div>
+<div class="baseline" aria-hidden="true"><span style="width:22.16072%"></span></div>
+<p class="pair"><span>Daily rule 9.82%</span><span>Fixed mix 10.37%</span></p>
+</div>
+<p class="loss">With either start date, the daily rule lost <strong>15.31%</strong> in its worst drawdown. The fixed mix lost <strong>22.38%</strong>.</p>
+</div>
+<div id="results-later" class="result-set">
+<h3 class="when">Trade at the next close</h3>
+<div class="zero-label" aria-hidden="true"><span>Fixed mix ahead</span><b>0</b><span>Daily rule ahead</span></div>
+<div class="cohort positive">
+<div class="figline"><b>From January 4, 2017</b><strong>+0.53<span class="sr"> percentage points</span></strong></div>
+<div class="baseline" aria-hidden="true"><span style="width:21.39822%"></span></div>
+<p class="pair"><span>Daily rule 11.14%</span><span>Fixed mix 10.60%</span></p>
+</div>
+<div class="cohort negative">
+<div class="figline"><b>From January 2, 2018</b><strong>−1.11<span class="sr"> percentage points</span></strong></div>
+<div class="baseline" aria-hidden="true"><span style="width:44.37151%"></span></div>
+<p class="pair"><span>Daily rule 9.26%</span><span>Fixed mix 10.37%</span></p>
+</div>
+<p class="loss">With either start date, the daily rule lost <strong>16.47%</strong> in its worst drawdown. The fixed mix lost <strong>22.38%</strong>.</p>
+</div>
+</div>
+</div>
+<div class="context">
+<h2>Borrowing in a quiet market</h2>
+<p>The fixed mix kept 62.5% of its capital in stocks. The daily rule used the last 21 trading days to decide how much stock to hold. A quieter market meant a larger position.</p>
+<p>Trading at the close that set the target, the rule held more than its capital in stocks on 246 of the 250 sessions from January 4 through the end of 2017. It held an average of $1.36 in stocks per dollar of capital and borrowed the difference at the cash rate.</p>
+<p>The rule gained 26.74% over that period. Waiting one close gave 26.66%. Without borrowing, the original schedule earned 20.30%. The fixed mix gained 12.33%.</p>
+<p>The <a href="https://mateobodon.github.io/microalpha/timing/">yearly returns</a> prompted the 2018 comparison. Both portfolios started again in cash. The rule still used the previous 21 sessions to set its first position.</p>
+</div>
+</section>
+<details class="assumptions">
+<summary>Trading dates, costs and uncertainty</summary>
+<p>The dates mark the first return in each backtest. Each portfolio bought its first shares at the preceding close. All portfolios paid to enter and to restore their target weights as prices moved.</p>
+<p>Suppose Monday’s closing price changes the target. Trading at that same close gives the portfolio the new weight for Tuesday’s return. If the closing price arrives too late, the earliest trade in this comparison is at Tuesday’s close. The change then affects Wednesday’s return. Waiting that extra session cuts the lead for the 2017 start from 1.04 percentage points a year to 0.53.</p>
+<p>The 2017 comparison uses 2,197 sessions. The 2018 comparison uses 1,947. The later start tests how much the first year mattered in the same historical sample.</p>
+<p>For the 2017 start, the paired 95% interval for the annual return gap runs from −3.28 to +5.30 percentage points at the signal close, and from −3.96 to +4.96 with a delay. Both calculations resample matching blocks of returns averaging 15 trading days.</p>
+</details>
+<noscript><p class="fine">In the original July 2026 report, only the daily rule paid to trade. From January 3, 2017 through September 30, 2025, it earned 11.77% a year, the fixed mix earned 10.67% and the market earned 15.14%. The paired intervals for the difference in Sharpe ratios all included zero.</p></noscript>
+<div class="tools" hidden>
 <section class="summary" aria-labelledby="period">
 <div class="split">
 <div>
-<h2 id="period">January 2017 to September 2025</h2>
-<p class="fine">The fixed mix held about 62.5% in U.S. stocks and the rest in cash. The mix and the rule both targeted 10% annual volatility. Only the rule paid modeled trading costs.</p>
+<h2 id="period">The original backtest</h2>
+<p class="fine">The July 2026 report starts one session earlier, on January 3, 2017. It charges only the daily rule for trading. Charging both portfolios to rebalance over the same dates left the rule at 11.77% a year and reduced the fixed mix’s return from 10.67% to 10.66%.</p>
 <table aria-label="Annualized return and volatility, and largest decline from a peak">
 <thead><tr><th scope="col">Measure</th><th scope="col">Rule</th><th scope="col">Market</th><th scope="col">Fixed</th></tr></thead><tbody id="values"></tbody></table>
 </div>
@@ -93,14 +178,14 @@ details p{max-width:86ch}
 </div>
 </div>
 <details><summary>Portfolio weights, costs and drawdowns</summary>
-<p>The rule divides its 10% volatility target by the annualized volatility of daily market returns above cash over the last 21 sessions. Exposure cannot exceed 150% of capital. Each change takes effect the following session. The fixed mix uses the same target with volatility estimated over 2010–16 and rebalances to that weight every day.</p>
-<p>The backtest uses historical U.S. market and cash factors from the Kenneth R. French Data Library. The model charges the rule for changes in target weights, ignores drift, finances leverage at the cash rate and lets both benchmarks trade for free.</p>
+<p>Both portfolios targeted 10% annual volatility. The daily rule divided 10% by the annualized volatility of the last 21 market returns above cash. It could hold up to $1.50 in stocks per dollar of capital. The fixed mix used market volatility from 2010 through 2016 to set a constant target.</p>
+<p>The report attributes the U.S. market and cash returns to the Kenneth R. French Data Library. Its cost calculation charged for changes in target weights and ignored shifts in portfolio weights as prices moved. The fixed mix had a constant target and paid nothing to restore it. Borrowing cost the same rate as cash earned.</p>
 <p>Return and volatility are annualized using 252 sessions per year. The drawdown starts at each portfolio’s own high and measures the largest decline from there, including initial wealth as a possible peak. Each gap is the rule’s result minus the selected benchmark’s, in percentage points (pp). A positive drawdown gap means a smaller loss.</p>
 </details>
 </section>
-<section class="split">
+<section class="split" aria-label="Risk-adjusted returns in the original backtest">
 <div class="ratios">
-<h2>Accounting for cash</h2>
+<h2>Interest on cash</h2>
 <div class="switch" role="group" aria-label="Returns used to calculate each ratio"><button id="excess" aria-pressed="true">Above cash</button><button id="gross" aria-pressed="false">Total returns</button></div>
 <table aria-label="Annualized return-to-risk ratios"><thead><tr><th scope="col" id="measure">Returns</th><th scope="col">Rule</th><th scope="col">Market</th><th scope="col">Fixed</th></tr></thead><tbody id="ratios"></tbody></table>
 <p id="lesson" aria-live="polite"></p>
@@ -110,20 +195,20 @@ details p{max-width:86ch}
 </details>
 </div>
 <figure class="chart">
-<h2>Uncertainty in the Sharpe gap</h2>
+<h2>The Sharpe gap</h2>
 <p>The difference in Sharpe ratios was <strong id="delta"></strong> against either benchmark. All three paired 95% intervals include zero.</p>
 <svg id="band" role="img" aria-label="Paired intervals for the Sharpe ratio difference using returns above cash"></svg>
 <figcaption class="fine">Each row uses a different average block length in trading sessions. The dot marks the observed difference after subtracting cash returns.</figcaption>
 </figure>
 </section>
 <details>
-<summary>Resampling and the four-lookback test</summary>
+<summary>Resampling and the choice of lookback period</summary>
 <p>The paired intervals resample the realized paths together in 1,024 stationary bootstrap draws at each block length. These percentile intervals assume stationarity and treat the strategy as fixed. They use the same 2,198 sessions, without a fresh holdout.</p>
 <p>A separate test asks whether any of four lookback periods raised the mean return over the fixed allocation. It uses 1,999 draws and gives an adjusted <i>p</i>-value of 0.4665. This history leaves a timing advantage uncertain.</p>
 </details>
 </div>
 </main>
-<footer><a href="https://github.com/MateoBodon/microalpha/blob/89a31f7ce2705893d5be9ab5c5fa48c9eb417af5/docs/assets/market_case/metrics.json">Original estimates</a><a href="https://github.com/MateoBodon/microalpha/blob/89a31f7ce2705893d5be9ab5c5fa48c9eb417af5/src/microalpha/market_replay.py">Recalculation</a><span>Codex checked the estimates and built this guide.</span></footer>
+<footer><a href="https://github.com/MateoBodon/microalpha/blob/fadd737c8f36728d8f085686cf5061a2e6a6f46b/docs/assets/market_case/metrics.json">Original estimates</a><a href="https://github.com/MateoBodon/microalpha/blob/fadd737c8f36728d8f085686cf5061a2e6a6f46b/src/microalpha/rebalance.py">Trading costs and dates</a><a href="https://mateobodon.github.io/microalpha/reproducibility/">Reproduction guide</a><span>Codex checked the original estimates, compared the trading schedules and built this guide.</span></footer>
 <script id="metrics" type="application/json">{
   "strategy_net": {
     "annualized_return": 0.117729,
@@ -185,7 +270,7 @@ details p{max-width:86ch}
 const get=k=>document.getElementById(k), data=JSON.parse(get('metrics').textContent);
 const keys=['strategy_net','market','static_risk_matched'];
 const pct=n=>(100*n).toFixed(2).replace('-','−')+'%', sign=(n,d=3)=>(n>0?'+':'')+n.toFixed(d).replace('-','−');
-let index=2, excess=true;
+let index=2, excess=true, wait=false;
 const fields=[['Return','annualized_return'],['Volatility','annualized_volatility'],['Drawdown','drawdown_from_initial_capital']];
 function toggle(k,s){get(k).setAttribute('aria-pressed',String(s))}
 function row(h,cells){return '<tr><th scope="row">'+h+'</th>'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>'}
@@ -224,21 +309,34 @@ function gap(){
  s.innerHTML=svg;s.setAttribute('aria-label','Sharpe gap '+sign(delta)+'. Paired 95% intervals by average block length. '+labels.join('. ')+'.');
 }
 // Keep both choices with this visit, even when Back has to reopen the file.
+function schedule(){
+ get('trade').hidden=false;
+ for(const id of ['same','later']){
+  const show=wait===(id==='later');
+  toggle(id,show);
+  get('results-'+id).hidden=!show;
+ }
+}
+for(const id of ['same','later']){
+ get(id).onclick=()=>{wait=id==='later';schedule();remember()};
+}
 function remember(){
- try{history.replaceState({risk:{index,excess}},'')}catch{/* History may be disabled. */}
+ try{history.replaceState({...history.state,risk:{index,excess,wait}},'')}catch{/* History may be disabled. */}
 }
 function restore(){
  const s=history.state?.risk;
  if(s&&(s.index===1||s.index===2)&&typeof s.excess==='boolean'){
-  index=s.index;excess=s.excess;
+  index=s.index;excess=s.excess;wait=s.wait===true;
  }
- panel();ratio();gap();
+ document.querySelector('.tools').hidden=false;
+ panel();ratio();gap();schedule();
 }
 get('gross').onclick=()=>{excess=false;ratio();remember()};
 get('excess').onclick=()=>{excess=true;ratio();remember()};
 get('market').onclick=()=>{index=1;panel();remember()};
 get('static').onclick=()=>{index=2;panel();remember()};
 addEventListener('resize',gap);
+addEventListener('pageshow',restore);
 addEventListener('popstate',restore);
 restore();
 </script></body></html>
