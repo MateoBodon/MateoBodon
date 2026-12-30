@@ -1,10 +1,12 @@
 # Near-infrared reconstruction from Sentinel-2
 
-A network that used visible color and near-infrared beat bicubic interpolation in all 24 test regions. So did a network that saw infrared alone. **Adding red, green and blue reduced near-infrared error in five regions and raised it in nineteen.** Mean error rose by 0.35%, with a paired 95% interval for the difference that includes zero.
+The infrared-only model had lower reconstruction error than the four-band model in **19 of 24 test regions**. Mean error was 0.35% higher with four bands, though the 95% interval for the difference includes zero. Both models beat bicubic interpolation in every region.
 
-The experiment starts with measured Sentinel-2 reflectance on a 10 m grid. Blurring each band and averaging four-by-four blocks simulates a coarser 40 m observation. Each network tries to recover the original near-infrared readings at 10 m. Those measurements give us a reference for scoring. The design cannot assess detail finer than 10 m.
+The experiment starts with Sentinel-2 measurements on a 10 m grid. Blurring each band and averaging four-by-four blocks simulates a 40 m observation. One model sees only the coarser near-infrared band. The other also sees red, green and blue at the same resolution. Both try to recover the original 10 m near-infrared measurements. This test cannot assess detail finer than 10 m.
 
-![Four-band minus infrared-only error across 24 regions. E08 showed the largest reduction in error, D07 the largest increase. The bars are sorted by the difference.](regions.svg)
+Bars to the left of zero favor four bands. In region E08, root mean squared error (RMSE) fell from 17,270 millionths of surface reflectance with infrared alone to 16,711 with four bands. That drop of 559 exceeded the other four decreases combined.
+
+![Regional differences in RMSE, from the largest decrease in E08 (−559) to the largest increase in D07 (+452), in millionths of reflectance. Five differences are negative and nineteen are positive.](regions.svg)
 
 ## Isolating the contribution of color
 
@@ -17,7 +19,7 @@ The infrared-only network had slightly more parameters. For a closer comparison,
 | Four bands | 17,310 |
 | Bicubic | 18,774 |
 
-Scores are in **millionths of surface reflectance**. Each region contributes one root mean squared error (RMSE), regardless of how many image windows it supplies. The comparison averages these regional scores.
+The table and chart use **millionths of surface reflectance**. Each region has equal weight, regardless of how many image windows it supplies. The chart orders regions by the difference before rounding.
 
 <details>
 <summary>Paired differences and 95% intervals</summary>
@@ -36,68 +38,53 @@ The [spectral comparison](interpretation.md#when-two-errors-cancel) shows how an
 
 ## Check the published scores
 
-The quickest check needs the saved tables and NumPy. It reselects the comparator and model settings on ten validation regions, then recalculates the paired intervals. The 24 test regions enter only after model selection.
+You can check the model choice, paired differences and uncertainty from the saved tables without downloading an image. Start in `guides/infrared` with Python 3.12 and a POSIX shell. Leave assertions enabled.
 
-Use Python 3.12 without optimization because the tests rely on assertions. In a POSIX shell, start in `guides/infrared` at the revision you want to check.
+1. Check the files with `python3.12 -B verify_source.py`. It verifies 149 digests against the [source manifest](SHA256SUMS).
+2. Create an environment with `python3.12 -m venv .venv` and activate it with `. .venv/bin/activate`. Install the only dependency for this check with `python -m pip install --only-binary=:all: numpy==2.5.5`.
+3. Run `python -B check_tables.py`. The script selects the comparator and model settings on ten validation regions before it evaluates the 24 test regions.
 
-```sh
-python3.12 -B verify_source.py
-python3.12 -m venv .venv
-. .venv/bin/activate
-python -m pip install --only-binary=:all: numpy==2.5.5
-python -B check_tables.py
-```
+Expect a mean difference of **+0.00006092** in reflectance and a paired 95% interval from **−0.00001171 to +0.00012415**. In the chart’s units, that is about +61 millionths, with an interval from −12 to +124. The spectral safeguard passed. The comparison missed the planned thresholds for improving on infrared alone, attributing a gain to color and retaining it across blur settings.
 
-No images or network access are needed after installing NumPy. Expect a mean difference of **+0.00006092** against infrared alone and an interval from **−0.00001171 to +0.00012415**. The spectral safeguard passed. The experiment missed the planned thresholds for improving on infrared alone, attributing a gain to color and retaining that gain across blur settings. It therefore gave no basis to recommend adding color.
+To redraw the chart from the [saved comparison](reference/decision.json), run `python -B figure.py --out check.svg`. The command `cmp check.svg regions.svg` should print nothing. The chart needs only the Python standard library.
 
 ## Reconstruct one region
 
-A single-region check runs the saved models on the original observations without a GPU or training software. In the same environment, request region A03.
+You can run the saved models on one of the 24 test regions without training software or a GPU. In the same environment, install the coordinate library with `python -m pip install --only-binary=:all: pyproj==3.8.0` and run `python -B -m unittest test_replay`.
 
-```sh
-python -m pip install --only-binary=:all: pyproj==3.8.0
-python -B -m unittest test_replay
-OPEN_COG_ACCESS=1 python -B sample.py A03
-```
+Run `OPEN_COG_ACCESS=1 python -B sample.py A03` to read about 5.6 MB of public image data. The script checks the four bands against the original register and runs the four convolutional layers in NumPy. Omit `OPEN_COG_ACCESS=1` to reuse a local cache.
 
-The script requests about 5.6 MB of public image data for A03, checks the four bands against the original register and runs all four convolutional layers in NumPy. It accepts only the 24 test IDs. Omit `OPEN_COG_ACCESS=1` to reuse a local cache. The full rebuild below also reads the classification mask and uses a second decoder.
-
-A03 sits just below the middle of the chart’s ordering. Expect 0.00708845 for four bands and 0.00701152 for infrared alone. The script checks each score to 0.0000001 reflectance. Use E08 and D07 to inspect the largest improvement and the largest increase in error.
+For A03, expect 0.00708845 for four bands and 0.00701152 for infrared alone. The difference rounds to **+77 millionths** on the chart. The script checks each score to 0.0000001 reflectance. Substitute `E08` or `D07` to inspect the largest decrease or increase in error.
 
 ## Rebuild the experiment
 
-For a clean run, begin with a fresh copy. The reference build used macOS arm64, CPython 3.12.2 and one CPU thread. The [pinned packages](requirements.txt) document that environment. Wheels, timing and numerical results can vary elsewhere. Allocate space for the environment, a local cache, reconstructed arrays and model outputs. The selected byte ranges total about 382 MB, including TIFF headers and classification masks.
+The reference build used macOS arm64, CPython 3.12.2 and one CPU thread. Wheels, timing and numerical results can vary elsewhere. Plan space for the environment, the image cache, reconstructed arrays and the trained models. The selected byte ranges alone total about 382 MB, including TIFF headers and classification masks.
 
-```sh
-python3.12 -B verify_source.py
-python3.12 -m venv .venv
-. .venv/bin/activate
-python -m pip install --only-binary=:all: -r requirements.txt
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-export VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PROJ_NETWORK=OFF
-python -B -m unittest test_pipeline test_measure test_replay
-```
+<details>
+<summary>Environment, original scenes and training commands</summary>
 
-To check anonymous access first, run `OPEN_COG_ACCESS=1 python -B reconstruct.py --first-training-site`. The full replay uses the original scene IDs, tiles and pixel positions. It checks the header, dimensions, registration, offsets, band order, entity tags, compressed bytes and decoded values. A replacement image will fail those checks. If a scene disappears, the table check still works.
+Use a fresh copy. In a new POSIX shell, start in `guides/infrared` and stop at the first error. Keep the same environment for all stages.
 
-```sh
-set -e
-OPEN_COG_ACCESS=1 python -B reconstruct.py
-python -B audit.py
-python -B seal.py training
-python -B learn.py
-python -B seal.py validation
-python -B validate.py
-python -B inference.py
-python -B seal.py evaluation
-python -B evaluate.py --evaluate-frozen-test
-python -IB verify_measurements.py > readback.json
-python -B display.py
-```
+1. Run `python3.12 -B verify_source.py`, create the environment with `python3.12 -m venv .venv` and activate it with `. .venv/bin/activate`.
+2. Install the [full environment](requirements.txt) with `python -m pip install --only-binary=:all: -r requirements.txt`.
+3. Limit the numerical libraries to one thread. Run `export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1` followed by `export VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PROJ_NETWORK=OFF`.
+4. Run `python -B -m unittest test_pipeline test_measure test_replay`. To check anonymous access to the first training site, run `OPEN_COG_ACCESS=1 python -B reconstruct.py --first-training-site`.
 
-The three `seal.py` calls record the analysis code and input register, all 27 neural checkpoints before validation, then the selected settings and scoring code before testing. Evaluation stops if the same directory already contains test results. These checks detect accidental changes. Anyone with file access can still inspect the underlying observations.
+### Inputs
 
-Inspect `holdout/decision.json` and `readback.json`. The independent scorer checks this specific cohort and validation winner. It uses explicit matrices for blurring and interpolation and a second formula for spectral angle. It also repeats the exploratory check with measured color. The `figures` folder contains indexed-color comparisons of every test field. On the reference environment, `python -B verify_source.py --compare` additionally checks exact equality of the validation table and five holdout artifacts. A mismatch warrants investigation before interpreting differences.
+Run `OPEN_COG_ACCESS=1 python -B reconstruct.py`, then `python -B audit.py`. The full reconstruction uses the original scene IDs, tiles and pixel positions. It also reads the classification mask and checks a second decoder. The audit covers headers, dimensions, registration, offsets, band order, entity tags, compressed bytes and decoded values. A changed image can stop the rebuild. The saved tables remain usable even if a scene disappears.
+
+### Training and evaluation
+
+The order matters. Each seal records the inputs to the next stage so an accidental change is easier to identify. Anyone with file access can still inspect the observations.
+
+1. Record the code and input register with `python -B seal.py training`, then train with `python -B learn.py`.
+2. Record all 27 checkpoints with `python -B seal.py validation`. Run `python -B validate.py` to choose settings and `python -B inference.py` for predictions.
+3. Record the selected settings and scoring code with `python -B seal.py evaluation`. Score once with `python -B evaluate.py --evaluate-frozen-test`. Evaluation stops if the directory already contains test results.
+4. Run `python -IB verify_measurements.py > readback.json`. Compare `readback.json` with `holdout/decision.json`. The independent scorer checks this cohort and its validation winner using explicit matrices for blur and interpolation and a second formula for the spectral angle. It also repeats the exploratory check with measured color.
+5. Run `python -B display.py` to render the indexed-color comparisons for every test field in `figures`. In the reference environment, `python -B verify_source.py --compare` checks the validation table and five test artifacts byte for byte. Investigate differences before interpreting the results.
+
+</details>
 
 ## Data and models
 

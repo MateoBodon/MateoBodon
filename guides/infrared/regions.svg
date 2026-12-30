@@ -1,52 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="448" viewBox="0 0 600 448" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="705" viewBox="0 0 456 846"
+     role="img" aria-labelledby="title" aria-describedby="desc">
 <title id="title">Change in near-infrared error by test region</title>
-<desc id="desc">In five test regions the four-band model reduced near-infrared error. In nineteen it increased error. The 95 percent interval for the average includes zero. One unit is 0.0001 reflectance. Contains modified Copernicus Sentinel data 2020.</desc>
+<desc id="desc">Four-band RMSE minus infrared-only RMSE, in millionths of surface reflectance.
+Four bands had lower error in five regions and higher error in nineteen.
+The 95 percent interval for the mean difference includes zero.
+E08 −559, F10 −91, D01 −49, F08 −23, A04 −8, A09 +6, C03 +15, C05 +20, B04 +29, F01 +37, E02 +54, A03 +77, D06 +96, E05 +99, F06 +109, B12 +110, E12 +123, C12 +123, A11 +127, C07 +131, D11 +135, B01 +175, B07 +273, D07 +452. Contains modified Copernicus Sentinel data 2020.</desc>
 <metadata>Study and chart by Codex.</metadata>
-<path fill="#eff4fa" d="M0 0h600v448H0z"/>
+<path fill="#f4f7fa" d="M0 0h456v846H0z"/>
 <g font-family="Arial, sans-serif" fill="#132539">
-<text x="26" y="44" font-size="32" font-weight="bold">Near-infrared error by region</text>
-<text x="26" y="79" font-size="26">Four bands minus infrared alone</text>
-<text x="26" y="108" font-size="23">RMSE difference in units of 0.0001 reflectance</text>
-<path d="M56 137H573" stroke="#c1cede" stroke-width="1.25"/>
-<text x="45" y="143" text-anchor="end" font-size="22">+6</text>
-<path d="M56 191H573" stroke="#c1cede" stroke-width="1.25"/>
-<text x="45" y="197" text-anchor="end" font-size="22">+3</text>
-<path d="M56 245H573" stroke="#65758d" stroke-width="1.25"/>
-<text x="45" y="251" text-anchor="end" font-size="22">0</text>
-<path d="M56 299H573" stroke="#c1cede" stroke-width="1.25"/>
-<text x="45" y="305" text-anchor="end" font-size="22">−3</text>
-<path d="M56 353H573" stroke="#c1cede" stroke-width="1.25"/>
-<text x="45" y="359" text-anchor="end" font-size="22">−6</text>
-<rect x="58.0" y="245.00000" width="17" height="100.63322" fill="#163fc1"><title>E08 -5.591</title></rect>
-<rect x="79.5" y="245.00000" width="17" height="16.46333" fill="#163fc1"><title>F10 -0.915</title></rect>
-<rect x="101.0" y="245.00000" width="17" height="8.81264" fill="#163fc1"><title>D01 -0.490</title></rect>
-<rect x="122.5" y="245.00000" width="17" height="4.06142" fill="#163fc1"><title>F08 -0.226</title></rect>
-<rect x="144.0" y="245.00000" width="17" height="1.49530" fill="#163fc1"><title>A04 -0.083</title></rect>
-<rect x="165.5" y="243.83163" width="17" height="1.16837" fill="#a03913"><title>A09 +0.065</title></rect>
-<rect x="187.0" y="242.29969" width="17" height="2.70031" fill="#a03913"><title>C03 +0.150</title></rect>
-<rect x="208.5" y="241.46268" width="17" height="3.53732" fill="#a03913"><title>C05 +0.197</title></rect>
-<rect x="230.0" y="239.79099" width="17" height="5.20901" fill="#a03913"><title>B04 +0.289</title></rect>
-<rect x="251.5" y="238.42935" width="17" height="6.57065" fill="#a03913"><title>F01 +0.365</title></rect>
-<rect x="273.0" y="235.24473" width="17" height="9.75527" fill="#a03913"><title>E02 +0.542</title></rect>
-<rect x="294.5" y="231.15224" width="17" height="13.84776" fill="#a03913"><title>A03 +0.769</title></rect>
-<rect x="316.0" y="227.70804" width="17" height="17.29196" fill="#a03913"><title>D06 +0.961</title></rect>
-<rect x="337.5" y="227.12502" width="17" height="17.87498" fill="#a03913"><title>E05 +0.993</title></rect>
-<rect x="359.0" y="225.45942" width="17" height="19.54058" fill="#a03913"><title>F06 +1.086</title></rect>
-<rect x="380.5" y="225.11285" width="17" height="19.88715" fill="#a03913"><title>B12 +1.105</title></rect>
-<rect x="402.0" y="222.85009" width="17" height="22.14991" fill="#a03913"><title>E12 +1.231</title></rect>
-<rect x="423.5" y="222.80755" width="17" height="22.19245" fill="#a03913"><title>C12 +1.233</title></rect>
-<rect x="445.0" y="222.13858" width="17" height="22.86142" fill="#a03913"><title>A11 +1.270</title></rect>
-<rect x="466.5" y="221.44470" width="17" height="23.55530" fill="#a03913"><title>C07 +1.309</title></rect>
-<rect x="488.0" y="220.67329" width="17" height="24.32671" fill="#a03913"><title>D11 +1.351</title></rect>
-<rect x="509.5" y="213.44235" width="17" height="31.55765" fill="#a03913"><title>B01 +1.753</title></rect>
-<rect x="531.0" y="195.82604" width="17" height="49.17396" fill="#a03913"><title>B07 +2.732</title></rect>
-<rect x="552.5" y="163.57924" width="17" height="81.42076" fill="#a03913"><title>D07 +4.523</title></rect>
-<g font-size="22" font-weight="600">
-<text x="85" y="338" fill="#163fc1">E08</text>
-<path d="M303 249v11" stroke="#132539" stroke-width="1.5"/><text x="303" y="280" text-anchor="middle">A03</text>
-<text x="497" y="178" fill="#a03913">D07</text>
-</g>
-<text x="26" y="394" font-size="23" fill="#163fc1" font-weight="bold">Lower error in 5 regions</text>
-<text x="574" y="394" text-anchor="end" font-size="23" fill="#a03913" font-weight="bold">Higher error in 19</text>
-<text x="26" y="428" font-size="20">Contains modified Copernicus Sentinel data 2020.</text>
+<text x="17" y="36" font-size="29" font-weight="bold">Near-infrared RMSE</text>
+<text x="17" y="67" font-size="23">Four bands minus infrared alone</text>
+<text x="17" y="94" font-size="23">Millionths of surface reflectance</text>
+<path d="M9 168h438v26H9z" fill="#e8eff6"/>
+<path d="M9 220h438v26H9z" fill="#e8eff6"/>
+<path d="M9 272h438v26H9z" fill="#e8eff6"/>
+<path d="M9 324h438v26H9z" fill="#e8eff6"/>
+<path d="M9 376h438v26H9z" fill="#e8eff6"/>
+<path d="M9 428h438v26H9z" fill="#e8eff6"/>
+<path d="M9 480h438v26H9z" fill="#e8eff6"/>
+<path d="M9 532h438v26H9z" fill="#e8eff6"/>
+<path d="M9 584h438v26H9z" fill="#e8eff6"/>
+<path d="M9 636h438v26H9z" fill="#e8eff6"/>
+<path d="M9 688h438v26H9z" fill="#e8eff6"/>
+<path d="M9 740h438v26H9z" fill="#e8eff6"/>
+<path d="M78 142V766" stroke="#ccd7e1"/>
+<text x="78" y="130" font-size="21" fill="#445d70" text-anchor="middle">−600</text>
+<path d="M149 142V766" stroke="#ccd7e1"/>
+<path d="M220 142V766" stroke="#778b9f"/>
+<text x="220" y="130" font-size="21" fill="#445d70" text-anchor="middle">0</text>
+<path d="M291 142V766" stroke="#ccd7e1"/>
+<path d="M362 142V766" stroke="#ccd7e1"/>
+<text x="362" y="130" font-size="21" fill="#445d70" text-anchor="middle">+600</text>
+<g font-size="22"><text x="17" y="163">E08</text><rect x="87.68595" y="148" width="132.31405" height="14" fill="#163fc1"/><text x="438" y="163" text-anchor="end" fill="#163fc1" font-weight="bold">−559</text></g>
+<g font-size="22"><text x="17" y="189">F10</text><rect x="198.35377" y="174" width="21.64623" height="14" fill="#163fc1"/><text x="438" y="189" text-anchor="end" fill="#163fc1" font-weight="bold">−91</text></g>
+<g font-size="22"><text x="17" y="215">D01</text><rect x="208.41301" y="200" width="11.58699" height="14" fill="#163fc1"/><text x="438" y="215" text-anchor="end" fill="#163fc1" font-weight="bold">−49</text></g>
+<g font-size="22"><text x="17" y="241">F08</text><rect x="214.65998" y="226" width="5.34002" height="14" fill="#163fc1"/><text x="438" y="241" text-anchor="end" fill="#163fc1" font-weight="bold">−23</text></g>
+<g font-size="22"><text x="17" y="267">A04</text><rect x="218.03395" y="252" width="1.96605" height="14" fill="#163fc1"/><text x="438" y="267" text-anchor="end" fill="#163fc1" font-weight="bold">−8</text></g>
+<g font-size="22"><text x="17" y="293">A09</text><rect x="220.00000" y="278" width="1.53619" height="14" fill="#a03913"/><text x="438" y="293" text-anchor="end" fill="#a03913" font-weight="bold">+6</text></g>
+<g font-size="22"><text x="17" y="319">C03</text><rect x="220.00000" y="304" width="3.55040" height="14" fill="#a03913"/><text x="438" y="319" text-anchor="end" fill="#a03913" font-weight="bold">+15</text></g>
+<g font-size="22"><text x="17" y="345">C05</text><rect x="220.00000" y="330" width="4.65092" height="14" fill="#a03913"/><text x="438" y="345" text-anchor="end" fill="#a03913" font-weight="bold">+20</text></g>
+<g font-size="22"><text x="17" y="371">B04</text><rect x="220.00000" y="356" width="6.84888" height="14" fill="#a03913"/><text x="438" y="371" text-anchor="end" fill="#a03913" font-weight="bold">+29</text></g>
+<g font-size="22"><text x="17" y="397">F01</text><rect x="220.00000" y="382" width="8.63919" height="14" fill="#a03913"/><text x="438" y="397" text-anchor="end" fill="#a03913" font-weight="bold">+37</text></g>
+<g font-size="22"><text x="17" y="423">E02</text><rect x="220.00000" y="408" width="12.82637" height="14" fill="#a03913"/><text x="438" y="423" text-anchor="end" fill="#a03913" font-weight="bold">+54</text></g>
+<g font-size="22"><text x="17" y="449">A03</text><rect x="220.00000" y="434" width="18.20724" height="14" fill="#a03913"/><text x="438" y="449" text-anchor="end" fill="#a03913" font-weight="bold">+77</text></g>
+<g font-size="22"><text x="17" y="475">D06</text><rect x="220.00000" y="460" width="22.73573" height="14" fill="#a03913"/><text x="438" y="475" text-anchor="end" fill="#a03913" font-weight="bold">+96</text></g>
+<g font-size="22"><text x="17" y="501">E05</text><rect x="220.00000" y="486" width="23.50229" height="14" fill="#a03913"/><text x="438" y="501" text-anchor="end" fill="#a03913" font-weight="bold">+99</text></g>
+<g font-size="22"><text x="17" y="527">F06</text><rect x="220.00000" y="512" width="25.69225" height="14" fill="#a03913"/><text x="438" y="527" text-anchor="end" fill="#a03913" font-weight="bold">+109</text></g>
+<g font-size="22"><text x="17" y="553">B12</text><rect x="220.00000" y="538" width="26.14792" height="14" fill="#a03913"/><text x="438" y="553" text-anchor="end" fill="#a03913" font-weight="bold">+110</text></g>
+<g font-size="22"><text x="17" y="579">E12</text><rect x="220.00000" y="564" width="29.12302" height="14" fill="#a03913"/><text x="438" y="579" text-anchor="end" fill="#a03913" font-weight="bold">+123</text></g>
+<g font-size="22"><text x="17" y="605">C12</text><rect x="220.00000" y="590" width="29.17896" height="14" fill="#a03913"/><text x="438" y="605" text-anchor="end" fill="#a03913" font-weight="bold">+123</text></g>
+<g font-size="22"><text x="17" y="631">A11</text><rect x="220.00000" y="616" width="30.05853" height="14" fill="#a03913"/><text x="438" y="631" text-anchor="end" fill="#a03913" font-weight="bold">+127</text></g>
+<g font-size="22"><text x="17" y="657">C07</text><rect x="220.00000" y="642" width="30.97085" height="14" fill="#a03913"/><text x="438" y="657" text-anchor="end" fill="#a03913" font-weight="bold">+131</text></g>
+<g font-size="22"><text x="17" y="683">D11</text><rect x="220.00000" y="668" width="31.98512" height="14" fill="#a03913"/><text x="438" y="683" text-anchor="end" fill="#a03913" font-weight="bold">+135</text></g>
+<g font-size="22"><text x="17" y="709">B01</text><rect x="220.00000" y="694" width="41.49246" height="14" fill="#a03913"/><text x="438" y="709" text-anchor="end" fill="#a03913" font-weight="bold">+175</text></g>
+<g font-size="22"><text x="17" y="735">B07</text><rect x="220.00000" y="720" width="64.65465" height="14" fill="#a03913"/><text x="438" y="735" text-anchor="end" fill="#a03913" font-weight="bold">+273</text></g>
+<g font-size="22"><text x="17" y="761">D07</text><rect x="220.00000" y="746" width="107.05322" height="14" fill="#a03913"/><text x="438" y="761" text-anchor="end" fill="#a03913" font-weight="bold">+452</text></g>
+<path d="M9 272H447" stroke="#a2b4c5"/>
+<text x="17" y="797" font-size="20" fill="#445d70">Contains modified Copernicus <tspan
+ x="17" dy="24">Sentinel data 2020.</tspan></text>
 </g></svg>
